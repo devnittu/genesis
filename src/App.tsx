@@ -16,6 +16,7 @@ import { CountdownSection } from './components/chapters/CountdownSection';
 import { AllianceSection } from './components/chapters/AllianceSection';
 import { ArchiveSection } from './components/chapters/ArchiveSection';
 import { FinaleSection } from './components/chapters/FinaleSection';
+import { SponsorEnquiryForm } from './components/forms/SponsorEnquiryForm';
 
 function GenesisAtlasExperience() {
   const rootRef = useRef<HTMLDivElement | null>(null);
@@ -47,7 +48,10 @@ function GenesisAtlasExperience() {
         <PrizesSection overridePose={overridePose} />
         <CodexSection overridePose={overridePose} />
         <CountdownSection overridePose={overridePose} />
-        <AllianceSection overridePose={overridePose} />
+        <AllianceSection
+          overridePose={overridePose}
+          enquirySlot={<SponsorEnquiryForm />}
+        />
         <ArchiveSection overridePose={overridePose} />
         <FinaleSection overridePose={overridePose} onJump={jumpToChapter} />
       </main>
