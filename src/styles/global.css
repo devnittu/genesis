@@ -98,6 +98,8 @@ a {
 /* Chamfered Kintsugi Panel */
 .loom-panel {
   position: relative;
+  min-width: 0;
+  max-width: 100%;
   background: var(--surface-glass);
   border: 1px solid var(--border-brass);
   backdrop-filter: blur(12px);
@@ -138,6 +140,7 @@ a {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
+  max-width: 100%;
   padding: 0.25rem 0.65rem;
   border-radius: 4px;
   font-family: var(--font-mono);
@@ -146,7 +149,7 @@ a {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   line-height: 1.3;
-  white-space: nowrap;
+  white-space: normal;
 }
 
 .hanko-seal--confirmed {
@@ -239,6 +242,26 @@ a {
 .btn-prism--ghost:hover:not(:disabled) {
   border-color: var(--border-brass-strong);
   background: rgba(22, 31, 58, 0.88);
+}
+
+/* Monumental Genesis Display Crest (CSS class prevents WebkitBackgroundClip reset on re-render) */
+.genesis-crest-title {
+  margin: 0 0 0.45rem;
+  font-family: var(--font-crest);
+  font-size: clamp(2.65rem, 7.2vw, 5.75rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  color: var(--text-primary);
+  background-image: linear-gradient(125deg, #f5f2ea 0%, #f5b85a 72%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.55));
+}
+
+.genesis-crest-title--unveiled {
+  background-image: linear-gradient(125deg, #fff7e4 0%, #f5b85a 48%, #38e2d4 100%);
 }
 
 /* Chapter Section Baseline */
