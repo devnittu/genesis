@@ -1,6 +1,8 @@
 import React from 'react';
+import { Camera } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useMotionPreferences } from '../../controllers/MotionPreferencesContext';
+import { getShotByChapterId } from '../../controllers/citadelShots';
 import { panelRevealVariants } from '../../controllers/motionTokens';
 import type { ChapterMeta, SenaPose } from '../../data/chapters';
 import { KintsugiDivider } from './KintsugiDivider';
@@ -21,7 +23,7 @@ interface StoryChapterShellProps {
 /**
  * Reusable narrative chapter shell unifying world aesthetics across Chapters 2–9:
  * - Semantic `<section id={chapter.id}>`
- * - Optional GSAP-owned atmospheric backdrop (`scene-backdrop-gsap`)
+ * - Transparent cinema window revealing the live 3D Infinite Citadel flythrough (or 2D WebP fallback)
  * - Kintsugi gold-cyan seam divider
  * - Concise Sena Mizuki dialogue beat + portrait stage alongside scannable event data
  */
@@ -36,20 +38,21 @@ export function StoryChapterShell({
   flipDivider = false,
   children,
 }: StoryChapterShellProps) {
-  const { reducedMotion } = useMotionPreferences();
+  const { reducedMotion, citadel3dEnabled } = useMotionPreferences();
   const activePose = overridePose ?? chapter.senaPose;
   const headingId = `${chapter.id}-heading`;
+  const shot = getShotByChapterId(chapter.id);
 
   return (
     <section
       id={chapter.id}
       aria-labelledby={headingId}
-      className="chapter-section blueprint-grid-bg"
+      className={`chapter-section ${citadel3dEnabled ? '' : 'blueprint-grid-bg'}`}
       style={{ position: 'relative' }}
     >
       <KintsugiDivider flip={flipDivider} />
 
-      {backdropImage && (
+      {!citadel3dEnabled && backdropImage && (
         <>
           <div
             className="scene-backdrop-gsap"
@@ -77,6 +80,22 @@ export function StoryChapterShell({
         </>
       )}
 
+      {/* Subtle directional readability vignette over live 3D Citadel */}
+      {citadel3dEnabled && (
+        <div
+          aria-hidden="true"
+          style={{
+            position: 'absolute',
+            inset: 0,
+            background: reverseLayout
+              ? 'linear-gradient(270deg, rgba(6, 9, 18, 0.62) 0%, rgba(6, 9, 18, 0.25) 60%, rgba(6, 9, 18, 0.14) 100%)'
+              : 'linear-gradient(90deg, rgba(6, 9, 18, 0.62) 0%, rgba(6, 9, 18, 0.25) 60%, rgba(6, 9, 18, 0.14) 100%)',
+            zIndex: 1,
+            pointerEvents: 'none',
+          }}
+        />
+      )}
+
       <div
         className="container"
         style={{ position: 'relative', zIndex: 'var(--z-content)', paddingTop: '1.5rem' }}
@@ -93,6 +112,12 @@ export function StoryChapterShell({
             <span className="chapter-code">
               {chapter.code} // {chapter.location}
             </span>
+            {citadel3dEnabled && (
+              <span className="hanko-seal hanko-seal--story" title={shot.shotName}>
+                <Camera size={12} aria-hidden="true" />
+                {shot.shotCode}
+              </span>
+            )}
             {badgeText && (
               <span className={`hanko-seal hanko-seal--${badgeVariant}`}>{badgeText}</span>
             )}
@@ -143,6 +168,7 @@ export function StoryChapterShell({
                 pose={activePose}
                 height="clamp(250px, 38vh, 380px)"
                 enableParallax={false}
+                eager={false}
               />
               <div
                 style={{

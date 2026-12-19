@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Compass, Menu, Sparkles, Volume2, VolumeX, X } from 'lucide-react';
+import { Box, Compass, Menu, Sparkles, Volume2, VolumeX, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useMotionPreferences } from '../../controllers/MotionPreferencesContext';
 import { useSoundFx } from '../../controllers/useSoundFx';
@@ -14,14 +14,21 @@ interface AtlasHeaderProps {
 
 /**
  * Persistent accessible top bar providing conventional navigation fallback,
- * explicit Reduced-Motion toggle, explicit Audio toggle, and Registration status.
+ * 3D World toggle, explicit Reduced-Motion toggle, Audio toggle, and Registration status.
  */
 export function AtlasHeader({
   activeChapterId,
   availableChapterCount = CHAPTERS.length,
   onSelectChapter,
 }: AtlasHeaderProps) {
-  const { reducedMotion, toggleReducedMotion, soundEnabled, toggleSound } = useMotionPreferences();
+  const {
+    reducedMotion,
+    toggleReducedMotion,
+    soundEnabled,
+    toggleSound,
+    citadel3dEnabled,
+    toggleCitadel3d,
+  } = useMotionPreferences();
   const { playChime } = useSoundFx();
   const [drawerOpen, setDrawerOpen] = useState(false);
 
@@ -155,10 +162,10 @@ export function AtlasHeader({
                     style={{
                       display: 'inline-flex',
                       alignItems: 'center',
-                      padding: '0.35rem 0.6rem',
+                      padding: '0.32rem 0.48rem',
                       borderRadius: '5px',
                       fontFamily: 'var(--font-display)',
-                      fontSize: '0.8rem',
+                      fontSize: '0.78rem',
                       fontWeight: isActive ? 700 : 500,
                       textDecoration: 'none',
                       color: isActive ? 'var(--accent-gold-bright)' : 'var(--text-secondary)',
@@ -177,22 +184,63 @@ export function AtlasHeader({
         </nav>
 
         {/* Controls */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
-          <span className="hanko-seal hanko-seal--coming-soon atlas-reg-pill">
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', flexShrink: 0 }}>
+          <span
+            className="hanko-seal hanko-seal--coming-soon atlas-reg-pill"
+            style={{ whiteSpace: 'nowrap', flexShrink: 0 }}
+          >
             Reg: {EVENT_INFO.status.registration}
           </span>
 
           <button
             type="button"
+            onClick={toggleCitadel3d}
+            disabled={reducedMotion}
+            aria-pressed={citadel3dEnabled}
+            aria-label={
+              citadel3dEnabled
+                ? '3D Citadel world enabled; switch to 2D art fallback'
+                : '3D Citadel world disabled; enable 3D castle cinematography'
+            }
+            title={
+              reducedMotion
+                ? '3D camera flight paused in Reduced Motion mode'
+                : citadel3dEnabled
+                  ? 'Switch to 2D artwork backdrop'
+                  : 'Enable 3D Infinite Citadel'
+            }
+            className="btn-prism btn-prism--ghost"
+            style={{
+              minHeight: '36px',
+              padding: '0.35rem 0.6rem',
+              fontSize: '0.75rem',
+              fontFamily: 'var(--font-mono)',
+              whiteSpace: 'nowrap',
+              flexShrink: 0,
+            }}
+          >
+            <Box size={14} aria-hidden="true" />
+            <span className="atlas-btn-label">{citadel3dEnabled ? '3D: On' : '3D: Off'}</span>
+          </button>
+
+          <button
+            type="button"
             onClick={toggleReducedMotion}
             aria-pressed={reducedMotion}
+            aria-label={
+              reducedMotion
+                ? 'Reduced motion active; switch to full motion'
+                : 'Full motion active; switch to reduced motion'
+            }
             title={reducedMotion ? 'Switch to Full Motion' : 'Switch to Reduced Motion'}
             className="btn-prism btn-prism--ghost"
             style={{
               minHeight: '36px',
-              padding: '0.35rem 0.65rem',
-              fontSize: '0.76rem',
+              padding: '0.35rem 0.6rem',
+              fontSize: '0.75rem',
               fontFamily: 'var(--font-mono)',
+              whiteSpace: 'nowrap',
+              flexShrink: 0,
             }}
           >
             <Sparkles size={14} aria-hidden="true" />
@@ -203,13 +251,20 @@ export function AtlasHeader({
             type="button"
             onClick={toggleSound}
             aria-pressed={soundEnabled}
+            aria-label={
+              soundEnabled
+                ? 'Sound effects enabled; mute sound effects'
+                : 'Sound effects muted; enable sound effects'
+            }
             title={soundEnabled ? 'Mute interactive sound effects' : 'Enable subtle sound effects'}
             className="btn-prism btn-prism--ghost"
             style={{
               minHeight: '36px',
-              padding: '0.35rem 0.65rem',
-              fontSize: '0.76rem',
+              padding: '0.35rem 0.6rem',
+              fontSize: '0.75rem',
               fontFamily: 'var(--font-mono)',
+              whiteSpace: 'nowrap',
+              flexShrink: 0,
             }}
           >
             {soundEnabled ? (
@@ -321,11 +376,13 @@ export function AtlasHeader({
         .atlas-btn-label { display: none; }
         @media (min-width: 640px) {
           .atlas-btn-label { display: inline; }
-          .atlas-reg-pill { display: inline-flex; }
         }
-        @media (min-width: 1120px) {
+        @media (min-width: 1180px) {
           .atlas-desktop-nav { display: block; }
           .atlas-menu-btn { display: none; }
+        }
+        @media (min-width: 1380px) {
+          .atlas-reg-pill { display: inline-flex; }
         }
       `}</style>
     </header>

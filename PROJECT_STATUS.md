@@ -1,104 +1,73 @@
-# Genesis — Project Status
+# Genesis — Project Status & Final Handover
 
-**Current Phase:** Phase 0 — Repository Reconnaissance & Requirements Audit (**Complete — Awaiting User Approval**)  
+**Current Phase:** **Phase 9 — Final Visual QA & Handover (COMPLETE)**  
 **Project Root:** `C:\Users\itinn\.gemini\antigravity\scratch\genesis`  
-**Hackathon Name:** Genesis  
-**Target Frontend Stack:** Vite + React + TypeScript (SPA with clean backend integration boundary)
+**Hackathon Name:** **Genesis**  
+**World Concept:** *The First Loom / Infinite Loom-Citadel* (100% original IP)  
+**Stack:** Vite `6.4.6` + React `19` + TypeScript `5.7` + Three.js (lazy WebGL 3D) + Motion for React (`motion/react`) + GSAP ScrollTrigger + Vitest
 
 ---
 
-## 1. Phase 0 Findings & Repository Inventory
+## 1. Phase Completion Log
 
-### Inspected Sources
-- Uploaded starter pack (`anime_antigravity_skill_pack.zip`), unpacked cleanly into the project root:
-  - `README.md`
-  - `PROJECT_PHASES.md`
-  - `ANTIGRAVITY_MASTER_PROMPT.md`
-  - `.agents/rules/anime-world-project.md`
-  - `.agents/skills/anime-worldbuilding/SKILL.md`
-  - `.agents/skills/anime-character-art-direction/SKILL.md`
-  - `.agents/skills/cinematic-motion-design/SKILL.md`
-  - `.agents/skills/immersive-frontend-engineering/SKILL.md`
-  - `.agents/skills/slow-stepwise-execution/SKILL.md`
-  - `.agents/skills/visual-qa-performance/SKILL.md`
-- Project directory `C:\Users\itinn\.gemini\antigravity\scratch\genesis` and parent `scratch` directory (previously empty).
-- Local developer toolchain and Git status.
-
-### Current Stack & Architecture Summary
-- **Existing Codebase:** None (greenfield project). No `package.json`, source files, routes, components, backend APIs, assets, scripts, dependencies, or tests exist yet.
-- **Confirmed Target Direction:** Vite + React + TypeScript SPA, with `motion/react` as the primary React animation system, selective `GSAP`/`ScrollTrigger` only where justified, and an explicit typed boundary for future backend integration (e.g., Sponsor Enquiry endpoint).
-- **Build & Test Commands:** None configured yet (`npm` scripts will be introduced only after Phase 3 approval).
-
-### Local Toolchain Audit
-| Tool | Status | Version / Path |
-|---|---|---|
-| Node.js | Available | `v24.14.0` (`C:\Program Files\nodejs\node.exe`) |
-| npm / npx | Available | `11.9.0` |
-| Git | Available | `git version 2.50.1.windows.1` |
-| Python | Available | `Python 3.13.7` |
-| pnpm / bun | Not installed | — |
-
-### Git Status
-- **Status:** Not yet initialized as a Git repository (`git rev-parse --is-inside-work-tree` returned `fatal: not a git repository`). No parent directory contains `.git`.
-- **Recommendation:** Run `git init` and commit the Phase 0 baseline once Phase 0 is approved so every phase has clean checkpoints.
+| Phase | Milestone | Status | Key Deliverables |
+|---|---|---|---|
+| **Phase 0** | Repository Reconnaissance & Audit | **Done** | `PROJECT_STATUS.md`, `docs/requirements-matrix.md`, Git baseline |
+| **Phase 1** | Creative Direction & Story Bible | **Done** | `docs/story-bible.md`, `docs/visual-reference.md` |
+| **Phase 2** | Character Bible & Asset Pipeline | **Done** | `docs/character-bible.md`, `docs/character-assets.md`, canonical sheet + 5 transparent WebP cutouts + 3 scene WebPs |
+| **Phase 3** | Design System & Architecture | **Done** | `docs/design-system.md`, `docs/architecture.md`, `src/styles/tokens.css`, `src/styles/global.css`, Vite + TS scaffold |
+| **Phase 4** | Prologue Vertical Slice | **Done** | `PrologueSection.tsx`, `SenaCharacter.tsx`, `SlashVfxOverlay.tsx`, `EmberCanvas.tsx`, `AtlasHeader.tsx` + desktop/mobile browser fixes |
+| **Phase 5** | Reusable Motion System | **Done** | `motionTokens.ts`, `useActiveChapter.ts`, `useScrollChoreography.ts`, `SceneTransitionCurtain.tsx`, `KintsugiDivider.tsx`, `ChapterRail.tsx`, `DevMotionDebug.tsx` |
+| **Phase 6** | Remaining Story Chapters & Content | **Done** | Chapters 2–9 (`CallingSection` through `FinaleSection`) + `eventData.ts` + `chapters.ts` |
+| **Phase 7** | Forms & Backend Boundaries | **Done** | `SponsorEnquiryForm.tsx`, `sponsorApi.ts` (6 fields, validation, honest unconfigured boundary, no fake success) |
+| **Phase 8** | Responsive, Accessibility, Performance + 3D Citadel | **Done** | Lazy-loaded `InfiniteCitadel3D.tsx` + `citadelShots.ts` (9 unique movie camera flythrough shots, 3D Prism-Edge slash, WebGL/2D fallback), chunk splitting, ARIA labels |
+| **Phase 9** | Final Visual QA & Handover | **Done** | `docs/visual-qa.md`, 13/13 unit tests passing, production build & multi-viewport browser QA verified |
 
 ---
 
-## 2. Reusable Assets vs. Missing Items
-- **Reusable Now:** All starter pack documentation, `.agents/rules/anime-world-project.md`, all 6 domain skills under `.agents/skills/`, and the Phase 0 baseline docs (`PROJECT_STATUS.md`, `docs/requirements-matrix.md`).
-- **Missing:** Application scaffold, `git` repo initialization, story bible, character bible & consistent anime art assets, chapter backgrounds, design system tokens, motion/character state architecture, event data modules, backend endpoint for Sponsor Enquiry, and test/QA setup.
+## 2. Verification Evidence (Run After Final Code Edit)
+- **Unit & Integration Tests (`npm test`):** **5 test files passed, 13 tests passed** (`sponsorForm.test.tsx`, `motionSystem.test.tsx`, `eventContent.test.tsx`, `accessibility.test.tsx`, `citadel3d.test.tsx`).
+- **TypeScript & Production Bundle (`npm run build`):** Exited `0` cleanly (`tsc -b && vite build`).
+- **Live Browser QA (`http://localhost:4173/` production preview):**
+  - Verified Laptop (`1280×800`), Desktop (`1440×900`), Tablet (`768×1024`), and Mobile (`390×844`) with **0 console errors**, **0 failed network requests**, verified WebGL 3D Infinite Citadel canvas + per-section camera transitions (`CAM.01` through `CAM.09`), 3D/2D toggle fallback, single-line header pills, mobile zero horizontal overflow, Sponsor form honest boundary, and disabled `Registration Coming Soon` CTA.
+  - Full defect/fix trace logged in [`docs/visual-qa.md`](./docs/visual-qa.md).
 
 ---
 
-## 3. Requirements Matrix Summary
-See full details in [`docs/requirements-matrix.md`](./docs/requirements-matrix.md).
-
-- **Confirmed:** Event name **Genesis**; total prize pool **₹60,000** (₹25,000 / ₹15,000 / ₹10,000 / ₹5,000 Best Social Impact / ₹5,000 second special award TBD between *Best UI/UX* or *Best Open Innovation*); Timeline = **COMING SOON**; Registration = **COMING SOON**; 9-chapter narrative arc; Vite + React + TypeScript SPA direction; original IP only; strict no-fake-backend-success rule.
-- **Unknown (`[ORGANISER TO CONFIRM]`):** Dates/duration, venue/format, official domains/tracks, rules/guidelines, second special award final choice, confirmed sponsors/tiers, jury/mentors, contact info/FAQs, Sponsor Enquiry backend endpoint, any existing official logo/edition year.
-- **Future Scope (Out of V1):** Live registration portal, team dashboard, live round timer, problem statement release, PPT submission, organiser portal, jury portal, QR check-in.
+## 3. Known Limitations
+1. **Character Animation Method:** Sena Mizuki uses **5 curated transparent 2D cel cutouts** (`idle`, `draw`, `slash`, `speak`, `welcome`) anchored to one canonical sheet, enhanced with `motion/react` breathing, pointer parallax, and SVG/3D slash VFX. She is **not** a Live2D, Rive, or rigged 3D character mesh.
+2. **3D Fallback Behavior:** The 3D Infinite Loom-Citadel requires WebGL and active motion (`citadel3dEnabled && !reducedMotion && supportsWebGL()`). When Reduced Motion is active, WebGL is unavailable, or the user toggles `3D: Off`, the site cleanly displays the painted 2D WebP scenes (`observatory-rim.webp`, `gilded-chamber.webp`, `horizon-gate.webp`).
+3. **Future Scope Excluded From V1:** Live participant registration portal, team dashboard, live round timer, problem statement release portal, PPT submission, organiser/jury portals, and QR check-in are intentionally absent from V1.
 
 ---
 
-## 4. Technical Risks & Mitigations
-1. **No Version Control Yet:** Greenfield directory has no `.git`. *Mitigation:* Initialize Git and create initial checkpoint before Phase 1/3 edits.
-2. **Active Workspace Not Opened in IDE:** `.agents/` is now inside `C:\Users\itinn\.gemini\antigravity\scratch\genesis`, but Antigravity currently has no active workspace set. *Mitigation:* Recommend user opens `genesis` as the active workspace so workspace rules/skills auto-load.
-3. **No Backend for Sponsor Enquiry:** Vite SPA has no server API. *Mitigation:* Build strict client validation + configurable endpoint adapter + honest unconfigured/error UI state; never show fake delivery confirmation.
-4. **Character & Visual Consistency Risk:** No existing character sheets or rigs exist. *Mitigation:* Enforce Phase 2 character bible + canonical reference sheet + consistent style/proportions across generated/layered 2D assets, and label the animation method honestly.
-5. **Performance & Motion Conflict Risk:** Combining `motion/react`, `GSAP`, particles, and heavy illustrations can degrade FPS on student laptops/mobile or create conflicting transforms. *Mitigation:* Strict property ownership separation, reduced mobile particles, offscreen pausing, lazy-loaded non-prologue scenes, and full `prefers-reduced-motion` support.
-6. **Node v24 Dependency Compatibility:** Node `v24.14.0` is newer than many older starter templates. *Mitigation:* Verify compatibility of Vite, React, `motion`, GSAP, and test tooling during Phase 3 dependency planning.
+## 4. Missing Organiser Content (`[ORGANISER TO CONFIRM]` / `COMING SOON`)
+All editable placeholders live cleanly in [`src/data/eventData.ts`](./src/data/eventData.ts):
+- Event dates, duration, and schedule milestones (Countdown remains **COMING SOON**)
+- Venue / format (offline, online, or hybrid) and host institution name
+- Official domains / problem tracks (`HACKATHON_DOMAINS`)
+- Official eligibility, team size limits, rules, and judging rubric (`CODEX_RULES`)
+- Final title for the second ₹5,000 special award (**Best UI/UX** OR **Best Open Innovation**)
+- Confirmed sponsors, logos, and tier details (`SPONSOR_PLACEHOLDERS`)
+- Official contact email/phone/social links (`EVENT_INFO.status.contactEmail`)
+- Final registration URL/launch status (Finale remains **COMING SOON**)
 
 ---
 
-## 5. Decisions Made in Phase 0
-- Created project directory at `C:\Users\itinn\.gemini\antigravity\scratch\genesis` and unpacked `.agents/` rules/skills + phase docs at root.
-- Recorded **Genesis** as confirmed event name and **Vite + React + TypeScript** as target frontend stack.
-- Respected Phase 0 reconnaissance boundary: **no packages installed, no app code scaffolded yet**.
+## 5. Backend Integration Status (Sponsor Enquiry Form)
+- **Current State:** No backend server exists in this standalone Vite SPA.
+- **Integration Contract:** Set `VITE_SPONSOR_ENDPOINT` in `.env` (pointing to a CORS-enabled HTTP endpoint accepting `POST` JSON `{ event, organisation, contactName, email, phone, interest, message, submittedAt }` and returning HTTP `2xx`).
+- **Behavior When Unset:** Form validates inputs client-side, transitions cleanly to **`Not Sent — No Live Backend Connected Yet`**, and offers a **Copy Enquiry Summary** button—never displaying a false success state.
 
 ---
 
-## 6. Blockers & Open Questions
-- **Gate Blocker:** Phase 0 requires user review and approval before starting Phase 1.
-- **Non-blocking Organiser Unknowns (tracked with placeholders unless answered now):**
-  - Any edition/year or tagline for Genesis?
-  - Which ₹5,000 second special award title (*Best UI/UX* vs *Best Open Innovation*)?
-  - Any domains, venue/mode, dates, sponsors, or contact email already known?
-  - Do you want to provide an endpoint/service for the Sponsor Enquiry form later, or keep an explicit unconfigured/placeholder boundary in V1?
+## 6. Run & Build Instructions
 
----
-
-## 7. Next Step
-**Recommended Next Phase:** **Phase 1 — Creative direction and story bible**  
-Deliverables for Phase 1 (after your approval):
-- Three distinct original creative directions tailored to **Genesis**.
-- Selected direction with rationale.
-- `docs/story-bible.md` (premise, world rules, motifs, location/chapter map, transitions, tone, official facts vs. fiction separation).
-- Written visual reference specification.
-- Optional initialization of Git checkpoint in `genesis/`.
-
----
-
-## 8. Verification Evidence (Phase 0)
-- Verified extracted file tree inside `C:\Users\itinn\.gemini\antigravity\scratch\genesis` (`README.md`, `PROJECT_PHASES.md`, `ANTIGRAVITY_MASTER_PROMPT.md`, `.agents/rules/anime-world-project.md`, and 6 `.agents/skills/*/SKILL.md` files).
-- Verified local toolchain via shell (`node v24.14.0`, `npm 11.9.0`, `git 2.50.1.windows.1`, `python 3.13.7`).
-- Verified `git status` shows no existing Git repository or parent repo.
-- Verified `docs/requirements-matrix.md` and `PROJECT_STATUS.md` created without installing dependencies or generating application code.
+```powershell
+cd C:\Users\itinn\.gemini\antigravity\scratch\genesis
+npm install
+npm run dev       # Local development server (includes DEV motion inspector)
+npm test          # Run Vitest unit & integration test suite
+npm run build     # Type-check (tsc -b) + production Vite bundle in dist/
+npm run preview   # Serve production dist/ build locally
+```

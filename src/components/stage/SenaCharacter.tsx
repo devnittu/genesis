@@ -31,8 +31,11 @@ interface SenaCharacterProps {
   pose: SenaPose;
   height?: string;
   enableParallax?: boolean;
+  eager?: boolean;
   className?: string;
 }
+
+let posesPreloaded = false;
 
 /**
  * Multi-state 2D cel-shaded character controller for Sena Mizuki.
@@ -43,6 +46,7 @@ export function SenaCharacter({
   pose,
   height = 'clamp(340px, 58vh, 590px)',
   enableParallax = true,
+  eager = true,
   className = '',
 }: SenaCharacterProps) {
   const { reducedMotion } = useMotionPreferences();
@@ -50,6 +54,16 @@ export function SenaCharacter({
   const pointerY = useMotionValue(0);
   const springX = useSpring(pointerX, { stiffness: 120, damping: 24 });
   const springY = useSpring(pointerY, { stiffness: 120, damping: 24 });
+
+  useEffect(() => {
+    if (posesPreloaded) return;
+    posesPreloaded = true;
+    // Preload all 5 Sena pose cutouts once per session so state swaps never flash
+    Object.values(POSE_ASSET_MAP).forEach(({ src }) => {
+      const img = new Image();
+      img.src = src;
+    });
+  }, []);
 
   useEffect(() => {
     if (!enableParallax || reducedMotion) {
@@ -170,6 +184,7 @@ export function SenaCharacter({
                 }
           }
           style={{
+            position: 'relative',
             height: '100%',
             width: '100%',
             display: 'flex',
@@ -177,20 +192,20 @@ export function SenaCharacter({
             justifyContent: 'center',
           }}
         >
-          <AnimatePresence mode="wait">
+          <AnimatePresence initial={false}>
             <motion.img
               key={pose}
               src={activeAsset.src}
               alt={activeAsset.alt}
-              loading="eager"
+              loading={eager ? 'eager' : 'lazy'}
               decoding="async"
               initial={
                 reducedMotion
                   ? { opacity: 0 }
                   : {
                       opacity: 0,
-                      scale: pose === 'slash' ? 0.94 : 0.97,
-                      x: pose === 'slash' ? 18 : 8,
+                      scale: pose === 'slash' ? 0.95 : 0.98,
+                      x: pose === 'slash' ? 14 : 6,
                     }
               }
               animate={{
@@ -204,14 +219,16 @@ export function SenaCharacter({
                   : {
                       opacity: 0,
                       scale: 0.98,
-                      x: -10,
+                      x: -6,
                     }
               }
               transition={{
-                duration: reducedMotion ? 0.14 : pose === 'slash' ? 0.22 : 0.34,
+                duration: reducedMotion ? 0.12 : pose === 'slash' ? 0.18 : 0.24,
                 ease: [0.22, 1, 0.36, 1],
               }}
               style={{
+                position: 'absolute',
+                inset: 0,
                 width: '100%',
                 height: '100%',
                 maxHeight: '100%',

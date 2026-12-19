@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ArrowDown, RotateCcw, Sparkles, Sword } from 'lucide-react';
+import { ArrowDown, Camera, RotateCcw, Sparkles, Sword } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useMotionPreferences } from '../../controllers/MotionPreferencesContext';
+import { getShotByChapterId } from '../../controllers/citadelShots';
 import { useSoundFx } from '../../controllers/useSoundFx';
 import type { SenaPose } from '../../data/chapters';
 import { EVENT_INFO } from '../../data/eventData';
@@ -12,19 +13,25 @@ import { SlashVfxOverlay } from '../stage/SlashVfxOverlay';
 interface PrologueSectionProps {
   onBeginJourney?: () => void;
   showSliceBadge?: boolean;
+  citadel3dActive?: boolean;
+  onTrigger3DSlash?: () => void;
 }
 
 /**
  * Chapter 01 — Prologue: The First Spark.
- * Opening environment (Observatory Rim), Sena Mizuki arrival, concise dialogue,
- * one choreographed Prism-Edge sword moment, and accessible event facts/entry.
+ * Opening environment (3D Infinite Loom-Citadel Abyss or 2D Observatory Rim fallback),
+ * Sena Mizuki arrival, concise dialogue, one choreographed Prism-Edge sword moment,
+ * and accessible event facts/entry.
  */
 export function PrologueSection({
   onBeginJourney,
   showSliceBadge = false,
+  citadel3dActive = false,
+  onTrigger3DSlash,
 }: PrologueSectionProps) {
   const { reducedMotion } = useMotionPreferences();
   const { playPrismSlash, playChime } = useSoundFx();
+  const shot = getShotByChapterId('prologue');
 
   const [pose, setPose] = useState<SenaPose>('draw');
   const [slashActive, setSlashActive] = useState(false);
@@ -64,6 +71,7 @@ export function PrologueSection({
       setPose('slash');
       setSlashCount((c) => c + 1);
       setSlashActive(true);
+      onTrigger3DSlash?.();
     }, 240);
 
     const t2 = window.setTimeout(() => {
@@ -81,7 +89,7 @@ export function PrologueSection({
     }, 1350);
 
     timersRef.current.push(t1, t2, t3, t4);
-  }, [clearTimers, playPrismSlash, reducedMotion]);
+  }, [clearTimers, onTrigger3DSlash, playPrismSlash, reducedMotion]);
 
   useEffect(() => {
     return () => clearTimers();
@@ -100,33 +108,36 @@ export function PrologueSection({
         overflow: 'hidden',
       }}
     >
-      {/* Opening Environment Backdrop (dedicated non-Motion wrapper for GSAP parallax later) */}
-      <div
-        className="scene-backdrop-gsap"
-        aria-hidden="true"
-        style={{
-          position: 'absolute',
-          inset: '-6% 0',
-          backgroundImage: 'url(/assets/scenes/observatory-rim.webp)',
-          backgroundSize: 'cover',
-          backgroundPosition: 'center center',
-          zIndex: 'var(--z-backdrop)',
-        }}
-      />
+      {/* 2D Fallback Backdrop (shown only when 3D Citadel is turned off or WebGL unavailable) */}
+      {!citadel3dActive && (
+        <div
+          className="scene-backdrop-gsap"
+          aria-hidden="true"
+          style={{
+            position: 'absolute',
+            inset: '-6% 0',
+            backgroundImage: 'url(/assets/scenes/observatory-rim.webp)',
+            backgroundSize: 'cover',
+            backgroundPosition: 'center center',
+            zIndex: 'var(--z-backdrop)',
+          }}
+        />
+      )}
 
-      {/* Directional Readability Scrim */}
+      {/* Directional Readability Scrim — translucent over 3D Abyss so castle glows clearly */}
       <div
         aria-hidden="true"
         style={{
           position: 'absolute',
           inset: 0,
-          background:
-            'linear-gradient(105deg, rgba(7, 10, 20, 0.94) 0%, rgba(7, 10, 20, 0.78) 48%, rgba(7, 10, 20, 0.36) 100%)',
+          background: citadel3dActive
+            ? 'linear-gradient(105deg, rgba(6, 9, 18, 0.78) 0%, rgba(6, 9, 18, 0.42) 48%, rgba(6, 9, 18, 0.1) 100%)'
+            : 'linear-gradient(105deg, rgba(7, 10, 20, 0.94) 0%, rgba(7, 10, 20, 0.78) 48%, rgba(7, 10, 20, 0.36) 100%)',
           zIndex: 1,
         }}
       />
 
-      {/* Bottom Horizon Fade */}
+      {/* Bottom Horizon Transition Fade (gentle when 3D is live so flythrough stays continuous) */}
       <div
         aria-hidden="true"
         style={{
@@ -134,8 +145,10 @@ export function PrologueSection({
           left: 0,
           right: 0,
           bottom: 0,
-          height: '130px',
-          background: 'linear-gradient(to top, var(--bg-void) 0%, rgba(7, 10, 20, 0) 100%)',
+          height: '110px',
+          background: citadel3dActive
+            ? 'linear-gradient(to top, rgba(7, 10, 20, 0.35) 0%, rgba(7, 10, 20, 0) 100%)'
+            : 'linear-gradient(to top, var(--bg-void) 0%, rgba(7, 10, 20, 0) 100%)',
           zIndex: 2,
         }}
       />
@@ -161,7 +174,13 @@ export function PrologueSection({
           className="prologue-copy"
         >
           <div className="chapter-eyebrow">
-            <span className="chapter-code">CH.01 // OBSERVATORY RIM</span>
+            <span className="chapter-code">CH.01 // INFINITE LOOM-CITADEL</span>
+            {citadel3dActive && (
+              <span className="hanko-seal hanko-seal--story" title={shot.shotName}>
+                <Camera size={12} aria-hidden="true" />
+                {shot.shotCode}
+              </span>
+            )}
             <span className="hanko-seal hanko-seal--confirmed">
               Prize Pool: {EVENT_INFO.prizePoolFormatted}
             </span>

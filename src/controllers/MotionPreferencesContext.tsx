@@ -10,12 +10,15 @@ interface MotionPreferencesContextValue {
   toggleReducedMotion: () => void;
   soundEnabled: boolean;
   toggleSound: () => void;
+  citadel3dEnabled: boolean;
+  toggleCitadel3d: () => void;
 }
 
 const MotionPreferencesContext = createContext<MotionPreferencesContextValue | null>(null);
 
 const STORAGE_MOTION_KEY = 'genesis_motion_mode';
 const STORAGE_SOUND_KEY = 'genesis_sound_enabled';
+const STORAGE_3D_KEY = 'genesis_citadel_3d';
 
 function getSystemPrefersReduced(): boolean {
   if (typeof window === 'undefined' || !window.matchMedia) return false;
@@ -35,6 +38,13 @@ export function MotionPreferencesProvider({ children }: { children: React.ReactN
   const [soundEnabled, setSoundEnabled] = useState<boolean>(() => {
     if (typeof window === 'undefined') return false;
     return window.localStorage.getItem(STORAGE_SOUND_KEY) === 'true';
+  });
+
+  // 3D Infinite Citadel enabled by default unless user toggles off (or reduced motion falls back cleanly)
+  const [citadel3dPref, setCitadel3dPref] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return true;
+    const saved = window.localStorage.getItem(STORAGE_3D_KEY);
+    return saved !== 'false';
   });
 
   useEffect(() => {
@@ -76,6 +86,20 @@ export function MotionPreferencesProvider({ children }: { children: React.ReactN
     });
   };
 
+  const citadel3dEnabled = citadel3dPref && !reducedMotion;
+
+  const toggleCitadel3d = () => {
+    setCitadel3dPref((prev) => {
+      const next = !prev;
+      try {
+        window.localStorage.setItem(STORAGE_3D_KEY, next ? 'true' : 'false');
+      } catch {
+        // Ignore storage failures
+      }
+      return next;
+    });
+  };
+
   const value = useMemo<MotionPreferencesContextValue>(
     () => ({
       motionMode,
@@ -84,8 +108,10 @@ export function MotionPreferencesProvider({ children }: { children: React.ReactN
       toggleReducedMotion,
       soundEnabled,
       toggleSound,
+      citadel3dEnabled,
+      toggleCitadel3d,
     }),
-    [motionMode, reducedMotion, soundEnabled]
+    [motionMode, reducedMotion, soundEnabled, citadel3dEnabled]
   );
 
   return (

@@ -30,13 +30,19 @@ export function DevMotionDebug({
   return (
     <aside
       aria-label="Development animation inspector"
+      className="dev-motion-dock"
       style={{
         position: 'fixed',
-        bottom: '1rem',
         left: '1rem',
         zIndex: 'var(--z-overlay)',
       }}
     >
+      <style>{`
+        .dev-motion-dock { bottom: 5rem; }
+        @media (min-width: 1120px) {
+          .dev-motion-dock { bottom: 1rem; }
+        }
+      `}</style>
       {!open ? (
         <button
           type="button"

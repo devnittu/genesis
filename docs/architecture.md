@@ -7,6 +7,7 @@
 | Package | Role | Notes |
 |---|---|---|
 | `react` + `react-dom` | Core UI runtime (React 19 / 18 compatible) | Standard Vite React-TS runtime |
+| `three` + `@types/three` | Real-time 3D WebGL Infinite Loom-Citadel & per-section cinema camera | Lazy-loaded chunk with 2D WebP fallback |
 | `motion` (`motion/react`) | Primary UI & character state animations | `AnimatePresence`, springs, `layoutId`, SVG `pathLength` |
 | `gsap` | Selective ScrollTrigger parallax & kintsugi seam draw-ins | Scoped via `gsap.context()`, non-Motion DOM refs only |
 | `lucide-react` | Accessible crisp vector icons for UI controls | Tree-shaken ES imports |
