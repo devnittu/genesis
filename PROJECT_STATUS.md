@@ -3,71 +3,44 @@
 **Current Phase:** **Phase 9 — Final Visual QA & Handover (COMPLETE)**  
 **Project Root:** `C:\Users\itinn\.gemini\antigravity\scratch\genesis`  
 **Hackathon Name:** **Genesis**  
-**World Concept:** *The First Loom / Infinite Loom-Citadel* (100% original IP)  
+**Experience:** Full-Screen Walkable 2-Floor 3D Japanese Anime Castle (`BigJapaneseCastle3D`) + Authentic Japanese Editorial Typography (`Kaisei Tokumin`, `Shippori Mincho`, `Zen Kaku Gothic New`) + Accessible 2D Fallback  
 **Stack:** Vite `6.4.6` + React `19` + TypeScript `5.7` + Three.js (lazy WebGL 3D) + Motion for React (`motion/react`) + GSAP ScrollTrigger + Vitest
 
 ---
 
-## 1. Phase Completion Log
-
-| Phase | Milestone | Status | Key Deliverables |
-|---|---|---|---|
-| **Phase 0** | Repository Reconnaissance & Audit | **Done** | `PROJECT_STATUS.md`, `docs/requirements-matrix.md`, Git baseline |
-| **Phase 1** | Creative Direction & Story Bible | **Done** | `docs/story-bible.md`, `docs/visual-reference.md` |
-| **Phase 2** | Character Bible & Asset Pipeline | **Done** | `docs/character-bible.md`, `docs/character-assets.md`, canonical sheet + 5 transparent WebP cutouts + 3 scene WebPs |
-| **Phase 3** | Design System & Architecture | **Done** | `docs/design-system.md`, `docs/architecture.md`, `src/styles/tokens.css`, `src/styles/global.css`, Vite + TS scaffold |
-| **Phase 4** | Prologue Vertical Slice | **Done** | `PrologueSection.tsx`, `SenaCharacter.tsx`, `SlashVfxOverlay.tsx`, `EmberCanvas.tsx`, `AtlasHeader.tsx` + desktop/mobile browser fixes |
-| **Phase 5** | Reusable Motion System | **Done** | `motionTokens.ts`, `useActiveChapter.ts`, `useScrollChoreography.ts`, `SceneTransitionCurtain.tsx`, `KintsugiDivider.tsx`, `ChapterRail.tsx`, `DevMotionDebug.tsx` |
-| **Phase 6** | Remaining Story Chapters & Content | **Done** | Chapters 2–9 (`CallingSection` through `FinaleSection`) + `eventData.ts` + `chapters.ts` |
-| **Phase 7** | Forms & Backend Boundaries | **Done** | `SponsorEnquiryForm.tsx`, `sponsorApi.ts` (6 fields, validation, honest unconfigured boundary, no fake success) |
-| **Phase 8** | Responsive, Accessibility, Performance + 3D Citadel | **Done** | Lazy-loaded `InfiniteCitadel3D.tsx` + `citadelShots.ts` (9 unique movie camera flythrough shots, 3D Prism-Edge slash, WebGL/2D fallback), chunk splitting, ARIA labels |
-| **Phase 9** | Final Visual QA & Handover | **Done** | `docs/visual-qa.md`, 13/13 unit tests passing, production build & multi-viewport browser QA verified |
+## 1. Key Implemented Features
+- **Full-Scale Walkable 3D Japanese Castle (`BigJapaneseCastle3D.tsx` + `castleArtFactory.ts`):**
+  - **Real Walkable Physics:** Momentum-based `WASD` / `Arrow` movement (`Shift` to sprint), `Space` jump & gravity, subtle footstep headbob, smooth staircase elevation (`y = 0` → `y = 7.5m`), raised tatami daises, and solid AABB collisions around pillars, stone lanterns, tables, and shrines (plus Touch D-Pad + `JMP` on mobile).
+  - **Interactive Doors, Signboards & Wall Posters:** Physical sliding shoji doors (*Otemon* Gate, West Wing, East Wing), wooden *Kanban* door signboards, split *Noren* doorway curtains, and readable *Washi* wall posters inside every room explaining Genesis facts in-world.
+  - **Two Cozy Team Discussion & Tea Lounges (*Chashitsu*):** Raised tatami corners with gold *Byōbu* mountain folding screens, *Chabudai* tables, ceramic tea sets, strategy scroll maps, and 4 *Zabuton* cushions—click to physically sit down at the table.
+  - **9 Castle Chambers & Landmarks:** Courtyard Gate → Grand Tatami Hall (*Katana-kake*, *Andon* lamps) → West Wing (4 clickable Domain shrines + posters) → East Wing (₹60,000 Gilded Treasury Altar + prize banner) → 18-step Grand Staircase → Upper Chamber of Scrolls (3 Codex posters) → Great Bronze Temple Bell (clickable, swings & rings resonant Bonshō tone for Countdown `COMING SOON`) → Vermilion Council Desk (Alliance & Sponsor Enquiry) → Lantern Archive (FAQ) → Dawn Keep Sky-Bridge & Sunrise Torii Portal (`Registration COMING SOON`).
+- **Focused Un-Cluttered Inspection Drawer (`RoomInspectorSheet.tsx`) & 2D Accessible Fallback:**
+  - Zero permanent boxes blocking the castle; clicking any 3D object, `Inspect`, or `All Facts` opens a clean Japanese *Washi/Sumi* folio (closing with `Esc` or `Close`).
+  - Under `Reduced Motion` or when WebGL is unavailable, falls back seamlessly to the painted 2D WebP chapters with zero lost facts or forms.
 
 ---
 
 ## 2. Verification Evidence (Run After Final Code Edit)
-- **Unit & Integration Tests (`npm test`):** **5 test files passed, 13 tests passed** (`sponsorForm.test.tsx`, `motionSystem.test.tsx`, `eventContent.test.tsx`, `accessibility.test.tsx`, `citadel3d.test.tsx`).
+- **Automated Tests (`npm test`):** **6 test files passed, 17 tests passed** (`sponsorForm.test.tsx`, `motionSystem.test.tsx`, `eventContent.test.tsx`, `accessibility.test.tsx`, `citadel3d.test.tsx`, `walkableCastle.test.tsx`).
 - **TypeScript & Production Bundle (`npm run build`):** Exited `0` cleanly (`tsc -b && vite build`).
-- **Live Browser QA (`http://localhost:4173/` production preview):**
-  - Verified Laptop (`1280×800`), Desktop (`1440×900`), Tablet (`768×1024`), and Mobile (`390×844`) with **0 console errors**, **0 failed network requests**, verified WebGL 3D Infinite Citadel canvas + per-section camera transitions (`CAM.01` through `CAM.09`), 3D/2D toggle fallback, single-line header pills, mobile zero horizontal overflow, Sponsor form honest boundary, and disabled `Registration Coming Soon` CTA.
-  - Full defect/fix trace logged in [`docs/visual-qa.md`](./docs/visual-qa.md).
+- **Live Browser QA (`http://localhost:4173/`):** Verified on Desktop (`1440×900`) and Mobile (`390×844`) with **0 console errors**, **0 failed requests**, verified Courtyard `GENESIS CASTLE` signboard, Grand Hall signboards & *Noren* curtains, South-West Team Lounge, `₹60,000` Treasury *Byōbu* & wall poster, 3 Codex scroll posters, `Space` jump & `WASD` walk, and mobile Touch D-Pad + `JMP`. See [`docs/visual-qa.md`](./docs/visual-qa.md).
 
 ---
 
-## 3. Known Limitations
-1. **Character Animation Method:** Sena Mizuki uses **5 curated transparent 2D cel cutouts** (`idle`, `draw`, `slash`, `speak`, `welcome`) anchored to one canonical sheet, enhanced with `motion/react` breathing, pointer parallax, and SVG/3D slash VFX. She is **not** a Live2D, Rive, or rigged 3D character mesh.
-2. **3D Fallback Behavior:** The 3D Infinite Loom-Citadel requires WebGL and active motion (`citadel3dEnabled && !reducedMotion && supportsWebGL()`). When Reduced Motion is active, WebGL is unavailable, or the user toggles `3D: Off`, the site cleanly displays the painted 2D WebP scenes (`observatory-rim.webp`, `gilded-chamber.webp`, `horizon-gate.webp`).
-3. **Future Scope Excluded From V1:** Live participant registration portal, team dashboard, live round timer, problem statement release portal, PPT submission, organiser/jury portals, and QR check-in are intentionally absent from V1.
+## 3. Known Limitations, Missing Organiser Info & Backend Status
+- **Character Animation Scope:** Sena Mizuki uses 5 curated transparent 2D cel cutouts (`idle`, `draw`, `slash`, `speak`, `welcome`), not a Live2D/Rive/3D rigged character mesh.
+- **Missing Organiser Content (in [`src/data/eventData.ts`](./src/data/eventData.ts)):** Official dates/venue, domains (`HACKATHON_DOMAINS`), rules (`CODEX_RULES`), final choice for second ₹5,000 award (*Best UI/UX* OR *Best Open Innovation*), confirmed sponsors (`SPONSOR_PLACEHOLDERS`), contact email (`[ORGANISER EMAIL TO CONFIRM]`), and final registration portal URL (`COMING SOON`). Future-scope portals (team dashboard, round timer, problem release, PPT submission, organiser/jury portals, QR check-in) are omitted from V1.
+- **Sponsor Enquiry Backend:** `VITE_SPONSOR_ENDPOINT` is unset; valid submissions honestly display **`Not Sent — No Live Backend Connected Yet`** with a **Copy Enquiry Summary** fallback rather than faking delivery.
 
 ---
 
-## 4. Missing Organiser Content (`[ORGANISER TO CONFIRM]` / `COMING SOON`)
-All editable placeholders live cleanly in [`src/data/eventData.ts`](./src/data/eventData.ts):
-- Event dates, duration, and schedule milestones (Countdown remains **COMING SOON**)
-- Venue / format (offline, online, or hybrid) and host institution name
-- Official domains / problem tracks (`HACKATHON_DOMAINS`)
-- Official eligibility, team size limits, rules, and judging rubric (`CODEX_RULES`)
-- Final title for the second ₹5,000 special award (**Best UI/UX** OR **Best Open Innovation**)
-- Confirmed sponsors, logos, and tier details (`SPONSOR_PLACEHOLDERS`)
-- Official contact email/phone/social links (`EVENT_INFO.status.contactEmail`)
-- Final registration URL/launch status (Finale remains **COMING SOON**)
-
----
-
-## 5. Backend Integration Status (Sponsor Enquiry Form)
-- **Current State:** No backend server exists in this standalone Vite SPA.
-- **Integration Contract:** Set `VITE_SPONSOR_ENDPOINT` in `.env` (pointing to a CORS-enabled HTTP endpoint accepting `POST` JSON `{ event, organisation, contactName, email, phone, interest, message, submittedAt }` and returning HTTP `2xx`).
-- **Behavior When Unset:** Form validates inputs client-side, transitions cleanly to **`Not Sent — No Live Backend Connected Yet`**, and offers a **Copy Enquiry Summary** button—never displaying a false success state.
-
----
-
-## 6. Run & Build Instructions
+## 4. Run & Build Commands
 
 ```powershell
 cd C:\Users\itinn\.gemini\antigravity\scratch\genesis
 npm install
-npm run dev       # Local development server (includes DEV motion inspector)
-npm test          # Run Vitest unit & integration test suite
-npm run build     # Type-check (tsc -b) + production Vite bundle in dist/
+npm run dev       # Local dev server
+npm test          # Run all 17 Vitest tests
+npm run build     # Type-check + production bundle in dist/
 npm run preview   # Serve production dist/ build locally
 ```

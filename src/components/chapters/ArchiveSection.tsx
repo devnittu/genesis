@@ -25,12 +25,12 @@ export function ArchiveSection({ overridePose }: ArchiveSectionProps) {
       badgeVariant="story"
       reverseLayout={true}
     >
-      <div style={{ display: 'grid', gap: '0.75rem' }}>
+      <div className="washi-sheet" style={{ padding: '0.5rem 1.35rem', maxWidth: '60ch' }}>
         {ARCHIVE_FAQS.map((item) => {
           const isOpen = openId === item.id;
           const panelId = `faq-panel-${item.id}`;
           return (
-            <div key={item.id} className="loom-panel" style={{ overflow: 'hidden' }}>
+            <div key={item.id} className="ledger-row" style={{ paddingBlock: '0.35rem' }}>
               <h3 style={{ margin: 0 }}>
                 <button
                   type="button"
@@ -42,7 +42,7 @@ export function ArchiveSection({ overridePose }: ArchiveSectionProps) {
                   }}
                   style={{
                     width: '100%',
-                    padding: '1rem 1.15rem',
+                    padding: '0.65rem 0',
                     background: 'transparent',
                     border: 'none',
                     cursor: 'pointer',
@@ -53,7 +53,7 @@ export function ArchiveSection({ overridePose }: ArchiveSectionProps) {
                     textAlign: 'left',
                     fontFamily: 'var(--font-display)',
                     fontSize: '1.02rem',
-                    fontWeight: 600,
+                    fontWeight: 700,
                     color: 'var(--text-primary)',
                   }}
                 >
@@ -64,7 +64,7 @@ export function ArchiveSection({ overridePose }: ArchiveSectionProps) {
                     )}
                   </span>
                   <ChevronDown
-                    size={18}
+                    size={17}
                     aria-hidden="true"
                     style={{
                       flexShrink: 0,
@@ -88,11 +88,9 @@ export function ArchiveSection({ overridePose }: ArchiveSectionProps) {
                   >
                     <div
                       style={{
-                        padding: '0 1.15rem 1.05rem',
-                        borderTop: '1px solid var(--border-subtle)',
-                        paddingTop: '0.85rem',
+                        paddingBottom: '0.75rem',
                         color: 'var(--text-secondary)',
-                        fontSize: '0.94rem',
+                        fontSize: '0.93rem',
                       }}
                     >
                       {item.answer}

@@ -1,15 +1,15 @@
 import { ChevronLeft, ChevronRight, FastForward } from 'lucide-react';
 import { CHAPTERS } from '../../data/chapters';
 
+const KANJI_NUMERALS = ['一', '二', '三', '四', '五', '六', '七', '八', '九'];
+
 interface ChapterRailProps {
   activeChapterId: string;
   onJump: (chapterId: string) => void;
 }
 
 /**
- * Dual-mode navigation rail:
- * - Desktop: sleek right-edge vertical astrolabe chapter compass.
- * - Mobile/Tablet: compact bottom-edge prev/next/skip-to-prizes quick bar.
+ * Restrained vertical Japanese numeral compass on desktop + compact mobile stepper.
  */
 export function ChapterRail({ activeChapterId, onJump }: ChapterRailProps) {
   const currentIndex = Math.max(
@@ -22,23 +22,22 @@ export function ChapterRail({ activeChapterId, onJump }: ChapterRailProps) {
 
   return (
     <>
-      {/* Desktop Vertical Chapter Compass */}
       <nav aria-label="Chapter story progress" className="chapter-rail-desktop">
         <ul
           style={{
             listStyle: 'none',
             margin: 0,
-            padding: '0.65rem 0.45rem',
+            padding: '0.55rem 0.4rem',
             display: 'flex',
             flexDirection: 'column',
-            gap: '0.4rem',
-            background: 'rgba(9, 13, 27, 0.78)',
-            backdropFilter: 'blur(10px)',
-            border: '1px solid var(--border-brass)',
-            borderRadius: '999px',
+            gap: '0.35rem',
+            background: 'rgba(11, 10, 14, 0.78)',
+            backdropFilter: 'blur(8px)',
+            border: '1px solid var(--border-wood)',
+            borderRadius: '3px',
           }}
         >
-          {CHAPTERS.map((ch) => {
+          {CHAPTERS.map((ch, idx) => {
             const active = ch.id === activeChapterId;
             return (
               <li key={ch.id}>
@@ -50,27 +49,27 @@ export function ChapterRail({ activeChapterId, onJump }: ChapterRailProps) {
                   }}
                   aria-label={`${ch.code}: ${ch.title}`}
                   aria-current={active ? 'step' : undefined}
-                  title={`${ch.code} — ${ch.title}`}
+                  title={`${ch.kanjiSeal} — ${ch.title}`}
                   style={{
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
                     width: '28px',
                     height: '28px',
-                    borderRadius: '50%',
+                    borderRadius: '2px',
                     textDecoration: 'none',
-                    fontFamily: 'var(--font-mono)',
-                    fontSize: '0.66rem',
+                    fontFamily: 'var(--font-display)',
+                    fontSize: '0.78rem',
                     fontWeight: 700,
-                    color: active ? 'var(--bg-void)' : 'var(--text-secondary)',
-                    background: active ? 'var(--accent-gold)' : 'transparent',
+                    color: active ? '#fdfaf5' : 'var(--text-secondary)',
+                    background: active ? 'var(--accent-vermilion)' : 'transparent',
                     border: active
-                      ? '1px solid var(--accent-gold-bright)'
-                      : '1px solid rgba(192, 202, 226, 0.22)',
+                      ? '1px solid rgba(255, 215, 204, 0.5)'
+                      : '1px solid rgba(243, 237, 225, 0.14)',
                     transition: 'all 180ms ease',
                   }}
                 >
-                  {ch.index}
+                  {KANJI_NUMERALS[idx] ?? ch.index}
                 </a>
               </li>
             );
@@ -85,7 +84,7 @@ export function ChapterRail({ activeChapterId, onJump }: ChapterRailProps) {
           disabled={!prevChapter}
           onClick={() => prevChapter && onJump(prevChapter.id)}
           aria-label={prevChapter ? `Previous: ${prevChapter.title}` : 'At first chapter'}
-          className="btn-prism btn-prism--ghost"
+          className="btn-anime btn-anime--ghost"
           style={{ minHeight: '38px', padding: '0.35rem 0.6rem', fontSize: '0.78rem' }}
         >
           <ChevronLeft size={15} aria-hidden="true" />
@@ -95,19 +94,19 @@ export function ChapterRail({ activeChapterId, onJump }: ChapterRailProps) {
         <div style={{ textAlign: 'center', minWidth: 0 }}>
           <div
             style={{
-              fontFamily: 'var(--font-mono)',
-              fontSize: '0.66rem',
+              fontFamily: 'var(--font-display)',
+              fontSize: '0.68rem',
               color: 'var(--accent-gold)',
               letterSpacing: '0.08em',
             }}
           >
-            {current.code} / 0{CHAPTERS.length}
+            {current.kanjiSeal}
           </div>
           <div
             style={{
               fontFamily: 'var(--font-display)',
-              fontSize: '0.8rem',
-              fontWeight: 600,
+              fontSize: '0.82rem',
+              fontWeight: 700,
               whiteSpace: 'nowrap',
               overflow: 'hidden',
               textOverflow: 'ellipsis',
@@ -123,7 +122,7 @@ export function ChapterRail({ activeChapterId, onJump }: ChapterRailProps) {
               type="button"
               onClick={() => onJump('prizes')}
               aria-label="Skip story to Prizes"
-              className="btn-prism btn-prism--ghost"
+              className="btn-anime btn-anime--ghost"
               style={{ minHeight: '38px', padding: '0.35rem 0.55rem', fontSize: '0.75rem' }}
             >
               <FastForward size={14} aria-hidden="true" />
@@ -135,7 +134,7 @@ export function ChapterRail({ activeChapterId, onJump }: ChapterRailProps) {
             disabled={!nextChapter}
             onClick={() => nextChapter && onJump(nextChapter.id)}
             aria-label={nextChapter ? `Next: ${nextChapter.title}` : 'At final chapter'}
-            className="btn-prism btn-prism--cyan"
+            className="btn-anime btn-anime--gold"
             style={{ minHeight: '38px', padding: '0.35rem 0.65rem', fontSize: '0.78rem' }}
           >
             Next
@@ -159,13 +158,12 @@ export function ChapterRail({ activeChapterId, onJump }: ChapterRailProps) {
           align-items: center;
           gap: 0.5rem;
           padding: 0.45rem 0.65rem;
-          background: rgba(9, 13, 27, 0.92);
-          backdrop-filter: blur(12px);
-          border: 1px solid var(--border-brass);
-          border-radius: 10px;
-          box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
+          background: rgba(11, 10, 14, 0.92);
+          backdrop-filter: blur(10px);
+          border: 1px solid var(--border-wood);
+          border-radius: 3px;
         }
-        @media (min-width: 1120px) {
+        @media (min-width: 1180px) {
           .chapter-rail-mobile {
             display: none;
           }

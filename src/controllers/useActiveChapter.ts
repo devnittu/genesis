@@ -4,7 +4,7 @@ import { useMotionPreferences } from './MotionPreferencesContext';
 
 export interface ActiveTransition {
   key: number;
-  chapterCode: string;
+  kanjiSeal: string;
   chapterTitle: string;
   location: string;
 }
@@ -76,7 +76,7 @@ export function useActiveChapter(enabledIds?: string[]) {
         if (timerRef.current) window.clearTimeout(timerRef.current);
         setTransitionBanner({
           key: Date.now(),
-          chapterCode: meta.code,
+          kanjiSeal: meta.kanjiSeal,
           chapterTitle: meta.title,
           location: meta.location,
         });

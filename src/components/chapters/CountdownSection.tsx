@@ -1,4 +1,4 @@
-import { Clock3 } from 'lucide-react';
+import { Bell } from 'lucide-react';
 import { CHAPTERS, type SenaPose } from '../../data/chapters';
 import { EVENT_INFO } from '../../data/eventData';
 import { StoryChapterShell } from '../stage/StoryChapterShell';
@@ -8,10 +8,10 @@ interface CountdownSectionProps {
 }
 
 const MILESTONE_SLOTS = [
-  { phase: 'Phase I // Opening', label: 'Registration Window', status: 'COMING SOON' },
-  { phase: 'Phase II // Ignition', label: 'Inauguration & Track Reveal', status: 'COMING SOON' },
-  { phase: 'Phase III // Sprint', label: 'Build & Mentorship Checkpoint', status: 'COMING SOON' },
-  { phase: 'Phase IV // Zenith', label: 'Final Jury Demo & ₹60,000 Awards', status: 'COMING SOON' },
+  { phase: 'Phase I', label: 'Registration Window', status: 'COMING SOON' },
+  { phase: 'Phase II', label: 'Inauguration & Track Release', status: 'COMING SOON' },
+  { phase: 'Phase III', label: 'Build & Mentorship Sprint', status: 'COMING SOON' },
+  { phase: 'Phase IV', label: 'Final Jury Demo & ₹60,000 Awards', status: 'COMING SOON' },
 ];
 
 export function CountdownSection({ overridePose }: CountdownSectionProps) {
@@ -25,66 +25,45 @@ export function CountdownSection({ overridePose }: CountdownSectionProps) {
       badgeVariant="coming-soon"
       reverseLayout={true}
     >
-      <div style={{ display: 'grid', gap: '1.1rem' }}>
-        {/* Halted Celestial Chronometer */}
+      <div className="washi-sheet" style={{ padding: '1.35rem 1.45rem', maxWidth: '58ch' }}>
         <div
-          className="loom-panel"
           style={{
-            padding: '1.35rem',
             display: 'flex',
             flexWrap: 'wrap',
             alignItems: 'center',
             justifyContent: 'space-between',
-            gap: '1rem',
-            borderColor: 'var(--border-cyan)',
+            gap: '0.85rem',
+            paddingBottom: '1rem',
+            borderBottom: '1px solid var(--border-wood)',
           }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-            <div
-              aria-hidden="true"
-              style={{
-                width: '54px',
-                height: '54px',
-                borderRadius: '50%',
-                border: '1px solid var(--border-cyan)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                background: 'rgba(56, 226, 212, 0.08)',
-                color: 'var(--accent-cyan)',
-                flexShrink: 0,
-              }}
-            >
-              <Clock3 size={24} />
-            </div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem' }}>
+            <Bell size={22} style={{ color: 'var(--accent-gold)', flexShrink: 0 }} aria-hidden="true" />
             <div>
-              <div className="chapter-code">CELESTIAL CHRONOMETER // STANDBY</div>
               <div
                 style={{
                   fontFamily: 'var(--font-display)',
-                  fontSize: 'clamp(1.4rem, 3vw, 2rem)',
+                  fontSize: '1.45rem',
                   fontWeight: 700,
-                  letterSpacing: '0.06em',
-                  color: 'var(--accent-cyan)',
+                  color: 'var(--accent-gold-bright)',
                 }}
               >
                 TIMELINE COMING SOON
               </div>
-              <p style={{ margin: '0.2rem 0 0', fontSize: '0.88rem', color: 'var(--text-secondary)' }}>
-                {EVENT_INFO.status.dates} — {EVENT_INFO.status.venue}
-              </p>
+              <div style={{ fontSize: '0.86rem', color: 'var(--text-secondary)' }}>
+                {EVENT_INFO.status.dates} · {EVENT_INFO.status.venue}
+              </div>
             </div>
           </div>
 
           <div
             aria-label="Chronometer unscheduled"
             style={{
-              fontFamily: 'var(--font-mono)',
-              fontSize: '1.15rem',
+              fontFamily: 'var(--font-display)',
+              fontSize: '1.05rem',
               letterSpacing: '0.18em',
               color: 'var(--text-muted)',
-              padding: '0.55rem 0.9rem',
-              borderRadius: '6px',
+              padding: '0.4rem 0.75rem',
               border: '1px dashed var(--border-subtle)',
             }}
           >
@@ -92,31 +71,25 @@ export function CountdownSection({ overridePose }: CountdownSectionProps) {
           </div>
         </div>
 
-        {/* Upcoming Schedule Slots */}
-        <ol
-          style={{
-            listStyle: 'none',
-            margin: 0,
-            padding: 0,
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(min(220px, 100%), 1fr))',
-            gap: '0.85rem',
-          }}
-        >
+        <ol style={{ listStyle: 'none', margin: 0, padding: 0 }}>
           {MILESTONE_SLOTS.map((slot) => (
-            <li key={slot.phase} className="loom-panel" style={{ padding: '1rem' }}>
-              <div className="chapter-code" style={{ fontSize: '0.68rem', marginBottom: '0.35rem' }}>
-                {slot.phase}
-              </div>
-              <div
-                style={{
-                  fontFamily: 'var(--font-display)',
-                  fontWeight: 700,
-                  fontSize: '1rem',
-                  marginBottom: '0.55rem',
-                }}
-              >
-                {slot.label}
+            <li
+              key={slot.phase}
+              className="ledger-row"
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: '0.75rem',
+              }}
+            >
+              <div>
+                <div className="chapter-code" style={{ fontSize: '0.7rem' }}>
+                  {slot.phase}
+                </div>
+                <div style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: '1rem' }}>
+                  {slot.label}
+                </div>
               </div>
               <span className="hanko-seal hanko-seal--coming-soon">{slot.status}</span>
             </li>

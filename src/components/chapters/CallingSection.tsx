@@ -1,10 +1,6 @@
-import { Compass, ShieldCheck, Sparkles, Trophy } from 'lucide-react';
-import { motion } from 'motion/react';
-import { useMotionPreferences } from '../../controllers/MotionPreferencesContext';
-import { staggerContainerVariants, staggerItemVariants } from '../../controllers/motionTokens';
-import { CHAPTERS } from '../../data/chapters';
+import { ArrowRight } from 'lucide-react';
+import { CHAPTERS, type SenaPose } from '../../data/chapters';
 import { EVENT_INFO } from '../../data/eventData';
-import type { SenaPose } from '../../data/chapters';
 import { StoryChapterShell } from '../stage/StoryChapterShell';
 
 interface CallingSectionProps {
@@ -12,181 +8,120 @@ interface CallingSectionProps {
   onJump: (chapterId: string) => void;
 }
 
-const PILLARS = [
+const PATHWAYS = [
   {
-    code: '01 // EXPLORE',
-    title: 'Worlds of Innovation',
-    desc: 'Survey the hackathon domains crafted as floating islands across The First Loom.',
+    numeral: '一',
+    title: 'Explore the Four Track Alcoves',
+    detail: 'Survey the problem domains waiting in the Shrine Gallery.',
     target: 'domains',
-    Icon: Compass,
   },
   {
-    code: '02 // FORGE',
-    title: '₹60,000 Prize Vault',
-    desc: 'Compete across three zenith placements and two dedicated special craft awards.',
+    numeral: '二',
+    title: 'Inspect the ₹60,000 Treasury Altar',
+    detail: 'Review confirmed first, second, third, and special craft honors.',
     target: 'prizes',
-    Icon: Trophy,
   },
   {
-    code: '03 // ALIGN',
-    title: 'Transparent Codex',
-    desc: 'All confirmed event facts stay visible up front—unconfirmed rules remain openly marked.',
+    numeral: '三',
+    title: 'Read the Castle Codex',
+    detail: 'Check transparent rules and clearly marked organiser placeholders.',
     target: 'codex',
-    Icon: ShieldCheck,
   },
 ];
 
 export function CallingSection({ overridePose, onJump }: CallingSectionProps) {
   const chapter = CHAPTERS[1];
-  const { reducedMotion } = useMotionPreferences();
 
   return (
     <StoryChapterShell
       chapter={chapter}
       overridePose={overridePose}
-      badgeText="Orientation"
+      badgeText="Official Brief"
       badgeVariant="story"
       reverseLayout={true}
     >
-      <motion.div
-        variants={staggerContainerVariants}
-        initial={reducedMotion ? false : 'hidden'}
-        whileInView="visible"
-        viewport={{ once: true, amount: 0.15 }}
-        style={{ display: 'grid', gap: '1.1rem' }}
-      >
-        {/* Organiser Truth Snapshot */}
-        <motion.div
-          variants={staggerItemVariants}
-          className="loom-panel"
-          style={{ padding: '1.2rem' }}
-        >
-          <div
-            style={{
-              display: 'flex',
-              flexWrap: 'wrap',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              gap: '0.5rem',
-              marginBottom: '0.85rem',
-            }}
-          >
-            <span
-              style={{
-                fontFamily: 'var(--font-display)',
-                fontWeight: 700,
-                fontSize: '1.05rem',
-                color: 'var(--text-primary)',
-              }}
-            >
-              Genesis Brief — What Is Confirmed Today
-            </span>
-            <span className="hanko-seal hanko-seal--confirmed">Official Summary</span>
-          </div>
-
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(min(175px, 100%), 1fr))',
-              gap: '0.85rem',
-            }}
-          >
-            <div>
-              <div className="chapter-code" style={{ fontSize: '0.68rem' }}>
-                Hackathon Name
-              </div>
-              <div style={{ fontWeight: 700, color: 'var(--text-primary)' }}>
-                {EVENT_INFO.displayTitle}
-              </div>
-            </div>
-            <div>
-              <div className="chapter-code" style={{ fontSize: '0.68rem' }}>
-                Total Prize Pool
-              </div>
-              <div style={{ fontWeight: 700, color: 'var(--accent-gold-bright)' }}>
-                {EVENT_INFO.prizePoolFormatted} (Confirmed)
-              </div>
-            </div>
-            <div>
-              <div className="chapter-code" style={{ fontSize: '0.68rem' }}>
-                Timeline &amp; Registration
-              </div>
-              <div style={{ fontWeight: 700, color: 'var(--accent-cyan)' }}>COMING SOON</div>
-            </div>
-            <div>
-              <div className="chapter-code" style={{ fontSize: '0.68rem' }}>
-                Dates &amp; Venue
-              </div>
-              <div style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>
-                [ORGANISER TO CONFIRM]
-              </div>
-            </div>
-          </div>
-        </motion.div>
-
-        {/* Three Story Pillars */}
+      <div className="washi-sheet" style={{ padding: '1.35rem 1.45rem', maxWidth: '58ch' }}>
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(min(200px, 100%), 1fr))',
-            gap: '0.9rem',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(155px, 100%), 1fr))',
+            gap: '0.85rem',
+            paddingBottom: '1rem',
+            borderBottom: '1px solid var(--border-subtle)',
           }}
         >
-          {PILLARS.map(({ code, title, desc, target, Icon }) => (
-            <motion.article
-              key={code}
-              variants={staggerItemVariants}
-              className="loom-panel"
+          <div>
+            <div className="chapter-code" style={{ fontSize: '0.7rem' }}>
+              Hackathon
+            </div>
+            <div style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: '1.08rem' }}>
+              {EVENT_INFO.displayTitle}
+            </div>
+          </div>
+          <div>
+            <div className="chapter-code" style={{ fontSize: '0.7rem' }}>
+              Prize Pool
+            </div>
+            <div
               style={{
-                padding: '1.1rem',
+                fontFamily: 'var(--font-display)',
+                fontWeight: 700,
+                fontSize: '1.08rem',
+                color: 'var(--accent-gold-bright)',
+              }}
+            >
+              {EVENT_INFO.prizePoolFormatted}
+            </div>
+          </div>
+          <div>
+            <div className="chapter-code" style={{ fontSize: '0.7rem' }}>
+              Timeline &amp; Signup
+            </div>
+            <div style={{ fontFamily: 'var(--font-display)', fontWeight: 700 }}>COMING SOON</div>
+          </div>
+        </div>
+
+        <div>
+          {PATHWAYS.map((p) => (
+            <div
+              key={p.numeral}
+              className="ledger-row"
+              style={{
                 display: 'flex',
-                flexDirection: 'column',
+                alignItems: 'center',
                 justifyContent: 'space-between',
                 gap: '0.85rem',
               }}
             >
-              <div>
+              <div style={{ minWidth: 0 }}>
                 <div
                   style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                    marginBottom: '0.55rem',
-                  }}
-                >
-                  <span className="chapter-code" style={{ fontSize: '0.7rem' }}>
-                    {code}
-                  </span>
-                  <Icon size={18} style={{ color: 'var(--accent-cyan)' }} aria-hidden="true" />
-                </div>
-                <h3
-                  style={{
-                    margin: '0 0 0.4rem',
                     fontFamily: 'var(--font-display)',
-                    fontSize: '1.08rem',
+                    fontWeight: 700,
+                    fontSize: '1.02rem',
                     color: 'var(--text-primary)',
                   }}
                 >
-                  {title}
-                </h3>
-                <p style={{ margin: 0, fontSize: '0.9rem', color: 'var(--text-secondary)' }}>
-                  {desc}
-                </p>
+                  <span style={{ color: 'var(--accent-vermilion)', marginRight: '0.5rem' }}>
+                    {p.numeral}.
+                  </span>
+                  {p.title}
+                </div>
+                <div style={{ fontSize: '0.88rem', color: 'var(--text-secondary)' }}>{p.detail}</div>
               </div>
-
               <button
                 type="button"
-                onClick={() => onJump(target)}
-                className="btn-prism btn-prism--ghost"
-                style={{ minHeight: '38px', fontSize: '0.82rem', width: '100%' }}
+                onClick={() => onJump(p.target)}
+                aria-label={`Open ${p.title}`}
+                className="btn-anime btn-anime--ghost"
+                style={{ minHeight: '36px', padding: '0.3rem 0.65rem', flexShrink: 0 }}
               >
-                <Sparkles size={14} aria-hidden="true" />
-                Open Chapter
+                <ArrowRight size={15} aria-hidden="true" />
               </button>
-            </motion.article>
+            </div>
           ))}
         </div>
-      </motion.div>
+      </div>
     </StoryChapterShell>
   );
 }

@@ -9,7 +9,7 @@ html {
   color: var(--text-primary);
   font-family: var(--font-body);
   font-size: 16px;
-  line-height: 1.65;
+  line-height: 1.7;
   -webkit-font-smoothing: antialiased;
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--header-height) + 18px);
@@ -28,7 +28,7 @@ html[data-reduced-motion='true'] {
 body {
   margin: 0;
   min-height: 100vh;
-  background: radial-gradient(circle at 75% 15%, #121b38 0%, var(--bg-void) 58%);
+  background-color: var(--bg-void);
   color: var(--text-primary);
   overflow-x: clip;
 }
@@ -53,7 +53,7 @@ a {
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent-cyan);
+  outline: 2px solid var(--accent-gold-bright);
   outline-offset: 3px;
 }
 
@@ -74,13 +74,13 @@ a {
   top: -120px;
   left: 1rem;
   z-index: 100;
-  padding: 0.75rem 1.25rem;
-  background: var(--accent-gold);
+  padding: 0.7rem 1.2rem;
+  background: var(--text-primary);
   color: var(--bg-void);
   font-family: var(--font-display);
   font-weight: 700;
   text-decoration: none;
-  border-radius: 4px;
+  border-radius: 2px;
   transition: top var(--duration-fast) var(--ease-cinematic);
 }
 
@@ -95,106 +95,78 @@ a {
   padding-inline: var(--page-pad-x);
 }
 
-/* Chamfered Kintsugi Panel */
-.loom-panel {
+/* Clean Japanese Sumi-Ink & Cedar Editorial Surface (No AI Neon Corners or Glow) */
+.washi-sheet {
   position: relative;
   min-width: 0;
   max-width: 100%;
-  background: var(--surface-glass);
-  border: 1px solid var(--border-brass);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-radius: 10px;
-  box-shadow:
-    0 20px 50px rgba(3, 5, 14, 0.55),
-    inset 0 1px 0 rgba(255, 217, 146, 0.14);
-}
-
-.loom-panel::before,
-.loom-panel::after {
-  content: '';
-  position: absolute;
-  width: 14px;
-  height: 14px;
-  pointer-events: none;
-}
-
-.loom-panel::before {
-  top: -1px;
-  left: -1px;
-  border-top: 2px solid var(--accent-gold);
+  background: var(--surface-sumi);
+  border: 1px solid var(--border-subtle);
   border-left: 2px solid var(--accent-gold);
-  border-top-left-radius: 10px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-radius: 3px;
 }
 
-.loom-panel::after {
-  bottom: -1px;
-  right: -1px;
-  border-bottom: 2px solid var(--accent-cyan);
-  border-right: 2px solid var(--accent-cyan);
-  border-bottom-right-radius: 10px;
+.washi-sheet--subtle {
+  background: rgba(13, 11, 16, 0.62);
+  border-left: 1px solid var(--border-wood);
 }
 
-/* Hanko Seal Badges — distinguishes Confirmed Facts vs Placeholders vs Fiction */
+/* Traditional Square Vermilion / Parchment Hanko Seal */
 .hanko-seal {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
   max-width: 100%;
-  padding: 0.25rem 0.65rem;
-  border-radius: 4px;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 2px;
+  font-family: var(--font-display);
+  font-size: 0.74rem;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  line-height: 1.3;
+  line-height: 1.35;
   white-space: normal;
 }
 
 .hanko-seal--confirmed {
-  background: rgba(245, 184, 90, 0.14);
-  border: 1px solid rgba(245, 184, 90, 0.55);
-  color: var(--accent-gold-bright);
+  background: rgba(201, 64, 56, 0.16);
+  border: 1px solid rgba(201, 64, 56, 0.65);
+  color: #f4b7ae;
 }
 
 .hanko-seal--coming-soon {
-  background: rgba(56, 226, 212, 0.12);
-  border: 1px solid rgba(56, 226, 212, 0.5);
-  color: var(--accent-cyan);
+  background: rgba(212, 166, 90, 0.12);
+  border: 1px solid rgba(212, 166, 90, 0.5);
+  color: var(--accent-gold-bright);
 }
 
 .hanko-seal--placeholder {
-  background: rgba(139, 152, 184, 0.1);
-  border: 1px dashed rgba(245, 184, 90, 0.48);
-  color: #e2cfa4;
-}
-
-.hanko-seal--story {
-  background: rgba(20, 28, 54, 0.75);
-  border: 1px solid rgba(192, 202, 226, 0.28);
+  background: rgba(243, 237, 225, 0.05);
+  border: 1px dashed rgba(243, 237, 225, 0.35);
   color: var(--text-secondary);
 }
 
-.hanko-seal--error {
-  background: var(--accent-vermilion-soft);
-  border: 1px solid rgba(255, 93, 108, 0.55);
-  color: #ff9ba5;
+.hanko-seal--story {
+  background: rgba(13, 11, 16, 0.65);
+  border: 1px solid rgba(243, 237, 225, 0.22);
+  color: var(--text-secondary);
 }
 
-/* Primary & Ghost Action Buttons */
-.btn-prism {
+/* Clean Editorial Anime Action Buttons */
+.btn-anime {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.55rem;
   min-height: 44px;
-  padding: 0.7rem 1.35rem;
-  border-radius: 6px;
+  padding: 0.68rem 1.35rem;
+  border-radius: 2px;
   font-family: var(--font-display);
   font-size: 0.94rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
+  font-weight: 700;
+  letter-spacing: 0.05em;
   text-decoration: none;
   cursor: pointer;
   border: 1px solid transparent;
@@ -202,73 +174,70 @@ a {
     transform var(--duration-fast) var(--ease-cinematic),
     background-color var(--duration-fast) ease,
     border-color var(--duration-fast) ease,
-    box-shadow var(--duration-fast) ease;
+    color var(--duration-fast) ease;
 }
 
-.btn-prism:disabled {
-  opacity: 0.58;
+.btn-anime:disabled {
+  opacity: 0.52;
   cursor: not-allowed;
 }
 
-.btn-prism--primary {
-  background: linear-gradient(135deg, #f5b85a 0%, #e59838 100%);
-  color: #070a14;
-  border-color: rgba(255, 225, 168, 0.65);
-  box-shadow: 0 8px 24px rgba(245, 184, 90, 0.24);
+.btn-anime--primary {
+  background: var(--accent-vermilion);
+  color: #fdfaf5;
+  border-color: rgba(255, 210, 198, 0.35);
 }
 
-.btn-prism--primary:hover:not(:disabled) {
-  transform: translateY(-1px);
-  box-shadow: 0 12px 28px rgba(245, 184, 90, 0.34);
-}
-
-.btn-prism--cyan {
-  background: rgba(56, 226, 212, 0.14);
-  color: var(--accent-cyan);
-  border-color: var(--border-cyan);
-}
-
-.btn-prism--cyan:hover:not(:disabled) {
-  background: rgba(56, 226, 212, 0.22);
+.btn-anime--primary:hover:not(:disabled) {
+  background: #d94a42;
   transform: translateY(-1px);
 }
 
-.btn-prism--ghost {
-  background: rgba(15, 22, 42, 0.72);
+.btn-anime--gold {
+  background: rgba(212, 166, 90, 0.16);
+  color: var(--accent-gold-bright);
+  border-color: var(--border-wood-strong);
+}
+
+.btn-anime--gold:hover:not(:disabled) {
+  background: rgba(212, 166, 90, 0.28);
+  transform: translateY(-1px);
+}
+
+.btn-anime--ghost {
+  background: rgba(13, 11, 16, 0.72);
   color: var(--text-primary);
   border-color: var(--border-subtle);
 }
 
-.btn-prism--ghost:hover:not(:disabled) {
-  border-color: var(--border-brass-strong);
-  background: rgba(22, 31, 58, 0.88);
+.btn-anime--ghost:hover:not(:disabled) {
+  border-color: var(--border-wood-strong);
+  background: rgba(24, 20, 28, 0.88);
 }
 
-/* Monumental Genesis Display Crest (CSS class prevents WebkitBackgroundClip reset on re-render) */
+/* Monumental Crisp Japanese-Style Title Typography (Zero Neon Rainbow Glow) */
 .genesis-crest-title {
   margin: 0 0 0.45rem;
   font-family: var(--font-crest);
-  font-size: clamp(2.65rem, 7.2vw, 5.75rem);
+  font-size: clamp(3rem, 7.6vw, 6.2rem);
   font-weight: 800;
-  line-height: 1;
-  letter-spacing: 0.08em;
+  line-height: 0.98;
+  letter-spacing: 0.1em;
   color: var(--text-primary);
-  background-image: linear-gradient(125deg, #f5f2ea 0%, #f5b85a 72%);
-  background-clip: text;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.55));
+  text-shadow: 0 4px 28px rgba(0, 0, 0, 0.65);
 }
 
 .genesis-crest-title--unveiled {
-  background-image: linear-gradient(125deg, #fff7e4 0%, #f5b85a 48%, #38e2d4 100%);
+  color: #fff6e5;
 }
 
-/* Chapter Section Baseline */
+/* Full-Room Atmospheric Chapter Section */
 .chapter-section {
   position: relative;
+  min-height: 92vh;
+  display: flex;
+  align-items: center;
   padding-block: var(--section-pad-y);
-  border-top: 1px solid rgba(245, 184, 90, 0.12);
   overflow-x: clip;
 }
 
@@ -277,13 +246,25 @@ a {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.65rem;
-  margin-bottom: 0.85rem;
+  margin-bottom: 0.75rem;
+}
+
+.chapter-kanji {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.18rem 0.55rem;
+  border: 1px solid rgba(201, 64, 56, 0.7);
+  color: #f3b1a8;
+  font-family: var(--font-display);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
 }
 
 .chapter-code {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  letter-spacing: 0.14em;
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  letter-spacing: 0.12em;
   color: var(--accent-gold);
   text-transform: uppercase;
 }
@@ -291,30 +272,34 @@ a {
 .chapter-heading {
   margin: 0 0 0.75rem;
   font-family: var(--font-display);
-  font-size: clamp(1.75rem, 3.4vw, 2.75rem);
+  font-size: clamp(1.85rem, 3.8vw, 3rem);
   font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: -0.015em;
+  line-height: 1.16;
+  letter-spacing: 0.02em;
   color: var(--text-primary);
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.6);
 }
 
 .chapter-lead {
-  margin: 0 0 1.5rem;
+  margin: 0 0 1.4rem;
   color: var(--text-secondary);
-  font-size: clamp(1rem, 1.4vw, 1.125rem);
-  max-width: 62ch;
+  font-size: clamp(0.98rem, 1.35vw, 1.1rem);
+  max-width: 58ch;
 }
 
-/* Blueprint Coordinate Grid Subtle Texture */
-.blueprint-grid-bg {
-  background-image:
-    linear-gradient(to right, rgba(56, 226, 212, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(56, 226, 212, 0.045) 1px, transparent 1px);
-  background-size: 48px 48px;
+/* Clean Architectural Ledger Divider (Replaces Neon Boxes) */
+.ledger-row {
+  padding-block: 0.9rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.ledger-row:first-child {
+  border-top: 1px solid var(--border-subtle);
 }
 
 @media (max-width: 767px) {
   .chapter-section {
+    min-height: auto;
     padding-block: 3.5rem;
   }
 }

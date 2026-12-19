@@ -55,7 +55,7 @@ export function EmberCanvas({ burstKey = 0, className = '' }: EmberCanvasProps) 
         size: 1.6 + Math.random() * 2.8,
         alpha: 0.95,
         decay: 0.016 + Math.random() * 0.015,
-        color: i % 2 === 0 ? '56, 226, 212' : '245, 184, 90',
+        color: i % 2 === 0 ? '242, 192, 120' : '201, 64, 56',
         isBurst: true,
       });
     }
@@ -83,7 +83,7 @@ export function EmberCanvas({ burstKey = 0, className = '' }: EmberCanvasProps) 
     };
 
     syncSize();
-    const ambientTarget = width < 768 ? 10 : 24;
+    const ambientTarget = width < 768 ? 8 : 18;
 
     const spawnAmbient = (): Particle => ({
       x: Math.random() * width,
@@ -91,9 +91,9 @@ export function EmberCanvas({ burstKey = 0, className = '' }: EmberCanvasProps) 
       vx: (Math.random() - 0.5) * 0.28,
       vy: -0.22 - Math.random() * 0.42,
       size: 1 + Math.random() * 2,
-      alpha: 0.2 + Math.random() * 0.5,
+      alpha: 0.2 + Math.random() * 0.45,
       decay: 0,
-      color: Math.random() > 0.45 ? '245, 184, 90' : '56, 226, 212',
+      color: Math.random() > 0.35 ? '242, 192, 120' : '243, 193, 200',
       isBurst: false,
     });
 

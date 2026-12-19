@@ -12,10 +12,6 @@ interface DevMotionDebugProps {
 
 const POSES: SenaPose[] = ['idle', 'draw', 'slash', 'speak', 'welcome'];
 
-/**
- * Development-only animation & state inspector (`import.meta.env.DEV`).
- * Completely excluded from production bundles.
- */
 export function DevMotionDebug({
   activeChapterId,
   overridePose,
@@ -39,7 +35,7 @@ export function DevMotionDebug({
     >
       <style>{`
         .dev-motion-dock { bottom: 5rem; }
-        @media (min-width: 1120px) {
+        @media (min-width: 1180px) {
           .dev-motion-dock { bottom: 1rem; }
         }
       `}</style>
@@ -47,26 +43,23 @@ export function DevMotionDebug({
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="btn-prism btn-prism--ghost"
+          className="btn-anime btn-anime--ghost"
           style={{
-            minHeight: '36px',
-            padding: '0.4rem 0.75rem',
+            minHeight: '34px',
+            padding: '0.35rem 0.7rem',
             fontSize: '0.72rem',
-            fontFamily: 'var(--font-mono)',
-            borderColor: 'var(--border-cyan)',
           }}
         >
           <Bug size={14} aria-hidden="true" />
-          DEV MOTION
+          DEV
         </button>
       ) : (
         <div
-          className="loom-panel"
+          className="washi-sheet"
           style={{
-            width: 'min(310px, calc(100vw - 2rem))',
-            padding: '0.9rem',
-            fontFamily: 'var(--font-mono)',
-            fontSize: '0.74rem',
+            width: 'min(300px, calc(100vw - 2rem))',
+            padding: '0.85rem',
+            fontSize: '0.75rem',
           }}
         >
           <div
@@ -74,11 +67,11 @@ export function DevMotionDebug({
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between',
-              marginBottom: '0.65rem',
+              marginBottom: '0.6rem',
             }}
           >
-            <span style={{ color: 'var(--accent-cyan)', fontWeight: 700 }}>
-              DEV INSPECTOR // {activeChapterId.toUpperCase()}
+            <span style={{ color: 'var(--accent-gold)', fontWeight: 700 }}>
+              DEV · {activeChapterId.toUpperCase()}
             </span>
             <button
               type="button"
@@ -95,16 +88,16 @@ export function DevMotionDebug({
             </button>
           </div>
 
-          <div style={{ marginBottom: '0.65rem' }}>
-            <div style={{ color: 'var(--text-muted)', marginBottom: '0.35rem' }}>
-              Sena Pose Override:
+          <div style={{ marginBottom: '0.6rem' }}>
+            <div style={{ color: 'var(--text-muted)', marginBottom: '0.3rem' }}>
+              Sena Pose:
             </div>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.3rem' }}>
               <button
                 type="button"
                 onClick={() => onOverridePose(null)}
-                className={`btn-prism ${overridePose === null ? 'btn-prism--primary' : 'btn-prism--ghost'}`}
-                style={{ minHeight: '28px', padding: '0.2rem 0.45rem', fontSize: '0.68rem' }}
+                className={`btn-anime ${overridePose === null ? 'btn-anime--primary' : 'btn-anime--ghost'}`}
+                style={{ minHeight: '28px', padding: '0.18rem 0.45rem', fontSize: '0.68rem' }}
               >
                 Auto
               </button>
@@ -113,8 +106,8 @@ export function DevMotionDebug({
                   key={p}
                   type="button"
                   onClick={() => onOverridePose(p)}
-                  className={`btn-prism ${overridePose === p ? 'btn-prism--cyan' : 'btn-prism--ghost'}`}
-                  style={{ minHeight: '28px', padding: '0.2rem 0.45rem', fontSize: '0.68rem' }}
+                  className={`btn-anime ${overridePose === p ? 'btn-anime--gold' : 'btn-anime--ghost'}`}
+                  style={{ minHeight: '28px', padding: '0.18rem 0.45rem', fontSize: '0.68rem' }}
                 >
                   {p}
                 </button>
@@ -126,8 +119,8 @@ export function DevMotionDebug({
             <button
               type="button"
               onClick={onTriggerTestSlash}
-              className="btn-prism btn-prism--cyan"
-              style={{ minHeight: '32px', padding: '0.3rem 0.55rem', fontSize: '0.7rem' }}
+              className="btn-anime btn-anime--gold"
+              style={{ minHeight: '30px', padding: '0.25rem 0.55rem', fontSize: '0.7rem' }}
             >
               <Sword size={13} aria-hidden="true" />
               Slash VFX
@@ -135,8 +128,8 @@ export function DevMotionDebug({
             <button
               type="button"
               onClick={toggleReducedMotion}
-              className="btn-prism btn-prism--ghost"
-              style={{ minHeight: '32px', padding: '0.3rem 0.55rem', fontSize: '0.7rem' }}
+              className="btn-anime btn-anime--ghost"
+              style={{ minHeight: '30px', padding: '0.25rem 0.55rem', fontSize: '0.7rem' }}
             >
               <Sparkles size={13} aria-hidden="true" />
               {reducedMotion ? 'Motion: Min' : 'Motion: On'}
@@ -144,8 +137,8 @@ export function DevMotionDebug({
             <button
               type="button"
               onClick={toggleSound}
-              className="btn-prism btn-prism--ghost"
-              style={{ minHeight: '32px', padding: '0.3rem 0.55rem', fontSize: '0.7rem' }}
+              className="btn-anime btn-anime--ghost"
+              style={{ minHeight: '30px', padding: '0.25rem 0.55rem', fontSize: '0.7rem' }}
             >
               {soundEnabled ? <Volume2 size={13} /> : <VolumeX size={13} />}
             </button>

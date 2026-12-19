@@ -101,52 +101,18 @@ export function SenaCharacter({
         userSelect: 'none',
       }}
     >
-      {/* Concentric Brass Astrolabe Halo Behind Character */}
-      <motion.svg
-        aria-hidden="true"
-        viewBox="0 0 360 360"
-        animate={reducedMotion ? undefined : { rotate: 360 }}
-        transition={reducedMotion ? undefined : { duration: 48, repeat: Infinity, ease: 'linear' }}
-        style={{
-          position: 'absolute',
-          top: '6%',
-          width: 'min(82%, 370px)',
-          height: 'auto',
-          opacity: 0.34,
-          zIndex: 0,
-        }}
-      >
-        <circle
-          cx="180"
-          cy="180"
-          r="158"
-          fill="none"
-          stroke="#F5B85A"
-          strokeWidth="1"
-          strokeDasharray="10 8"
-        />
-        <circle cx="180" cy="180" r="126" fill="none" stroke="#38E2D4" strokeWidth="0.9" />
-        <polygon
-          points="180,28 312,256 48,256"
-          fill="none"
-          stroke="#F5B85A"
-          strokeWidth="0.7"
-          strokeOpacity="0.45"
-        />
-      </motion.svg>
-
-      {/* Subtle Grounding Aura Below Boots */}
+      {/* Subtle Warm Floor Shadow Grounding Sena on the Tatami / Timber Deck */}
       <div
         aria-hidden="true"
         style={{
           position: 'absolute',
           bottom: '2%',
-          width: '62%',
-          maxWidth: '300px',
-          height: '28px',
+          width: '56%',
+          maxWidth: '280px',
+          height: '24px',
           borderRadius: '50%',
           background:
-            'radial-gradient(ellipse at center, rgba(56, 226, 212, 0.25) 0%, rgba(245, 184, 90, 0.12) 45%, rgba(7, 10, 20, 0) 75%)',
+            'radial-gradient(ellipse at center, rgba(10, 8, 12, 0.72) 0%, rgba(212, 166, 90, 0.14) 45%, rgba(11, 10, 14, 0) 75%)',
           zIndex: 1,
         }}
       />

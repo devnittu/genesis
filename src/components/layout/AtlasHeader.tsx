@@ -1,25 +1,32 @@
 import { useEffect, useState } from 'react';
-import { Box, Compass, Menu, Sparkles, Volume2, VolumeX, X } from 'lucide-react';
+import { Box, Footprints, Menu, Sparkles, Volume2, VolumeX, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useMotionPreferences } from '../../controllers/MotionPreferencesContext';
 import { useSoundFx } from '../../controllers/useSoundFx';
 import { CHAPTERS } from '../../data/chapters';
-import { EVENT_INFO } from '../../data/eventData';
 
 interface AtlasHeaderProps {
   activeChapterId: string;
   availableChapterCount?: number;
   onSelectChapter?: (chapterId: string) => void;
+  walkMode?: boolean;
+  onToggleWalkMode?: () => void;
+  citadel3dActive?: boolean;
 }
 
 /**
- * Persistent accessible top bar providing conventional navigation fallback,
- * 3D World toggle, explicit Reduced-Motion toggle, Audio toggle, and Registration status.
+ * Clean Japanese editorial top bar:
+ * - Vermilion Hanko seal + GENESIS wordmark in Kaisei Tokumin
+ * - Direct chapter navigation
+ * - Walk Inside 3D Castle toggle + 3D / Motion / SFX accessibility controls
  */
 export function AtlasHeader({
   activeChapterId,
   availableChapterCount = CHAPTERS.length,
   onSelectChapter,
+  walkMode = false,
+  onToggleWalkMode,
+  citadel3dActive = false,
 }: AtlasHeaderProps) {
   const {
     reducedMotion,
@@ -61,10 +68,10 @@ export function AtlasHeader({
         top: 0,
         zIndex: 'var(--z-header)',
         height: 'var(--header-height)',
-        background: 'rgba(7, 10, 20, 0.86)',
-        backdropFilter: 'blur(12px)',
-        WebkitBackdropFilter: 'blur(12px)',
-        borderBottom: '1px solid rgba(245, 184, 90, 0.2)',
+        background: 'rgba(11, 10, 14, 0.86)',
+        backdropFilter: 'blur(10px)',
+        WebkitBackdropFilter: 'blur(10px)',
+        borderBottom: '1px solid rgba(212, 166, 90, 0.2)',
       }}
     >
       <div
@@ -77,7 +84,7 @@ export function AtlasHeader({
           gap: '0.75rem',
         }}
       >
-        {/* Brand Crest */}
+        {/* Brand Crest with Traditional Vermilion Hanko Seal */}
         <a
           href="#prologue"
           onClick={(e) => {
@@ -87,62 +94,54 @@ export function AtlasHeader({
           style={{
             display: 'inline-flex',
             alignItems: 'center',
-            gap: '0.65rem',
+            gap: '0.6rem',
             textDecoration: 'none',
+            flexShrink: 0,
           }}
         >
           <span
             aria-hidden="true"
             style={{
-              width: '30px',
-              height: '30px',
-              borderRadius: '6px',
-              border: '1px solid var(--accent-gold)',
+              width: '28px',
+              height: '28px',
+              borderRadius: '2px',
+              border: '1px solid rgba(201, 64, 56, 0.85)',
+              background: 'rgba(201, 64, 56, 0.18)',
+              color: '#f4b7ae',
               display: 'inline-flex',
               alignItems: 'center',
               justifyContent: 'center',
-              background: 'rgba(245, 184, 90, 0.1)',
-              color: 'var(--accent-gold)',
+              fontFamily: 'var(--font-crest)',
+              fontSize: '0.88rem',
+              fontWeight: 800,
             }}
           >
-            <Compass size={16} />
+            創
           </span>
-          <span>
+          <span style={{ whiteSpace: 'nowrap' }}>
             <span
               style={{
                 display: 'block',
                 fontFamily: 'var(--font-crest)',
-                fontWeight: 700,
-                fontSize: '1.05rem',
-                letterSpacing: '0.12em',
+                fontWeight: 800,
+                fontSize: '1.08rem',
+                letterSpacing: '0.14em',
                 color: 'var(--text-primary)',
-                lineHeight: 1.1,
+                lineHeight: 1.05,
               }}
             >
-              {EVENT_INFO.name}
-            </span>
-            <span
-              style={{
-                display: 'block',
-                fontFamily: 'var(--font-mono)',
-                fontSize: '0.64rem',
-                letterSpacing: '0.1em',
-                color: 'var(--text-muted)',
-                textTransform: 'uppercase',
-              }}
-            >
-              {EVENT_INFO.worldSubtitle}
+              GENESIS
             </span>
           </span>
         </a>
 
-        {/* Desktop Quick Links */}
+        {/* Desktop Chapter Links */}
         <nav aria-label="Primary chapter atlas" className="atlas-desktop-nav">
           <ul
             style={{
               display: 'flex',
               alignItems: 'center',
-              gap: '0.25rem',
+              gap: '0.2rem',
               listStyle: 'none',
               margin: 0,
               padding: 0,
@@ -162,16 +161,15 @@ export function AtlasHeader({
                     style={{
                       display: 'inline-flex',
                       alignItems: 'center',
-                      padding: '0.32rem 0.48rem',
-                      borderRadius: '5px',
+                      padding: '0.32rem 0.52rem',
+                      borderRadius: '2px',
                       fontFamily: 'var(--font-display)',
-                      fontSize: '0.78rem',
+                      fontSize: '0.82rem',
                       fontWeight: isActive ? 700 : 500,
                       textDecoration: 'none',
                       color: isActive ? 'var(--accent-gold-bright)' : 'var(--text-secondary)',
-                      background: isActive ? 'rgba(245, 184, 90, 0.14)' : 'transparent',
-                      border: isActive
-                        ? '1px solid rgba(245, 184, 90, 0.4)'
+                      borderBottom: isActive
+                        ? '1px solid var(--accent-vermilion)'
                         : '1px solid transparent',
                     }}
                   >
@@ -183,14 +181,28 @@ export function AtlasHeader({
           </ul>
         </nav>
 
-        {/* Controls */}
+        {/* Minimal Controls */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', flexShrink: 0 }}>
-          <span
-            className="hanko-seal hanko-seal--coming-soon atlas-reg-pill"
-            style={{ whiteSpace: 'nowrap', flexShrink: 0 }}
-          >
-            Reg: {EVENT_INFO.status.registration}
-          </span>
+          {citadel3dActive && onToggleWalkMode && (
+            <button
+              type="button"
+              onClick={onToggleWalkMode}
+              aria-pressed={walkMode}
+              aria-label={walkMode ? 'Exit 3D free walk' : 'Walk inside 3D castle'}
+              title={walkMode ? 'Exit 3D free walk' : 'Walk inside 3D castle'}
+              className={`btn-anime ${walkMode ? 'btn-anime--primary' : 'btn-anime--gold'}`}
+              style={{
+                minHeight: '34px',
+                padding: '0.3rem 0.6rem',
+                fontSize: '0.76rem',
+                whiteSpace: 'nowrap',
+                flexShrink: 0,
+              }}
+            >
+              <Footprints size={14} aria-hidden="true" />
+              <span className="atlas-btn-label">{walkMode ? 'Exit Walk' : 'Walk Inside'}</span>
+            </button>
+          )}
 
           <button
             type="button"
@@ -207,14 +219,13 @@ export function AtlasHeader({
                 ? '3D camera flight paused in Reduced Motion mode'
                 : citadel3dEnabled
                   ? 'Switch to 2D artwork backdrop'
-                  : 'Enable 3D Infinite Citadel'
+                  : 'Enable 3D Castle'
             }
-            className="btn-prism btn-prism--ghost"
+            className="btn-anime btn-anime--ghost"
             style={{
-              minHeight: '36px',
-              padding: '0.35rem 0.6rem',
+              minHeight: '34px',
+              padding: '0.3rem 0.55rem',
               fontSize: '0.75rem',
-              fontFamily: 'var(--font-mono)',
               whiteSpace: 'nowrap',
               flexShrink: 0,
             }}
@@ -233,12 +244,11 @@ export function AtlasHeader({
                 : 'Full motion active; switch to reduced motion'
             }
             title={reducedMotion ? 'Switch to Full Motion' : 'Switch to Reduced Motion'}
-            className="btn-prism btn-prism--ghost"
+            className="btn-anime btn-anime--ghost"
             style={{
-              minHeight: '36px',
-              padding: '0.35rem 0.6rem',
+              minHeight: '34px',
+              padding: '0.3rem 0.55rem',
               fontSize: '0.75rem',
-              fontFamily: 'var(--font-mono)',
               whiteSpace: 'nowrap',
               flexShrink: 0,
             }}
@@ -257,12 +267,11 @@ export function AtlasHeader({
                 : 'Sound effects muted; enable sound effects'
             }
             title={soundEnabled ? 'Mute interactive sound effects' : 'Enable subtle sound effects'}
-            className="btn-prism btn-prism--ghost"
+            className="btn-anime btn-anime--ghost"
             style={{
-              minHeight: '36px',
-              padding: '0.35rem 0.6rem',
+              minHeight: '34px',
+              padding: '0.3rem 0.55rem',
               fontSize: '0.75rem',
-              fontFamily: 'var(--font-mono)',
               whiteSpace: 'nowrap',
               flexShrink: 0,
             }}
@@ -281,15 +290,15 @@ export function AtlasHeader({
             aria-expanded={drawerOpen}
             aria-controls="atlas-drawer"
             aria-label="Open chapter index menu"
-            className="btn-prism btn-prism--ghost atlas-menu-btn"
-            style={{ minHeight: '36px', padding: '0.35rem 0.6rem' }}
+            className="btn-anime btn-anime--ghost atlas-menu-btn"
+            style={{ minHeight: '34px', padding: '0.3rem 0.55rem' }}
           >
             {drawerOpen ? <X size={18} /> : <Menu size={18} />}
           </button>
         </div>
       </div>
 
-      {/* Responsive Drawer */}
+      {/* Responsive Index Drawer */}
       <AnimatePresence>
         {drawerOpen && (
           <motion.nav
@@ -304,8 +313,8 @@ export function AtlasHeader({
               top: 'var(--header-height)',
               left: 0,
               right: 0,
-              background: 'var(--surface-glass-strong)',
-              borderBottom: '1px solid var(--border-brass)',
+              background: 'var(--surface-sumi-strong)',
+              borderBottom: '1px solid var(--border-wood)',
               padding: '1rem var(--page-pad-x) 1.25rem',
               zIndex: 'var(--z-header)',
             }}
@@ -332,32 +341,32 @@ export function AtlasHeader({
                     flexDirection: 'column',
                     gap: '0.15rem',
                     padding: '0.65rem 0.8rem',
-                    borderRadius: '6px',
+                    borderRadius: '2px',
                     textDecoration: 'none',
                     background:
                       activeChapterId === ch.id
-                        ? 'rgba(245, 184, 90, 0.16)'
-                        : 'rgba(15, 22, 42, 0.72)',
+                        ? 'rgba(201, 64, 56, 0.16)'
+                        : 'rgba(24, 20, 28, 0.72)',
                     border:
                       activeChapterId === ch.id
-                        ? '1px solid var(--border-brass-strong)'
+                        ? '1px solid rgba(201, 64, 56, 0.65)'
                         : '1px solid var(--border-subtle)',
                   }}
                 >
                   <span
                     style={{
-                      fontFamily: 'var(--font-mono)',
-                      fontSize: '0.68rem',
+                      fontFamily: 'var(--font-display)',
+                      fontSize: '0.72rem',
                       color: 'var(--accent-gold)',
                     }}
                   >
-                    {ch.code} // {ch.location}
+                    {ch.kanjiSeal} · {ch.location}
                   </span>
                   <span
                     style={{
                       fontFamily: 'var(--font-display)',
-                      fontSize: '0.9rem',
-                      fontWeight: 600,
+                      fontSize: '0.94rem',
+                      fontWeight: 700,
                       color: 'var(--text-primary)',
                     }}
                   >
@@ -372,17 +381,13 @@ export function AtlasHeader({
 
       <style>{`
         .atlas-desktop-nav { display: none; }
-        .atlas-reg-pill { display: none; }
         .atlas-btn-label { display: none; }
-        @media (min-width: 640px) {
+        @media (min-width: 720px) {
           .atlas-btn-label { display: inline; }
         }
         @media (min-width: 1180px) {
           .atlas-desktop-nav { display: block; }
           .atlas-menu-btn { display: none; }
-        }
-        @media (min-width: 1380px) {
-          .atlas-reg-pill { display: inline-flex; }
         }
       `}</style>
     </header>

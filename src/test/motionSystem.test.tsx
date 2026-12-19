@@ -49,10 +49,10 @@ describe('Phase 5 Motion & Interaction Loop', () => {
       </MotionPreferencesProvider>
     );
 
-    const strikeBtn = screen.getByRole('button', { name: /Strike: Unveil Genesis/i });
-    fireEvent.click(strikeBtn);
+    const enterBtn = screen.getByRole('button', { name: /Enter the Castle/i });
+    fireEvent.click(enterBtn);
 
-    expect(screen.getByText(/Horizon Unveiled — Reduced Motion Mode/i)).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Replay Prism-Edge Strike/i })).toBeInTheDocument();
+    expect(screen.getByText(/The shoji doors are open/i)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Replay Gate Opening/i })).toBeInTheDocument();
   });
 });

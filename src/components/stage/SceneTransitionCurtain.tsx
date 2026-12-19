@@ -6,8 +6,7 @@ interface SceneTransitionCurtainProps {
 }
 
 /**
- * Brief non-blocking anime title-card wipe triggered during intentional chapter jumps.
- * Automatically pointer-events: none so it never interrupts scrolling or keyboard use.
+ * Brief anime chapter title-card wipe (traditional sumi & vermilion seal aesthetic).
  */
 export function SceneTransitionCurtain({ transition }: SceneTransitionCurtainProps) {
   return (
@@ -27,37 +26,37 @@ export function SceneTransitionCurtain({ transition }: SceneTransitionCurtainPro
         {transition && (
           <motion.div
             key={transition.key}
-            initial={{ opacity: 0, scale: 0.96 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 1.02 }}
-            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -4 }}
+            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
             style={{
-              padding: '0.85rem 1.75rem',
-              borderRadius: '8px',
-              background: 'rgba(7, 10, 20, 0.9)',
-              border: '1px solid var(--border-brass-strong)',
-              boxShadow: '0 24px 60px rgba(0, 0, 0, 0.7), 0 0 28px rgba(56, 226, 212, 0.2)',
+              padding: '0.85rem 1.85rem',
+              borderRadius: '2px',
+              background: 'rgba(11, 10, 14, 0.92)',
+              border: '1px solid rgba(212, 166, 90, 0.42)',
+              borderLeft: '3px solid var(--accent-vermilion)',
               textAlign: 'center',
             }}
           >
             <div
               style={{
-                fontFamily: 'var(--font-mono)',
-                fontSize: '0.72rem',
+                fontFamily: 'var(--font-display)',
+                fontSize: '0.76rem',
                 letterSpacing: '0.16em',
-                color: 'var(--accent-cyan)',
+                color: 'var(--accent-gold)',
                 textTransform: 'uppercase',
               }}
             >
-              {transition.chapterCode} // {transition.location}
+              {transition.kanjiSeal} · {transition.location}
             </div>
             <div
               style={{
-                marginTop: '0.15rem',
+                marginTop: '0.2rem',
                 fontFamily: 'var(--font-display)',
-                fontSize: '1.15rem',
+                fontSize: '1.25rem',
                 fontWeight: 700,
-                color: 'var(--accent-gold-bright)',
+                color: 'var(--text-primary)',
               }}
             >
               {transition.chapterTitle}

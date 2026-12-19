@@ -129,7 +129,7 @@ export function SponsorEnquiryForm({ endpointOverride, fetchImpl }: SponsorEnqui
   };
 
   return (
-    <div className="loom-panel" style={{ padding: '1.35rem' }}>
+    <div className="washi-sheet" style={{ padding: '1.35rem 1.45rem' }}>
       <div
         style={{
           display: 'flex',
@@ -141,8 +141,8 @@ export function SponsorEnquiryForm({ endpointOverride, fetchImpl }: SponsorEnqui
         }}
       >
         <div>
-          <div className="chapter-code" style={{ marginBottom: '0.2rem' }}>
-            ALLIANCE // PARTNERSHIP ENQUIRY
+          <div className="chapter-code" style={{ fontSize: '0.7rem', marginBottom: '0.15rem' }}>
+            Council Correspondence
           </div>
           <h3
             style={{
@@ -164,11 +164,11 @@ export function SponsorEnquiryForm({ endpointOverride, fetchImpl }: SponsorEnqui
         </span>
       </div>
 
-      <form onSubmit={handleSubmit} noValidate style={{ display: 'grid', gap: '0.9rem' }}>
+      <form onSubmit={handleSubmit} noValidate style={{ display: 'grid', gap: '0.85rem' }}>
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(min(220px, 100%), 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(210px, 100%), 1fr))',
             gap: '0.85rem',
           }}
         >
@@ -221,7 +221,7 @@ export function SponsorEnquiryForm({ endpointOverride, fetchImpl }: SponsorEnqui
             className="sponsor-input"
           >
             {INTEREST_OPTIONS.map((opt) => (
-              <option key={opt} value={opt} style={{ background: '#0b1020', color: '#f5f2ea' }}>
+              <option key={opt} value={opt} style={{ background: '#131118', color: '#f3ede1' }}>
                 {opt}
               </option>
             ))}
@@ -259,7 +259,7 @@ export function SponsorEnquiryForm({ endpointOverride, fetchImpl }: SponsorEnqui
           <button
             type="submit"
             disabled={submitting}
-            className="btn-prism btn-prism--primary"
+            className="btn-anime btn-anime--primary"
           >
             {submitting ? (
               <>
@@ -280,16 +280,14 @@ export function SponsorEnquiryForm({ endpointOverride, fetchImpl }: SponsorEnqui
         </div>
       </form>
 
-      {/* Honest Result States */}
       {result?.status === 'confirmed' && (
         <div
           role="status"
-          className="loom-panel"
+          className="washi-sheet"
           style={{
             marginTop: '1rem',
             padding: '0.95rem 1rem',
-            borderColor: 'var(--accent-emerald)',
-            background: 'rgba(63, 216, 154, 0.12)',
+            borderLeftColor: 'var(--accent-emerald)',
             display: 'flex',
             gap: '0.7rem',
             alignItems: 'flex-start',
@@ -310,22 +308,21 @@ export function SponsorEnquiryForm({ endpointOverride, fetchImpl }: SponsorEnqui
       {result?.status === 'unconfigured' && (
         <div
           role="status"
-          className="loom-panel"
+          className="washi-sheet"
           style={{
             marginTop: '1rem',
             padding: '1rem',
-            borderColor: 'var(--accent-cyan)',
-            background: 'rgba(56, 226, 212, 0.08)',
+            borderLeftColor: 'var(--accent-gold)',
           }}
         >
           <div style={{ display: 'flex', gap: '0.7rem', alignItems: 'flex-start' }}>
             <ServerOff
               size={19}
-              style={{ color: 'var(--accent-cyan)', flexShrink: 0, marginTop: '2px' }}
+              style={{ color: 'var(--accent-gold-bright)', flexShrink: 0, marginTop: '2px' }}
               aria-hidden="true"
             />
             <div style={{ minWidth: 0 }}>
-              <strong style={{ display: 'block', color: 'var(--accent-cyan)' }}>
+              <strong style={{ display: 'block', color: 'var(--accent-gold-bright)' }}>
                 Not Sent — No Live Backend Connected Yet
               </strong>
               <p style={{ margin: '0.25rem 0 0.7rem', fontSize: '0.88rem', color: 'var(--text-secondary)' }}>
@@ -335,7 +332,7 @@ export function SponsorEnquiryForm({ endpointOverride, fetchImpl }: SponsorEnqui
               <button
                 type="button"
                 onClick={copySummary}
-                className="btn-prism btn-prism--cyan"
+                className="btn-anime btn-anime--gold"
                 style={{ minHeight: '36px', padding: '0.35rem 0.8rem', fontSize: '0.8rem' }}
               >
                 <Copy size={14} aria-hidden="true" />
@@ -349,12 +346,11 @@ export function SponsorEnquiryForm({ endpointOverride, fetchImpl }: SponsorEnqui
       {result?.status === 'error' && (
         <div
           role="alert"
-          className="loom-panel"
+          className="washi-sheet"
           style={{
             marginTop: '1rem',
             padding: '0.95rem 1rem',
-            borderColor: 'var(--accent-vermilion)',
-            background: 'var(--accent-vermilion-soft)',
+            borderLeftColor: 'var(--accent-vermilion)',
             display: 'flex',
             gap: '0.7rem',
             alignItems: 'flex-start',
@@ -366,7 +362,7 @@ export function SponsorEnquiryForm({ endpointOverride, fetchImpl }: SponsorEnqui
             aria-hidden="true"
           />
           <div>
-            <strong style={{ display: 'block', color: '#ff9ba5' }}>Delivery Failed</strong>
+            <strong style={{ display: 'block', color: '#f4b7ae' }}>Delivery Failed</strong>
             <span style={{ fontSize: '0.88rem', color: 'var(--text-primary)' }}>
               {result.errorMessage}
             </span>
@@ -377,34 +373,34 @@ export function SponsorEnquiryForm({ endpointOverride, fetchImpl }: SponsorEnqui
       <style>{`
         .sponsor-field-label {
           display: block;
-          margin-bottom: 0.35rem;
-          font-family: var(--font-mono);
-          font-size: 0.75rem;
+          margin-bottom: 0.3rem;
+          font-family: var(--font-display);
+          font-size: 0.78rem;
           letter-spacing: 0.04em;
           color: var(--text-secondary);
         }
         .sponsor-input {
           width: 100%;
           min-height: 42px;
-          padding: 0.55rem 0.75rem;
-          border-radius: 6px;
+          padding: 0.52rem 0.72rem;
+          border-radius: 2px;
           border: 1px solid var(--border-subtle);
-          background: rgba(7, 10, 20, 0.75);
+          background: rgba(11, 10, 14, 0.82);
           color: var(--text-primary);
           font-size: 0.94rem;
         }
         .sponsor-input:focus {
-          border-color: var(--accent-cyan);
-          outline: 2px solid rgba(56, 226, 212, 0.35);
+          border-color: var(--accent-gold);
+          outline: 2px solid rgba(212, 166, 90, 0.35);
           outline-offset: 1px;
         }
         .sponsor-input[aria-invalid='true'] {
           border-color: var(--accent-vermilion);
         }
         .sponsor-field-error {
-          margin: 0.3rem 0 0;
+          margin: 0.25rem 0 0;
           font-size: 0.8rem;
-          color: #ff9ba5;
+          color: #f4b7ae;
         }
         .spin-icon {
           animation: genesis-spin 0.9s linear infinite;
