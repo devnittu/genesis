@@ -1,0 +1,59 @@
+:root {
+  /* Core Palette — Kintsugi Horizon */
+  --bg-void: #070a14;
+  --bg-indigo: #0d1326;
+  --bg-deep: #0b1020;
+  --surface-glass: rgba(11, 16, 32, 0.84);
+  --surface-glass-strong: rgba(13, 19, 38, 0.94);
+  --surface-elevated: rgba(20, 28, 54, 0.92);
+  --surface-card: rgba(15, 22, 42, 0.78);
+
+  /* Typography Ink */
+  --text-primary: #f5f2ea;
+  --text-secondary: #c0cae2;
+  --text-muted: #8b98b8;
+
+  /* Kintsugi & Prism-Edge Accents */
+  --accent-gold: #f5b85a;
+  --accent-gold-bright: #ffd992;
+  --accent-gold-soft: rgba(245, 184, 90, 0.2);
+  --accent-cyan: #38e2d4;
+  --accent-cyan-soft: rgba(56, 226, 212, 0.16);
+  --accent-vermilion: #ff5d6c;
+  --accent-vermilion-soft: rgba(255, 93, 108, 0.16);
+  --accent-emerald: #3fd89a;
+
+  /* Borders */
+  --border-brass: rgba(245, 184, 90, 0.3);
+  --border-brass-strong: rgba(245, 184, 90, 0.58);
+  --border-cyan: rgba(56, 226, 212, 0.42);
+  --border-subtle: rgba(192, 202, 226, 0.14);
+
+  /* Typography Families */
+  --font-crest: 'Cinzel', Georgia, serif;
+  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Layout & Spacing */
+  --container-max: 1240px;
+  --header-height: 68px;
+  --section-pad-y: clamp(4.5rem, 8vw, 7rem);
+  --page-pad-x: clamp(1rem, 3.8vw, 2.75rem);
+
+  /* Motion Tokens */
+  --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 180ms;
+  --duration-medium: 420ms;
+  --duration-slow: 760ms;
+
+  /* Z-index Hierarchy */
+  --z-backdrop: 0;
+  --z-canvas: 5;
+  --z-character: 10;
+  --z-vfx: 15;
+  --z-content: 20;
+  --z-rail: 35;
+  --z-header: 50;
+  --z-overlay: 70;
+}

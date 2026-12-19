@@ -1,0 +1,297 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--bg-void);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-height) + 18px);
+}
+
+html[data-reduced-motion='true'] {
+  scroll-behavior: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at 75% 15%, #121b38 0%, var(--bg-void) 58%);
+  color: var(--text-primary);
+  overflow-x: clip;
+}
+
+img,
+svg,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-cyan);
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: -120px;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  background: var(--accent-gold);
+  color: var(--bg-void);
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 4px;
+  transition: top var(--duration-fast) var(--ease-cinematic);
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--page-pad-x);
+}
+
+/* Chamfered Kintsugi Panel */
+.loom-panel {
+  position: relative;
+  background: var(--surface-glass);
+  border: 1px solid var(--border-brass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 10px;
+  box-shadow:
+    0 20px 50px rgba(3, 5, 14, 0.55),
+    inset 0 1px 0 rgba(255, 217, 146, 0.14);
+}
+
+.loom-panel::before,
+.loom-panel::after {
+  content: '';
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+}
+
+.loom-panel::before {
+  top: -1px;
+  left: -1px;
+  border-top: 2px solid var(--accent-gold);
+  border-left: 2px solid var(--accent-gold);
+  border-top-left-radius: 10px;
+}
+
+.loom-panel::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 2px solid var(--accent-cyan);
+  border-right: 2px solid var(--accent-cyan);
+  border-bottom-right-radius: 10px;
+}
+
+/* Hanko Seal Badges — distinguishes Confirmed Facts vs Placeholders vs Fiction */
+.hanko-seal {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.hanko-seal--confirmed {
+  background: rgba(245, 184, 90, 0.14);
+  border: 1px solid rgba(245, 184, 90, 0.55);
+  color: var(--accent-gold-bright);
+}
+
+.hanko-seal--coming-soon {
+  background: rgba(56, 226, 212, 0.12);
+  border: 1px solid rgba(56, 226, 212, 0.5);
+  color: var(--accent-cyan);
+}
+
+.hanko-seal--placeholder {
+  background: rgba(139, 152, 184, 0.1);
+  border: 1px dashed rgba(245, 184, 90, 0.48);
+  color: #e2cfa4;
+}
+
+.hanko-seal--story {
+  background: rgba(20, 28, 54, 0.75);
+  border: 1px solid rgba(192, 202, 226, 0.28);
+  color: var(--text-secondary);
+}
+
+.hanko-seal--error {
+  background: var(--accent-vermilion-soft);
+  border: 1px solid rgba(255, 93, 108, 0.55);
+  color: #ff9ba5;
+}
+
+/* Primary & Ghost Action Buttons */
+.btn-prism {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 44px;
+  padding: 0.7rem 1.35rem;
+  border-radius: 6px;
+  font-family: var(--font-display);
+  font-size: 0.94rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition:
+    transform var(--duration-fast) var(--ease-cinematic),
+    background-color var(--duration-fast) ease,
+    border-color var(--duration-fast) ease,
+    box-shadow var(--duration-fast) ease;
+}
+
+.btn-prism:disabled {
+  opacity: 0.58;
+  cursor: not-allowed;
+}
+
+.btn-prism--primary {
+  background: linear-gradient(135deg, #f5b85a 0%, #e59838 100%);
+  color: #070a14;
+  border-color: rgba(255, 225, 168, 0.65);
+  box-shadow: 0 8px 24px rgba(245, 184, 90, 0.24);
+}
+
+.btn-prism--primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 28px rgba(245, 184, 90, 0.34);
+}
+
+.btn-prism--cyan {
+  background: rgba(56, 226, 212, 0.14);
+  color: var(--accent-cyan);
+  border-color: var(--border-cyan);
+}
+
+.btn-prism--cyan:hover:not(:disabled) {
+  background: rgba(56, 226, 212, 0.22);
+  transform: translateY(-1px);
+}
+
+.btn-prism--ghost {
+  background: rgba(15, 22, 42, 0.72);
+  color: var(--text-primary);
+  border-color: var(--border-subtle);
+}
+
+.btn-prism--ghost:hover:not(:disabled) {
+  border-color: var(--border-brass-strong);
+  background: rgba(22, 31, 58, 0.88);
+}
+
+/* Chapter Section Baseline */
+.chapter-section {
+  position: relative;
+  padding-block: var(--section-pad-y);
+  border-top: 1px solid rgba(245, 184, 90, 0.12);
+  overflow-x: clip;
+}
+
+.chapter-eyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 0.85rem;
+}
+
+.chapter-code {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  color: var(--accent-gold);
+  text-transform: uppercase;
+}
+
+.chapter-heading {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3.4vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+}
+
+.chapter-lead {
+  margin: 0 0 1.5rem;
+  color: var(--text-secondary);
+  font-size: clamp(1rem, 1.4vw, 1.125rem);
+  max-width: 62ch;
+}
+
+/* Blueprint Coordinate Grid Subtle Texture */
+.blueprint-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(56, 226, 212, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 226, 212, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+@media (max-width: 767px) {
+  .chapter-section {
+    padding-block: 3.5rem;
+  }
+}
