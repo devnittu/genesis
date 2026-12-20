@@ -231,18 +231,13 @@ a {
 .genesis-crest-title {
   margin: 0 0 0.45rem;
   font-family: var(--font-jp-display);
-  font-size: clamp(2.7rem, 8.6vw, 7.1rem);
+  font-size: clamp(1.95rem, 7.8vw, 7.1rem);
   font-weight: 400;
   line-height: 1.04;
-  letter-spacing: 0.08em;
+  letter-spacing: clamp(0.03em, 0.25vw, 0.08em);
+  white-space: nowrap;
   color: var(--text-primary);
   text-shadow: 0 6px 34px rgba(0, 0, 0, 0.9);
-}
-
-@media (min-width: 540px) {
-  .genesis-crest-title {
-    white-space: nowrap;
-  }
 }
 
 .genesis-crest-title--unveiled {

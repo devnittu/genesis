@@ -1976,6 +1976,7 @@ export default function BigJapaneseCastle3D({
     const thirdCamSmoothPos = new THREE.Vector3();
     const thirdCamSmoothLook = new THREE.Vector3();
     let thirdCamInitialized = false;
+    let avatarCourtyardOffset = enteredRef.current ? 0 : 1;
     let currentFov = 58;
 
     const animate = () => {
@@ -2236,9 +2237,18 @@ export default function BigJapaneseCastle3D({
       }
 
       if (cameraModeRef.current === 'third') {
+        avatarCourtyardOffset = THREE.MathUtils.lerp(
+          avatarCourtyardOffset,
+          enteredRef.current ? 0 : 1,
+          damp * 1.4
+        );
         avatarRig.root.visible = true;
-        avatarRig.root.position.set(playerPos.x, smoothedFloorY + jumpOffsetY, playerPos.z);
-        avatarRig.root.rotation.y = avatarYaw;
+        avatarRig.root.position.set(
+          playerPos.x + avatarCourtyardOffset * 3.1,
+          smoothedFloorY + jumpOffsetY,
+          playerPos.z - avatarCourtyardOffset * 2.4
+        );
+        avatarRig.root.rotation.y = avatarYaw + avatarCourtyardOffset * 0.24;
         avatarRig.update({
           elapsed,
           dt,
@@ -2248,13 +2258,15 @@ export default function BigJapaneseCastle3D({
         });
 
         // Smooth Over-the-Shoulder 3rd-Person Camera clamped neatly inside castle bounds
+        // (dead-center symmetrical at Courtyard arrival while avatar waits calmly to the right)
+        const shoulderOffset = 0.55 * (1 - avatarCourtyardOffset);
         const camForwardX = -Math.sin(yaw) * Math.cos(pitch * 0.55);
         const camForwardZ = -Math.cos(yaw) * Math.cos(pitch * 0.55);
         const camRightX = Math.cos(yaw);
         const camRightZ = -Math.sin(yaw);
 
-        const rawCamX = playerPos.x - camForwardX * 4.2 + camRightX * 0.55;
-        const rawCamZ = playerPos.z - camForwardZ * 4.2 + camRightZ * 0.55;
+        const rawCamX = playerPos.x - camForwardX * 4.2 + camRightX * shoulderOffset;
+        const rawCamZ = playerPos.z - camForwardZ * 4.2 + camRightZ * shoulderOffset;
         const clampedCam = resolveCastleWalkStep(
           playerPos.x,
           playerPos.z,
@@ -2266,9 +2278,9 @@ export default function BigJapaneseCastle3D({
         const rawCamY = smoothedFloorY + jumpOffsetY + 2.85 - Math.sin(pitch) * 2.1;
         thirdCamPos.set(clampedCam.x, Math.max(smoothedFloorY + 1.25, rawCamY), clampedCam.z);
         thirdCamLook.set(
-          playerPos.x + camForwardX * 3.5 + camRightX * 0.35,
+          playerPos.x + camForwardX * 3.5 + camRightX * (shoulderOffset * 0.64),
           smoothedFloorY + jumpOffsetY + 1.65 + Math.sin(pitch) * 2.6,
-          playerPos.z + camForwardZ * 3.5 + camRightZ * 0.35
+          playerPos.z + camForwardZ * 3.5 + camRightZ * (shoulderOffset * 0.64)
         );
 
         if (!thirdCamInitialized) {
