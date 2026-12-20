@@ -178,10 +178,10 @@ export function PrologueSection({
           <p
             style={{
               margin: '0 0 0.65rem',
-              fontFamily: 'var(--font-jp-display)',
-              fontSize: 'clamp(1.08rem, 2.65vw, 2.25rem)',
-              fontWeight: 400,
-              letterSpacing: '0.11em',
+              fontFamily: 'var(--font-display)',
+              fontSize: 'clamp(1.05rem, 2.5vw, 2.15rem)',
+              fontWeight: 700,
+              letterSpacing: '0.14em',
               textTransform: 'uppercase',
               color: 'var(--accent-gold-bright)',
               textShadow: '0 4px 20px rgba(0, 0, 0, 0.9)',

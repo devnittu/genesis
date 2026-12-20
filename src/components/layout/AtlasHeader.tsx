@@ -122,10 +122,10 @@ export function AtlasHeader({
             <span
               style={{
                 display: 'block',
-                fontFamily: 'var(--font-jp-display)',
-                fontWeight: 400,
+                fontFamily: 'var(--font-crest)',
+                fontWeight: 800,
                 fontSize: 'clamp(0.86rem, 2.2vw, 1.06rem)',
-                letterSpacing: '0.1em',
+                letterSpacing: '0.12em',
                 color: 'var(--text-primary)',
                 lineHeight: 1.05,
               }}
