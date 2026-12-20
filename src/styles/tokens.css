@@ -24,10 +24,10 @@
   --border-wood-strong: rgba(212, 166, 90, 0.5);
   --border-subtle: rgba(243, 237, 225, 0.14);
 
-  /* Authentic Clean Japanese-Proportioned Typography */
-  --font-jp-display: 'Kaisei Tokumin', 'Shippori Mincho', Georgia, serif;
-  --font-jp-calligraphy: 'Shippori Mincho', Georgia, serif;
-  --font-crest: 'Kaisei Tokumin', 'Shippori Mincho', Georgia, serif;
+  /* Shojumaru Japanese-Styled English Display & Clean Mincho/Gothic Stack */
+  --font-jp-display: 'Shojumaru', 'RocknRoll One', 'Kaisei Tokumin', sans-serif;
+  --font-jp-calligraphy: 'Shojumaru', 'RocknRoll One', 'Shippori Mincho', sans-serif;
+  --font-crest: 'Shojumaru', 'RocknRoll One', 'Kaisei Tokumin', serif;
   --font-display: 'Shippori Mincho', Georgia, serif;
   --font-body: 'Zen Kaku Gothic New', 'Hiragino Kaku Gothic ProN', system-ui, sans-serif;
   --font-mono: 'Shippori Mincho', Georgia, serif;

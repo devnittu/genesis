@@ -204,10 +204,10 @@ export function CastleHud({
               </span>
               <span
                 style={{
-                  fontFamily: 'var(--font-crest)',
-                  fontWeight: 800,
+                  fontFamily: 'var(--font-jp-display)',
+                  fontWeight: 400,
                   fontSize: 'clamp(0.84rem, 3.1vw, 1.05rem)',
-                  letterSpacing: 'clamp(0.04em, 0.3vw, 0.12em)',
+                  letterSpacing: 'clamp(0.04em, 0.3vw, 0.1em)',
                   color: 'var(--text-primary)',
                 }}
               >
@@ -374,10 +374,10 @@ export function CastleHud({
                 id="gate-title"
                 className="genesis-crest-title"
                 style={{
-                  fontFamily: 'var(--font-crest)',
-                  fontSize: 'clamp(2.35rem, 8.4vw, 6.8rem)',
-                  fontWeight: 800,
-                  letterSpacing: 'clamp(0.05em, 0.35vw, 0.12em)',
+                  fontFamily: 'var(--font-jp-display)',
+                  fontSize: 'clamp(1.9rem, 7.6vw, 6.4rem)',
+                  fontWeight: 400,
+                  letterSpacing: 'clamp(0.03em, 0.25vw, 0.08em)',
                   whiteSpace: 'nowrap',
                   color: '#fcf5e6',
                   marginBottom: '0.4rem',
@@ -391,13 +391,13 @@ export function CastleHud({
               <p
                 style={{
                   margin: '0 0 0.85rem',
-                  fontFamily: 'var(--font-display)',
-                  fontSize: 'clamp(1.05rem, 2.5vw, 2.15rem)',
-                  fontWeight: 700,
-                  letterSpacing: '0.14em',
+                  fontFamily: 'var(--font-jp-display)',
+                  fontSize: 'clamp(0.98rem, 2.3vw, 1.95rem)',
+                  fontWeight: 400,
+                  letterSpacing: '0.1em',
                   textTransform: 'uppercase',
                   color: 'var(--accent-gold-bright)',
-                  lineHeight: 1.22,
+                  lineHeight: 1.24,
                   textShadow: '0 4px 24px rgba(0, 0, 0, 0.92)',
                 }}
               >

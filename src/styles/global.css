@@ -228,14 +228,14 @@ a {
 }
 
 /* Monumental Crisp Japanese-Styled English Typography (Shojumaru / Katakana Brush) */
-/* Monumental Clean Japanese-Styled Serif Typography */
+/* Monumental Japanese-Styled English Display Typography (Shojumaru) */
 .genesis-crest-title {
   margin: 0 0 0.45rem;
-  font-family: var(--font-crest);
-  font-size: clamp(2.35rem, 8.4vw, 6.8rem);
-  font-weight: 800;
-  line-height: 1.02;
-  letter-spacing: clamp(0.05em, 0.35vw, 0.12em);
+  font-family: var(--font-jp-display);
+  font-size: clamp(1.9rem, 7.6vw, 6.4rem);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: clamp(0.03em, 0.25vw, 0.08em);
   white-space: nowrap;
   color: var(--text-primary);
   text-shadow: 0 6px 34px rgba(0, 0, 0, 0.9);
