@@ -14,7 +14,6 @@ import { CASTLE_WAYPOINTS, type CastleRoomId } from '../../controllers/castleRoo
 import { useMotionPreferences } from '../../controllers/MotionPreferencesContext';
 import { EVENT_INFO } from '../../data/eventData';
 import type { CameraPovMode, CastleHoverInfo, WalkPadVector } from '../stage/BigJapaneseCastle3D';
-import { SenaCharacter } from '../stage/SenaCharacter';
 
 interface CastleHudProps {
   entered: boolean;
@@ -205,14 +204,14 @@ export function CastleHud({
               </span>
               <span
                 style={{
-                  fontFamily: 'var(--font-crest)',
+                  fontFamily: 'var(--font-jp-display)',
                   fontWeight: 800,
-                  fontSize: 'clamp(0.86rem, 3.3vw, 1.08rem)',
-                  letterSpacing: 'clamp(0.05em, 0.35vw, 0.14em)',
+                  fontSize: 'clamp(0.84rem, 3.1vw, 1.05rem)',
+                  letterSpacing: 'clamp(0.04em, 0.3vw, 0.12em)',
                   color: 'var(--text-primary)',
                 }}
               >
-                {EVENT_INFO.name}
+                {EVENT_INFO.name} 1.0
               </span>
             </a>
 
@@ -323,7 +322,7 @@ export function CastleHud({
       <main id="main-content" tabIndex={-1}>
         {entered && <h1 className="sr-only">GENESIS Hackathon — Interactive 3D Castle</h1>}
 
-        {/* Clean Castle Gate Arrival Screen (Fades back smoothly when exiting the Gate) */}
+        {/* Centered Monumental Japanese-Font Hero Arrival Screen */}
         {!entered && (
         <section
           aria-labelledby="gate-title"
@@ -335,38 +334,78 @@ export function CastleHud({
             pointerEvents: 'none',
             display: 'flex',
             alignItems: 'center',
+            justifyContent: 'center',
+            padding: 'calc(var(--header-height) + 1rem) 1rem 2rem',
           }}
         >
-          {/* Left-edge legibility wash only */}
+          {/* Subtle centered contrast vignette preserving full 3D Gate visibility */}
           <div
             aria-hidden="true"
             style={{
               position: 'absolute',
               inset: 0,
               background:
-                'linear-gradient(95deg, rgba(10, 9, 13, 0.78) 0%, rgba(10, 9, 13, 0.35) 45%, rgba(10, 9, 13, 0.04) 100%)',
+                'radial-gradient(ellipse at 50% 46%, rgba(10, 9, 13, 0.68) 0%, rgba(10, 9, 13, 0.28) 54%, rgba(10, 9, 13, 0.08) 100%)',
             }}
           />
 
           <div
-            className="container gate-arrival-grid"
+            className="container gate-arrival-center"
             style={{ position: 'relative', zIndex: 2, pointerEvents: 'none' }}
           >
-            <div style={{ pointerEvents: 'none', maxWidth: '50ch' }}>
-              <div className="chapter-eyebrow">
+            <div
+              style={{
+                pointerEvents: 'none',
+                maxWidth: '46rem',
+                marginInline: 'auto',
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                textAlign: 'center',
+              }}
+            >
+              <div className="chapter-eyebrow" style={{ justifyContent: 'center' }}>
                 <span className="chapter-kanji">第一幕 · 門</span>
                 <span className="chapter-code">Otemon Entrance Gate</span>
               </div>
 
-              <h1 id="gate-title" className="genesis-crest-title">
-                {EVENT_INFO.name}
+              <h1
+                id="gate-title"
+                className="genesis-crest-title"
+                style={{
+                  fontFamily: 'var(--font-jp-display)',
+                  fontSize: 'clamp(2.85rem, 8.8vw, 6.4rem)',
+                  letterSpacing: '0.12em',
+                  color: '#fcf5e6',
+                  marginBottom: '0.35rem',
+                  textShadow: '0 6px 32px rgba(0, 0, 0, 0.85)',
+                }}
+              >
+                {EVENT_INFO.name}{' '}
+                <span style={{ color: 'var(--accent-vermilion)' }}>1.0</span>
               </h1>
 
               <p
                 style={{
-                  margin: '0 0 1.25rem',
+                  margin: '0 0 0.85rem',
+                  fontFamily: 'var(--font-jp-calligraphy)',
+                  fontSize: 'clamp(1.25rem, 3.4vw, 2.5rem)',
+                  fontWeight: 700,
+                  letterSpacing: '0.16em',
+                  textTransform: 'uppercase',
+                  color: 'var(--accent-gold-bright)',
+                  lineHeight: 1.25,
+                  textShadow: '0 4px 20px rgba(0, 0, 0, 0.85)',
+                }}
+              >
+                Beginning of Something New
+              </p>
+
+              <p
+                style={{
+                  margin: '0 0 1.45rem',
                   fontFamily: 'var(--font-display)',
-                  fontSize: 'clamp(1rem, 1.6vw, 1.25rem)',
+                  fontSize: 'clamp(0.9rem, 1.4vw, 1.1rem)',
                   color: 'var(--text-secondary)',
                 }}
               >
@@ -377,30 +416,15 @@ export function CastleHud({
                 Prize Pool · Registration {EVENT_INFO.status.registration}
               </p>
 
-              <p
+              <div
                 style={{
-                  margin: '0 0 1.5rem',
-                  paddingLeft: '0.85rem',
-                  borderLeft: '2px solid var(--accent-vermilion)',
-                  color: 'var(--text-primary)',
-                  fontSize: '0.96rem',
+                  display: 'flex',
+                  flexWrap: 'wrap',
+                  justifyContent: 'center',
+                  gap: '0.7rem',
+                  pointerEvents: 'auto',
                 }}
               >
-                <strong
-                  style={{
-                    display: 'block',
-                    fontFamily: 'var(--font-display)',
-                    fontSize: '0.8rem',
-                    color: 'var(--accent-gold-bright)',
-                  }}
-                >
-                  Sena Mizuki
-                </strong>
-                “Step past the cedar gate. Walk the halls yourself, open the doors, and click any
-                shrine or bell inside.”
-              </p>
-
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.7rem', pointerEvents: 'auto' }}>
                 <button
                   type="button"
                   onClick={onEnterCastle}
@@ -426,14 +450,6 @@ export function CastleHud({
                   All Event Facts
                 </button>
               </div>
-            </div>
-
-            <div className="gate-sena-wrap" aria-hidden="true">
-              <SenaCharacter
-                pose="welcome"
-                height="clamp(220px, 46vh, 470px)"
-                enableParallax={false}
-              />
             </div>
           </div>
         </section>
@@ -679,14 +695,8 @@ export function CastleHud({
         .walk-hint-desktop {
           display: none;
         }
-        .gate-arrival-grid {
-          display: grid;
-          grid-template-columns: minmax(0, 1fr);
-          gap: 1rem;
-          align-items: center;
-        }
-        .gate-sena-wrap {
-          display: none;
+        .gate-arrival-center {
+          width: 100%;
         }
         .castle-touch-analog {
           position: fixed;
@@ -794,12 +804,6 @@ export function CastleHud({
           .castle-room-crumb,
           .hud-btn-text {
             display: inline;
-          }
-          .gate-arrival-grid {
-            grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-          }
-          .gate-sena-wrap {
-            display: block;
           }
         }
         @media (min-width: 1120px) {

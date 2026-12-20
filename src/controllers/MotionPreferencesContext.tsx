@@ -18,7 +18,7 @@ const MotionPreferencesContext = createContext<MotionPreferencesContextValue | n
 
 const STORAGE_MOTION_KEY = 'genesis_motion_mode';
 const STORAGE_SOUND_KEY = 'genesis_sound_enabled';
-const STORAGE_3D_KEY = 'genesis_citadel_3d';
+const STORAGE_3D_KEY = 'genesis_citadel_3d_v3';
 
 function getSystemPrefersReduced(): boolean {
   if (typeof window === 'undefined' || !window.matchMedia) return false;
@@ -95,9 +95,8 @@ export function MotionPreferencesProvider({ children }: { children: React.ReactN
     });
   };
 
-  // Interactive 3D Walkable Castle remains active by default even when OS reduced-motion is set;
-  // only explicit user opt-out (2D toggle or explicit Motion: Min) switches to the 2D fallback.
-  const citadel3dEnabled = citadel3dPref && motionMode !== 'reduced';
+  // 3D Walkable Castle is strictly ON by default across all devices unless explicitly toggled off
+  const citadel3dEnabled = citadel3dPref;
 
   const toggleCitadel3d = () => {
     const next = !citadel3dEnabled;

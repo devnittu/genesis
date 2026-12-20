@@ -1045,8 +1045,8 @@ export default function BigJapaneseCastle3D({
 
     addSignboard(courtyardGroup, 0, 8.2, 23.25, 0, 7.6, 2.1, {
       kanji: '創生',
-      title: 'GENESIS CASTLE',
-      subtitle: 'CLICK SHOJI DOORS TO ENTER · ₹60,000 PRIZE POOL',
+      title: 'GENESIS 1.0 CASTLE',
+      subtitle: 'BEGINNING OF SOMETHING NEW · ₹60,000 PRIZE POOL',
       accent: 'vermilion',
     });
 

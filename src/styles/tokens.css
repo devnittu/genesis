@@ -25,6 +25,8 @@
   --border-subtle: rgba(243, 237, 225, 0.14);
 
   /* Authentic Japanese-Proportioned Typography */
+  --font-jp-display: 'Reggae One', 'Kaisei Tokumin', 'Shippori Mincho', Georgia, serif;
+  --font-jp-calligraphy: 'Yuji Syuku', 'Kaisei Tokumin', 'Shippori Mincho', Georgia, serif;
   --font-crest: 'Kaisei Tokumin', 'Shippori Mincho', Georgia, serif;
   --font-display: 'Shippori Mincho', Georgia, serif;
   --font-body: 'Zen Kaku Gothic New', 'Hiragino Kaku Gothic ProN', system-ui, sans-serif;

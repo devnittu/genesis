@@ -32,6 +32,8 @@ describe('POV Camera Toggle & Stylized Anime Avatar Rig', () => {
     );
 
     expect(screen.getByText(/Otemon Entrance Gate/i)).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: /GENESIS 1\.0/i })).toBeInTheDocument();
+    expect(screen.getByText(/Beginning of Something New/i)).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /camera/i })).not.toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: /Enter the Castle/i }));
