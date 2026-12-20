@@ -47,10 +47,10 @@ function GenesisWalkableExperience() {
   const { playDoorSlide, playTempleBell, playChime } = useSoundFx();
   const [webglUnavailable, setWebglUnavailable] = useState(() => !supportsWebGL());
 
-  // 3D Walkable Castle State
+  // 3D Walkable Castle State (3rd-Person POV is the default primary camera)
   const [entered, setEntered] = useState(false);
   const [seated, setSeated] = useState(false);
-  const [cameraMode, setCameraMode] = useState<CameraPovMode>('first');
+  const [cameraMode, setCameraMode] = useState<CameraPovMode>('third');
   const [currentRoom, setCurrentRoom] = useState<CastleRoomId>('prologue');
   const [targetRoom, setTargetRoom] = useState<CastleRoomId>('prologue');
   const [navNonce, setNavNonce] = useState(0);
@@ -75,8 +75,20 @@ function GenesisWalkableExperience() {
 
   const handleEnterCastle = useCallback(() => {
     setEntered(true);
+    setOpenInspector(null);
     setCurrentRoom('calling');
     setTargetRoom('calling');
+    setNavNonce((n) => n + 1);
+    playDoorSlide();
+  }, [playDoorSlide]);
+
+  const handleExitGate = useCallback(() => {
+    setEntered(false);
+    setSeated(false);
+    setHoverInfo(null);
+    setOpenInspector(null);
+    setCurrentRoom('prologue');
+    setTargetRoom('prologue');
     setNavNonce((n) => n + 1);
     playDoorSlide();
   }, [playDoorSlide]);
@@ -109,13 +121,17 @@ function GenesisWalkableExperience() {
 
   const handleNavigateRoom = useCallback(
     (roomId: CastleRoomId) => {
+      if (roomId === 'prologue') {
+        handleExitGate();
+        return;
+      }
       setEntered(true);
       setCurrentRoom(roomId);
       setTargetRoom(roomId);
       setNavNonce((n) => n + 1);
       playChime(659.25);
     },
-    [playChime]
+    [handleExitGate, playChime]
   );
 
   const handleSelectInteractive = useCallback(
@@ -173,6 +189,7 @@ function GenesisWalkableExperience() {
             touchWalkRef={touchWalkRef}
             onHoverInteractive={setHoverInfo}
             onSelectInteractive={handleSelectInteractive}
+            onExitGate={handleExitGate}
             onSeatedChange={setSeated}
             onRoomZoneChange={setCurrentRoom}
             onDoorOpened={playDoorSlide}

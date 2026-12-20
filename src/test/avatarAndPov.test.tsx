@@ -159,4 +159,51 @@ describe('POV Camera Toggle & Stylized Anime Avatar Rig', () => {
     fireEvent.pointerDown(screen.getByRole('button', { name: 'Jump' }), { pointerId: 2 });
     expect(touchWalkRef.current.jumpRequested).toBe(true);
   });
+
+  it('defaults HUD POV state to 3rd person and triggers Exit Gate callback to restore front gate page', () => {
+    const touchWalkRef = createRef<WalkPadVector>() as React.MutableRefObject<WalkPadVector>;
+    touchWalkRef.current = { forward: 0, strafe: 0 };
+    const onNavigateRoom = vi.fn();
+
+    const { rerender } = render(
+      <MotionPreferencesProvider>
+        <CastleHud
+          entered={true}
+          onToggleCameraMode={vi.fn()}
+          currentRoom="calling"
+          hoverInfo={null}
+          touchWalkRef={touchWalkRef}
+          onEnterCastle={vi.fn()}
+          onNavigateRoom={onNavigateRoom}
+          onInspectRoom={vi.fn()}
+          citadel3dActive={true}
+        />
+      </MotionPreferencesProvider>
+    );
+
+    expect(screen.getByRole('button', { name: /third-person character camera active/i })).toHaveAttribute(
+      'aria-pressed',
+      'true'
+    );
+    fireEvent.click(screen.getByRole('button', { name: /Exit Gate/i }));
+    expect(onNavigateRoom).toHaveBeenCalledWith('prologue');
+
+    rerender(
+      <MotionPreferencesProvider>
+        <CastleHud
+          entered={false}
+          onToggleCameraMode={vi.fn()}
+          currentRoom="prologue"
+          hoverInfo={null}
+          touchWalkRef={touchWalkRef}
+          onEnterCastle={vi.fn()}
+          onNavigateRoom={onNavigateRoom}
+          onInspectRoom={vi.fn()}
+          citadel3dActive={true}
+        />
+      </MotionPreferencesProvider>
+    );
+
+    expect(screen.getByRole('button', { name: /Enter the Castle/i })).toBeInTheDocument();
+  });
 });

@@ -39,7 +39,7 @@ interface CastleHudProps {
 export function CastleHud({
   entered,
   seated = false,
-  cameraMode = 'first',
+  cameraMode = 'third',
   onToggleCameraMode,
   currentRoom,
   hoverInfo,
@@ -323,10 +323,11 @@ export function CastleHud({
       <main id="main-content" tabIndex={-1}>
         {entered && <h1 className="sr-only">GENESIS Hackathon — Interactive 3D Castle</h1>}
 
-        {/* Clean Castle Gate Arrival Screen (Only before clicking Enter the Castle) */}
+        {/* Clean Castle Gate Arrival Screen (Fades back smoothly when exiting the Gate) */}
         {!entered && (
         <section
           aria-labelledby="gate-title"
+          className="gate-arrival-section"
           style={{
             position: 'fixed',
             inset: 0,
@@ -349,9 +350,9 @@ export function CastleHud({
 
           <div
             className="container gate-arrival-grid"
-            style={{ position: 'relative', zIndex: 2 }}
+            style={{ position: 'relative', zIndex: 2, pointerEvents: 'none' }}
           >
-            <div style={{ pointerEvents: 'auto', maxWidth: '50ch' }}>
+            <div style={{ pointerEvents: 'none', maxWidth: '50ch' }}>
               <div className="chapter-eyebrow">
                 <span className="chapter-kanji">第一幕 · 門</span>
                 <span className="chapter-code">Otemon Entrance Gate</span>
@@ -399,7 +400,7 @@ export function CastleHud({
                 shrine or bell inside.”
               </p>
 
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.7rem' }}>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.7rem', pointerEvents: 'auto' }}>
                 <button
                   type="button"
                   onClick={onEnterCastle}
@@ -612,6 +613,11 @@ export function CastleHud({
                     type="button"
                     onClick={() => onNavigateRoom(wp.roomId)}
                     aria-current={active ? 'location' : undefined}
+                    title={
+                      wp.roomId === 'prologue'
+                        ? 'Exit Otemon Gate & Return to Front Page'
+                        : wp.title
+                    }
                     style={{
                       padding: '0.28rem 0.52rem',
                       borderRadius: '2px',
@@ -628,7 +634,7 @@ export function CastleHud({
                       flexShrink: 0,
                     }}
                   >
-                    {wp.kanji} {wp.shortLabel}
+                    {wp.kanji} {wp.roomId === 'prologue' ? 'Exit Gate' : wp.shortLabel}
                   </button>
                 );
               })}
@@ -655,6 +661,19 @@ export function CastleHud({
       </main>
 
       <style>{`
+        @keyframes gateArrivalReveal {
+          from {
+            opacity: 0;
+            transform: translateY(14px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+        .gate-arrival-section {
+          animation: gateArrivalReveal 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
         .castle-room-crumb,
         .hud-btn-text,
         .walk-hint-desktop {

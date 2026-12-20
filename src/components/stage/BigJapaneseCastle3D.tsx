@@ -57,6 +57,7 @@ interface BigJapaneseCastle3DProps {
   touchWalkRef: MutableRefObject<WalkPadVector>;
   onHoverInteractive: (info: CastleHoverInfo | null) => void;
   onSelectInteractive: (kind: CastleInteractiveKind, domainIndex?: number) => void;
+  onExitGate?: () => void;
   onSeatedChange?: (seated: boolean) => void;
   onRoomZoneChange?: (room: CastleRoomId) => void;
   onDoorOpened?: () => void;
@@ -342,12 +343,13 @@ export function resolveCastleWalkStep(
  */
 export default function BigJapaneseCastle3D({
   entered,
-  cameraMode = 'first',
+  cameraMode = 'third',
   targetRoom,
   navNonce,
   touchWalkRef,
   onHoverInteractive,
   onSelectInteractive,
+  onExitGate,
   onSeatedChange,
   onRoomZoneChange,
   onDoorOpened,
@@ -359,6 +361,7 @@ export default function BigJapaneseCastle3D({
   const cameraModeRef = useRef<CameraPovMode>(cameraMode);
   const hoverCbRef = useRef(onHoverInteractive);
   const selectCbRef = useRef(onSelectInteractive);
+  const exitGateCbRef = useRef(onExitGate);
   const seatedCbRef = useRef(onSeatedChange);
   const roomZoneCbRef = useRef(onRoomZoneChange);
   const doorCbRef = useRef(onDoorOpened);
@@ -367,6 +370,7 @@ export default function BigJapaneseCastle3D({
   cameraModeRef.current = cameraMode;
   hoverCbRef.current = onHoverInteractive;
   selectCbRef.current = onSelectInteractive;
+  exitGateCbRef.current = onExitGate;
   seatedCbRef.current = onSeatedChange;
   roomZoneCbRef.current = onRoomZoneChange;
   doorCbRef.current = onDoorOpened;
@@ -377,22 +381,37 @@ export default function BigJapaneseCastle3D({
     targetPos: THREE.Vector3;
     targetYaw: number;
     targetPitch: number;
+    waitForGate?: boolean;
   }>({
     active: false,
     targetPos: new THREE.Vector3(0, 2.3, 34),
     targetYaw: 0,
     targetPitch: 0,
+    waitForGate: false,
   });
 
   const bellSwingRef = useRef(0);
   const mainDoorForcedOpenRef = useRef(entered);
+  const manualGateOverrideRef = useRef<'auto' | 'open' | 'closed'>('auto');
+  const hasEnteredInteriorRef = useRef(false);
+  const exitingThroughGateRef = useRef(false);
   const leftDoorForcedOpenRef = useRef(false);
   const rightDoorForcedOpenRef = useRef(false);
   const seatedSeatRef = useRef<{ pos: THREE.Vector3; yaw: number; pitch: number } | null>(null);
 
   useEffect(() => {
     enteredRef.current = entered;
-    if (entered) mainDoorForcedOpenRef.current = true;
+    if (entered) {
+      exitingThroughGateRef.current = false;
+      mainDoorForcedOpenRef.current = true;
+      manualGateOverrideRef.current = 'auto';
+    } else {
+      hasEnteredInteriorRef.current = false;
+      if (!exitingThroughGateRef.current) {
+        mainDoorForcedOpenRef.current = false;
+      }
+      manualGateOverrideRef.current = 'auto';
+    }
   }, [entered]);
 
   useEffect(() => {
@@ -407,8 +426,24 @@ export default function BigJapaneseCastle3D({
     const yaw = Math.atan2(-dir.x, -dir.z);
     const pitch = Math.asin(Math.max(-0.85, Math.min(0.85, dir.y)));
 
-    autoPilotRef.current = { active: true, targetPos: pos, targetYaw: yaw, targetPitch: pitch };
-    if (targetRoom !== 'prologue') mainDoorForcedOpenRef.current = true;
+    const crossingGateIn = targetRoom !== 'prologue';
+    autoPilotRef.current = {
+      active: true,
+      targetPos: pos,
+      targetYaw: yaw,
+      targetPitch: pitch,
+      waitForGate: crossingGateIn,
+    };
+    if (crossingGateIn) {
+      exitingThroughGateRef.current = false;
+      mainDoorForcedOpenRef.current = true;
+      manualGateOverrideRef.current = 'auto';
+    } else {
+      hasEnteredInteriorRef.current = false;
+      exitingThroughGateRef.current = true;
+      mainDoorForcedOpenRef.current = true;
+      manualGateOverrideRef.current = 'auto';
+    }
     if (targetRoom === 'domains') leftDoorForcedOpenRef.current = true;
     if (targetRoom === 'prizes') rightDoorForcedOpenRef.current = true;
   }, [targetRoom, navNonce]);
@@ -1015,10 +1050,21 @@ export default function BigJapaneseCastle3D({
       accent: 'vermilion',
     });
 
-    // Twin sliding Shoji Doors sized cleanly so when opened ±5.8m they tuck completely behind plaster walls!
+    // Twin sliding Shoji Doors sized cleanly so when opened ±6.0m they retract completely behind plaster walls!
     const mainDoorGroup = new THREE.Group();
-    const leftMainDoor = addBox(mainDoorGroup, 5.2, 8.4, 0.3, -2.6, 4.2, 22.02, shojiMat);
-    const rightMainDoor = addBox(mainDoorGroup, 5.2, 8.4, 0.3, 2.6, 4.2, 21.98, shojiMat);
+    const leftDoorPivot = new THREE.Group();
+    leftDoorPivot.position.set(-2.6, 4.2, 22.02);
+    addBox(leftDoorPivot, 5.2, 8.4, 0.3, 0, 0, 0, shojiMat);
+    addBox(leftDoorPivot, 0.24, 8.4, 0.38, 2.48, 0, 0, darkTimberMat);
+    addBox(leftDoorPivot, 0.18, 0.9, 0.44, 2.25, -0.35, 0, goldMat);
+
+    const rightDoorPivot = new THREE.Group();
+    rightDoorPivot.position.set(2.6, 4.2, 21.98);
+    addBox(rightDoorPivot, 5.2, 8.4, 0.3, 0, 0, 0, shojiMat);
+    addBox(rightDoorPivot, 0.24, 8.4, 0.38, -2.48, 0, 0, darkTimberMat);
+    addBox(rightDoorPivot, 0.18, 0.9, 0.44, -2.25, -0.35, 0, goldMat);
+
+    mainDoorGroup.add(leftDoorPivot, rightDoorPivot);
     registerInteractive(mainDoorGroup, 'door-gate', 'Otemon Shoji Gate', 'Click to Open & Enter Castle');
     courtyardGroup.add(mainDoorGroup);
     scene.add(courtyardGroup);
@@ -1817,10 +1863,13 @@ export default function BigJapaneseCastle3D({
           };
           if (kind === 'door-gate') {
             if (!enteredRef.current) {
+              manualGateOverrideRef.current = 'open';
               mainDoorForcedOpenRef.current = true;
               selectCbRef.current('door-gate');
             } else {
-              mainDoorForcedOpenRef.current = !mainDoorForcedOpenRef.current;
+              const isOpenNow = mainDoorSlide > 0.45;
+              manualGateOverrideRef.current = isOpenNow ? 'closed' : 'open';
+              mainDoorForcedOpenRef.current = !isOpenNow;
               doorCbRef.current?.();
             }
           } else if (kind === 'door-left') {
@@ -1938,22 +1987,40 @@ export default function BigJapaneseCastle3D({
       const damp = 1 - Math.exp(-6.2 * dt);
       const lookDamp = 1 - Math.exp(-26 * dt);
 
-      const nearMainGate = playerPos.z < 27 && playerPos.z > 16 && Math.abs(playerPos.x) < 7;
-      const mainOpen = mainDoorForcedOpenRef.current || (enteredRef.current && nearMainGate);
-      mainDoorSlide = THREE.MathUtils.lerp(mainDoorSlide, mainOpen ? 1 : 0.06, damp);
-      // Slide doors +/- 5.8m so they retract completely flush behind plaster side walls
-      leftMainDoor.position.x = -2.6 - mainDoorSlide * 5.8;
-      rightMainDoor.position.x = 2.6 + mainDoorSlide * 5.8;
+      const doorDamp = 1 - Math.exp(-9.5 * dt);
+      const nearMainGate = playerPos.z < 27.5 && playerPos.z > 15 && Math.abs(playerPos.x) < 7.5;
+      if (Math.abs(playerPos.z - 22) > 9.5 && manualGateOverrideRef.current !== 'auto') {
+        manualGateOverrideRef.current = 'auto';
+      }
+
+      if (exitingThroughGateRef.current && playerPos.z >= 26.5) {
+        exitingThroughGateRef.current = false;
+        mainDoorForcedOpenRef.current = false;
+      }
+
+      const mainOpen =
+        manualGateOverrideRef.current === 'open'
+          ? true
+          : manualGateOverrideRef.current === 'closed'
+            ? false
+            : exitingThroughGateRef.current ||
+              mainDoorForcedOpenRef.current ||
+              (enteredRef.current && nearMainGate);
+
+      mainDoorSlide = THREE.MathUtils.lerp(mainDoorSlide, mainOpen ? 1 : 0, doorDamp);
+      // Slide both framed doors +/- 6.0m so they retract completely flush behind plaster side walls
+      leftDoorPivot.position.x = -2.6 - mainDoorSlide * 6.0;
+      rightDoorPivot.position.x = 2.6 + mainDoorSlide * 6.0;
 
       const nearLeftWing = Math.abs(playerPos.x + 13.1) < 5.5 && Math.abs(playerPos.z - 2) < 6;
       const leftOpen = leftDoorForcedOpenRef.current || nearLeftWing;
-      leftDoorSlide = THREE.MathUtils.lerp(leftDoorSlide, leftOpen ? 1 : 0, damp);
+      leftDoorSlide = THREE.MathUtils.lerp(leftDoorSlide, leftOpen ? 1 : 0, doorDamp);
       lwFront.position.z = 4.3 + leftDoorSlide * 4.2;
       lwBack.position.z = -0.3 - leftDoorSlide * 4.2;
 
       const nearRightWing = Math.abs(playerPos.x - 13.1) < 5.5 && Math.abs(playerPos.z - 2) < 6;
       const rightOpen = rightDoorForcedOpenRef.current || nearRightWing;
-      rightDoorSlide = THREE.MathUtils.lerp(rightDoorSlide, rightOpen ? 1 : 0, damp);
+      rightDoorSlide = THREE.MathUtils.lerp(rightDoorSlide, rightOpen ? 1 : 0, doorDamp);
       rwFront.position.z = 4.3 + rightDoorSlide * 4.2;
       rwBack.position.z = -0.3 - rightDoorSlide * 4.2;
 
@@ -1980,9 +2047,13 @@ export default function BigJapaneseCastle3D({
         smoothedFloorY = THREE.MathUtils.lerp(smoothedFloorY, currentFloorY, 1 - Math.exp(-16 * dt));
         avatarYaw = yaw;
       } else if (autoPilotRef.current.active) {
+        const waitingOnGate =
+          autoPilotRef.current.waitForGate && playerPos.z > 22 && mainDoorSlide < 0.68;
         const prevX = playerPos.x;
         const prevZ = playerPos.z;
-        playerPos.lerp(autoPilotRef.current.targetPos, damp * 1.15);
+        if (!waitingOnGate) {
+          playerPos.lerp(autoPilotRef.current.targetPos, damp * 1.25);
+        }
         let yawDiff = autoPilotRef.current.targetYaw - yaw;
         while (yawDiff > Math.PI) yawDiff -= Math.PI * 2;
         while (yawDiff < -Math.PI) yawDiff += Math.PI * 2;
@@ -1992,16 +2063,37 @@ export default function BigJapaneseCastle3D({
         targetPitch = pitch;
         velX = 0;
         velZ = 0;
-        currentHorizSpeed = Math.hypot(playerPos.x - prevX, playerPos.z - prevZ) / Math.max(dt, 0.008);
+        const moveDx = playerPos.x - prevX;
+        const moveDz = playerPos.z - prevZ;
+        const moveStepLen = Math.hypot(moveDx, moveDz);
+        currentHorizSpeed = moveStepLen / Math.max(dt, 0.008);
         currentFloorY = Math.max(0, playerPos.y - 2.3);
         smoothedFloorY = THREE.MathUtils.lerp(smoothedFloorY, currentFloorY, 1 - Math.exp(-16 * dt));
-        avatarYaw = yaw;
+
+        if (moveStepLen > 0.02) {
+          const autoMoveYaw = Math.atan2(-moveDx, -moveDz);
+          let diff = autoMoveYaw - avatarYaw;
+          while (diff > Math.PI) diff -= Math.PI * 2;
+          while (diff < -Math.PI) diff += Math.PI * 2;
+          avatarYaw += diff * (1 - Math.exp(-12 * dt));
+        } else {
+          let diff = yaw - avatarYaw;
+          while (diff > Math.PI) diff -= Math.PI * 2;
+          while (diff < -Math.PI) diff += Math.PI * 2;
+          avatarYaw += diff * (1 - Math.exp(-10 * dt));
+        }
+
+        if (enteredRef.current && playerPos.z < 19.5) {
+          hasEnteredInteriorRef.current = true;
+        }
 
         if (
+          !waitingOnGate &&
           playerPos.distanceTo(autoPilotRef.current.targetPos) < 0.14 &&
           Math.abs(yawDiff) < 0.02
         ) {
           autoPilotRef.current.active = false;
+          autoPilotRef.current.waitForGate = false;
         }
       } else {
         yaw = THREE.MathUtils.lerp(yaw, targetYaw, lookDamp);
@@ -2067,6 +2159,13 @@ export default function BigJapaneseCastle3D({
         const nextX = playerPos.x + velX * dt;
         const nextZ = playerPos.z + velZ * dt;
 
+        // If player physically walks right up to the closed Otemon Gate outside, auto-open & enter cleanly
+        if (!enteredRef.current && nextZ < 26.2 && Math.abs(playerPos.x) < 6.0) {
+          manualGateOverrideRef.current = 'open';
+          mainDoorForcedOpenRef.current = true;
+          selectCbRef.current('door-gate');
+        }
+
         const step = resolveCastleWalkStep(
           playerPos.x,
           playerPos.z,
@@ -2104,6 +2203,22 @@ export default function BigJapaneseCastle3D({
         if (step.room !== lastZone) {
           lastZone = step.room;
           roomZoneCbRef.current?.(step.room);
+        }
+
+        // Track entering past threshold so walking back out of Otemon Gate smoothly restores the front page
+        if (enteredRef.current && step.z < 19.5) {
+          hasEnteredInteriorRef.current = true;
+        } else if (
+          enteredRef.current &&
+          hasEnteredInteriorRef.current &&
+          step.z > 26.5
+        ) {
+          hasEnteredInteriorRef.current = false;
+          mainDoorForcedOpenRef.current = false;
+          manualGateOverrideRef.current = 'auto';
+          velX = 0;
+          velZ = 0;
+          exitGateCbRef.current?.();
         }
       }
 
