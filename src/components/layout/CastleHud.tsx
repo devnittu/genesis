@@ -333,9 +333,9 @@ export function CastleHud({
             zIndex: 'var(--z-content)',
             pointerEvents: 'none',
             display: 'flex',
-            alignItems: 'center',
+            alignItems: 'flex-start',
             justifyContent: 'center',
-            padding: 'calc(var(--header-height) + 1rem) 1rem 2rem',
+            padding: 'clamp(5.2rem, 10vh, 7.2rem) 1rem 2rem',
           }}
         >
           {/* Subtle centered contrast vignette preserving full 3D Gate visibility */}
@@ -345,7 +345,7 @@ export function CastleHud({
               position: 'absolute',
               inset: 0,
               background:
-                'radial-gradient(ellipse at 50% 46%, rgba(10, 9, 13, 0.68) 0%, rgba(10, 9, 13, 0.28) 54%, rgba(10, 9, 13, 0.08) 100%)',
+                'radial-gradient(ellipse at 50% 34%, rgba(10, 9, 13, 0.72) 0%, rgba(10, 9, 13, 0.32) 52%, rgba(10, 9, 13, 0.06) 100%)',
             }}
           />
 
@@ -356,7 +356,7 @@ export function CastleHud({
             <div
               style={{
                 pointerEvents: 'none',
-                maxWidth: '46rem',
+                maxWidth: '64rem',
                 marginInline: 'auto',
                 display: 'flex',
                 flexDirection: 'column',
@@ -364,7 +364,7 @@ export function CastleHud({
                 textAlign: 'center',
               }}
             >
-              <div className="chapter-eyebrow" style={{ justifyContent: 'center' }}>
+              <div className="chapter-eyebrow" style={{ justifyContent: 'center', marginBottom: '0.45rem' }}>
                 <span className="chapter-kanji">第一幕 · 門</span>
                 <span className="chapter-code">Otemon Entrance Gate</span>
               </div>
@@ -374,11 +374,11 @@ export function CastleHud({
                 className="genesis-crest-title"
                 style={{
                   fontFamily: 'var(--font-jp-display)',
-                  fontSize: 'clamp(2.85rem, 8.8vw, 6.4rem)',
-                  letterSpacing: '0.12em',
+                  fontSize: 'clamp(2.2rem, 6.4vw, 5.1rem)',
+                  letterSpacing: '0.1em',
                   color: '#fcf5e6',
                   marginBottom: '0.35rem',
-                  textShadow: '0 6px 32px rgba(0, 0, 0, 0.85)',
+                  textShadow: '0 6px 32px rgba(0, 0, 0, 0.9)',
                 }}
               >
                 {EVENT_INFO.name}{' '}
@@ -387,15 +387,15 @@ export function CastleHud({
 
               <p
                 style={{
-                  margin: '0 0 0.85rem',
+                  margin: '0 0 0.75rem',
                   fontFamily: 'var(--font-jp-calligraphy)',
-                  fontSize: 'clamp(1.25rem, 3.4vw, 2.5rem)',
+                  fontSize: 'clamp(1.05rem, 2.5vw, 2.05rem)',
                   fontWeight: 700,
-                  letterSpacing: '0.16em',
+                  letterSpacing: '0.14em',
                   textTransform: 'uppercase',
                   color: 'var(--accent-gold-bright)',
                   lineHeight: 1.25,
-                  textShadow: '0 4px 20px rgba(0, 0, 0, 0.85)',
+                  textShadow: '0 4px 22px rgba(0, 0, 0, 0.9)',
                 }}
               >
                 Beginning of Something New
@@ -403,9 +403,9 @@ export function CastleHud({
 
               <p
                 style={{
-                  margin: '0 0 1.45rem',
+                  margin: '0 0 1.2rem',
                   fontFamily: 'var(--font-display)',
-                  fontSize: 'clamp(0.9rem, 1.4vw, 1.1rem)',
+                  fontSize: 'clamp(0.86rem, 1.3vw, 1.05rem)',
                   color: 'var(--text-secondary)',
                 }}
               >
