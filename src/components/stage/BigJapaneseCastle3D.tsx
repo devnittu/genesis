@@ -501,10 +501,12 @@ export default function BigJapaneseCastle3D({
 
     const initWp = getWaypoint('prologue');
     const playerPos = new THREE.Vector3(...initWp.position);
-    let yaw = 0;
-    let pitch = 0.16;
-    let targetYaw = 0;
-    let targetPitch = 0.16;
+    const initDir = new THREE.Vector3(...initWp.lookAt).sub(playerPos).normalize();
+    let yaw = Math.atan2(-initDir.x, -initDir.z);
+    let pitch = Math.asin(Math.max(-0.85, Math.min(0.85, initDir.y)));
+    let targetYaw = yaw;
+    let targetPitch = pitch;
+    let avatarYaw = yaw;
     camera.position.copy(playerPos);
 
     // =====================================================
@@ -1772,7 +1774,6 @@ export default function BigJapaneseCastle3D({
     let currentFloorY = 0;
     let smoothedFloorY = 0;
     let currentHorizSpeed = 0;
-    let avatarYaw = 0;
 
     const standUp = () => {
       if (seatedSeatRef.current) {

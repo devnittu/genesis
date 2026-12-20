@@ -36,8 +36,8 @@ export const CASTLE_WAYPOINTS: CastleWaypoint[] = [
     shortLabel: 'Gate',
     kanji: '門',
     title: 'Otemon Entrance Gate',
-    position: [0, 2.3, 34],
-    lookAt: [0, 4.9, 18],
+    position: [-3.4, 2.3, 33.5],
+    lookAt: [0.2, 4.4, 18],
     interactiveHint: 'Click the Shoji Gate Doors or press Enter the Castle',
   },
   {

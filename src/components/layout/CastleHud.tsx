@@ -323,7 +323,7 @@ export function CastleHud({
       <main id="main-content" tabIndex={-1}>
         {entered && <h1 className="sr-only">GENESIS Hackathon — Interactive 3D Castle</h1>}
 
-        {/* Centered Monumental Japanese-Font Hero Arrival Screen */}
+        {/* Dead-Center Monumental Japanese-Font Hero Arrival Screen */}
         {!entered && (
         <section
           aria-labelledby="gate-title"
@@ -334,19 +334,19 @@ export function CastleHud({
             zIndex: 'var(--z-content)',
             pointerEvents: 'none',
             display: 'flex',
-            alignItems: 'flex-start',
+            alignItems: 'center',
             justifyContent: 'center',
-            padding: 'clamp(4.6rem, 8.2vh, 6.2rem) 1rem 2rem',
+            padding: 'var(--header-height) 1rem 1rem',
           }}
         >
-          {/* Subtle centered contrast vignette preserving full 3D Gate visibility */}
+          {/* Subtle dead-center contrast vignette preserving full 3D Gate visibility */}
           <div
             aria-hidden="true"
             style={{
               position: 'absolute',
               inset: 0,
               background:
-                'radial-gradient(ellipse at 50% 34%, rgba(10, 9, 13, 0.72) 0%, rgba(10, 9, 13, 0.32) 52%, rgba(10, 9, 13, 0.06) 100%)',
+                'radial-gradient(ellipse at 50% 50%, rgba(10, 9, 13, 0.72) 0%, rgba(10, 9, 13, 0.34) 50%, rgba(10, 9, 13, 0.08) 100%)',
             }}
           />
 
