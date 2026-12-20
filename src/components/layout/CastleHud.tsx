@@ -336,7 +336,7 @@ export function CastleHud({
             display: 'flex',
             alignItems: 'flex-start',
             justifyContent: 'center',
-            padding: 'clamp(5.2rem, 10vh, 7.2rem) 1rem 2rem',
+            padding: 'clamp(4.6rem, 8.2vh, 6.2rem) 1rem 2rem',
           }}
         >
           {/* Subtle centered contrast vignette preserving full 3D Gate visibility */}
@@ -357,7 +357,7 @@ export function CastleHud({
             <div
               style={{
                 pointerEvents: 'none',
-                maxWidth: '64rem',
+                maxWidth: '76rem',
                 marginInline: 'auto',
                 display: 'flex',
                 flexDirection: 'column',
@@ -375,12 +375,12 @@ export function CastleHud({
                 className="genesis-crest-title"
                 style={{
                   fontFamily: 'var(--font-jp-display)',
-                  fontSize: 'clamp(2.2rem, 6.4vw, 5.1rem)',
+                  fontSize: 'clamp(2.45rem, 7.6vw, 5.8rem)',
                   fontWeight: 400,
-                  letterSpacing: '0.1em',
+                  letterSpacing: '0.08em',
                   color: '#fcf5e6',
                   marginBottom: '0.35rem',
-                  textShadow: '0 6px 32px rgba(0, 0, 0, 0.9)',
+                  textShadow: '0 6px 34px rgba(0, 0, 0, 0.92)',
                 }}
               >
                 {EVENT_INFO.name}{' '}
@@ -391,9 +391,9 @@ export function CastleHud({
                 style={{
                   margin: '0 0 0.75rem',
                   fontFamily: 'var(--font-jp-display)',
-                  fontSize: 'clamp(1.02rem, 2.3vw, 1.85rem)',
+                  fontSize: 'clamp(1rem, 2.35vw, 1.95rem)',
                   fontWeight: 400,
-                  letterSpacing: '0.13em',
+                  letterSpacing: '0.11em',
                   textTransform: 'uppercase',
                   color: 'var(--accent-gold-bright)',
                   lineHeight: 1.25,

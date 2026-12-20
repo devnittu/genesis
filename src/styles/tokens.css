@@ -24,10 +24,10 @@
   --border-wood-strong: rgba(212, 166, 90, 0.5);
   --border-subtle: rgba(243, 237, 225, 0.14);
 
-  /* Katakana-Geometric Japanese-Proportioned Typography */
-  --font-jp-display: 'RocknRoll One', 'Reggae One', 'Kaisei Tokumin', 'Zen Kaku Gothic New', sans-serif;
-  --font-jp-calligraphy: 'RocknRoll One', 'Reggae One', 'Shippori Mincho', sans-serif;
-  --font-crest: 'RocknRoll One', 'Reggae One', 'Kaisei Tokumin', Georgia, serif;
+  /* Bold Japanese-Styled English Display & Katakana Fallback Typography */
+  --font-jp-display: 'Shojumaru', 'RocknRoll One', 'Reggae One', 'Kaisei Tokumin', sans-serif;
+  --font-jp-calligraphy: 'Shojumaru', 'RocknRoll One', 'Shippori Mincho', sans-serif;
+  --font-crest: 'Shojumaru', 'RocknRoll One', 'Reggae One', 'Kaisei Tokumin', serif;
   --font-display: 'RocknRoll One', 'Shippori Mincho', Georgia, serif;
   --font-body: 'Zen Kaku Gothic New', 'Hiragino Kaku Gothic ProN', system-ui, sans-serif;
   --font-mono: 'Shippori Mincho', Georgia, serif;
