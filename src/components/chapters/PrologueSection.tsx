@@ -153,7 +153,7 @@ export function PrologueSection({
           className="prologue-copy"
         >
           <div className="chapter-eyebrow">
-            <span className="chapter-kanji">第一幕 · 門</span>
+            <span className="chapter-kanji">第一幕 · ジェネシス 1.0</span>
             <span className="chapter-code">Act I · The Castle Gate</span>
           </div>
 
@@ -161,14 +161,30 @@ export function PrologueSection({
             id="prologue-title"
             className={`genesis-crest-title ${isInside ? 'genesis-crest-title--unveiled' : ''}`}
           >
-            {EVENT_INFO.name}
+            {EVENT_INFO.name}{' '}
+            <span style={{ color: 'var(--accent-vermilion)' }}>1.0</span>
           </h1>
 
           <p
             style={{
+              margin: '0 0 0.65rem',
+              fontFamily: 'var(--font-jp-display)',
+              fontSize: 'clamp(1.05rem, 2.3vw, 1.65rem)',
+              fontWeight: 400,
+              letterSpacing: '0.12em',
+              textTransform: 'uppercase',
+              color: 'var(--accent-gold-bright)',
+              textShadow: '0 3px 16px rgba(0, 0, 0, 0.85)',
+            }}
+          >
+            Beginning of Something New
+          </p>
+
+          <p
+            style={{
               margin: '0 0 1.25rem',
-              fontFamily: 'var(--font-display)',
-              fontSize: 'clamp(1.05rem, 1.75vw, 1.32rem)',
+              fontFamily: 'var(--font-body)',
+              fontSize: 'clamp(0.96rem, 1.45vw, 1.15rem)',
               fontWeight: 500,
               color: 'var(--text-secondary)',
               maxWidth: '44ch',

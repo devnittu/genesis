@@ -122,15 +122,15 @@ export function AtlasHeader({
             <span
               style={{
                 display: 'block',
-                fontFamily: 'var(--font-crest)',
-                fontWeight: 800,
-                fontSize: '1.08rem',
-                letterSpacing: '0.14em',
+                fontFamily: 'var(--font-jp-display)',
+                fontWeight: 400,
+                fontSize: 'clamp(0.86rem, 2.2vw, 1.06rem)',
+                letterSpacing: '0.1em',
                 color: 'var(--text-primary)',
                 lineHeight: 1.05,
               }}
             >
-              GENESIS
+              GENESIS <span style={{ color: 'var(--accent-vermilion)' }}>1.0</span>
             </span>
           </span>
         </a>

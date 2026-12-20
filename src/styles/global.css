@@ -227,16 +227,16 @@ a {
   background: rgba(24, 20, 28, 0.88);
 }
 
-/* Monumental Crisp Japanese-Style Title Typography (Zero Neon Rainbow Glow) */
+/* Monumental Crisp Katakana-Styled Japanese-English Typography (Zero Neon Glow) */
 .genesis-crest-title {
   margin: 0 0 0.45rem;
-  font-family: var(--font-crest);
-  font-size: clamp(3rem, 7.6vw, 6.2rem);
-  font-weight: 800;
-  line-height: 0.98;
+  font-family: var(--font-jp-display);
+  font-size: clamp(2.4rem, 6.4vw, 5.1rem);
+  font-weight: 400;
+  line-height: 1.04;
   letter-spacing: 0.1em;
   color: var(--text-primary);
-  text-shadow: 0 4px 28px rgba(0, 0, 0, 0.65);
+  text-shadow: 0 5px 28px rgba(0, 0, 0, 0.78);
 }
 
 .genesis-crest-title--unveiled {

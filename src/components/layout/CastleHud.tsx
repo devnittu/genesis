@@ -205,13 +205,14 @@ export function CastleHud({
               <span
                 style={{
                   fontFamily: 'var(--font-jp-display)',
-                  fontWeight: 800,
+                  fontWeight: 400,
                   fontSize: 'clamp(0.84rem, 3.1vw, 1.05rem)',
-                  letterSpacing: 'clamp(0.04em, 0.3vw, 0.12em)',
+                  letterSpacing: 'clamp(0.04em, 0.3vw, 0.1em)',
                   color: 'var(--text-primary)',
                 }}
               >
-                {EVENT_INFO.name} 1.0
+                {EVENT_INFO.name}{' '}
+                <span style={{ color: 'var(--accent-vermilion)' }}>1.0</span>
               </span>
             </a>
 
@@ -365,7 +366,7 @@ export function CastleHud({
               }}
             >
               <div className="chapter-eyebrow" style={{ justifyContent: 'center', marginBottom: '0.45rem' }}>
-                <span className="chapter-kanji">第一幕 · 門</span>
+                <span className="chapter-kanji">第一幕 · ジェネシス 1.0</span>
                 <span className="chapter-code">Otemon Entrance Gate</span>
               </div>
 
@@ -375,6 +376,7 @@ export function CastleHud({
                 style={{
                   fontFamily: 'var(--font-jp-display)',
                   fontSize: 'clamp(2.2rem, 6.4vw, 5.1rem)',
+                  fontWeight: 400,
                   letterSpacing: '0.1em',
                   color: '#fcf5e6',
                   marginBottom: '0.35rem',
@@ -388,10 +390,10 @@ export function CastleHud({
               <p
                 style={{
                   margin: '0 0 0.75rem',
-                  fontFamily: 'var(--font-jp-calligraphy)',
-                  fontSize: 'clamp(1.05rem, 2.5vw, 2.05rem)',
-                  fontWeight: 700,
-                  letterSpacing: '0.14em',
+                  fontFamily: 'var(--font-jp-display)',
+                  fontSize: 'clamp(1.02rem, 2.3vw, 1.85rem)',
+                  fontWeight: 400,
+                  letterSpacing: '0.13em',
                   textTransform: 'uppercase',
                   color: 'var(--accent-gold-bright)',
                   lineHeight: 1.25,
