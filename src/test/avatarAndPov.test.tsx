@@ -3,7 +3,7 @@ import { createRef } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { CastleHud } from '../components/layout/CastleHud';
 import type { WalkPadVector } from '../components/stage/BigJapaneseCastle3D';
-import { MotionPreferencesProvider } from '../controllers/MotionPreferencesContext';
+import { MotionPreferencesProvider, useMotionPreferences } from '../controllers/MotionPreferencesContext';
 import { createAnimeAvatarRig } from '../controllers/animeAvatar';
 
 describe('POV Camera Toggle & Stylized Anime Avatar Rig', () => {
@@ -205,5 +205,43 @@ describe('POV Camera Toggle & Stylized Anime Avatar Rig', () => {
     );
 
     expect(screen.getByRole('button', { name: /Enter the Castle/i })).toBeInTheDocument();
+  });
+
+  it('keeps 3D Walkable Castle enabled even when OS prefers-reduced-motion is active unless explicitly opted out', () => {
+    window.localStorage.clear();
+    const originalMatchMedia = window.matchMedia;
+    window.matchMedia = vi.fn().mockImplementation((query: string) => ({
+      matches: query === '(prefers-reduced-motion: reduce)',
+      media: query,
+      onchange: null,
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+      addListener: vi.fn(),
+      removeListener: vi.fn(),
+      dispatchEvent: vi.fn(),
+    }));
+
+    function Probe3d() {
+      const { citadel3dEnabled, toggleCitadel3d } = useMotionPreferences();
+      return (
+        <button type="button" onClick={toggleCitadel3d}>
+          {citadel3dEnabled ? '3D_ACTIVE' : '2D_FALLBACK'}
+        </button>
+      );
+    }
+
+    try {
+      render(
+        <MotionPreferencesProvider>
+          <Probe3d />
+        </MotionPreferencesProvider>
+      );
+
+      expect(screen.getByRole('button', { name: '3D_ACTIVE' })).toBeInTheDocument();
+      fireEvent.click(screen.getByRole('button', { name: '3D_ACTIVE' }));
+      expect(screen.getByRole('button', { name: '2D_FALLBACK' })).toBeInTheDocument();
+    } finally {
+      window.matchMedia = originalMatchMedia;
+    }
   });
 });

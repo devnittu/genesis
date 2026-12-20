@@ -49,7 +49,7 @@ export function CastleHud({
   onInspectRoom,
   citadel3dActive,
 }: CastleHudProps) {
-  const { reducedMotion, toggleReducedMotion, soundEnabled, toggleSound } = useMotionPreferences();
+  const { citadel3dEnabled, toggleCitadel3d, soundEnabled, toggleSound } = useMotionPreferences();
   const activeWp = CASTLE_WAYPOINTS.find((w) => w.roomId === currentRoom) ?? CASTLE_WAYPOINTS[0];
 
   const [sprintLocked, setSprintLocked] = useState(false);
@@ -282,19 +282,19 @@ export function CastleHud({
 
             <button
               type="button"
-              onClick={toggleReducedMotion}
-              aria-pressed={reducedMotion}
+              onClick={toggleCitadel3d}
+              aria-pressed={!citadel3dEnabled}
               aria-label={
-                reducedMotion
-                  ? 'Reduced motion active; switch to full 3D motion'
-                  : 'Full 3D motion active; switch to reduced motion'
+                citadel3dEnabled
+                  ? '3D Castle active; switch to 2D fallback view'
+                  : '2D view active; switch to 3D Castle'
               }
-              title={reducedMotion ? 'Enable 3D Castle' : 'Reduced Motion (2D View)'}
+              title={citadel3dEnabled ? 'Switch to 2D View' : 'Enable 3D Castle'}
               className="btn-anime btn-anime--ghost"
               style={{ minHeight: '34px', padding: '0.3rem 0.55rem', fontSize: '0.75rem' }}
             >
               <Sparkles size={14} aria-hidden="true" />
-              <span className="hud-btn-text">{reducedMotion ? '2D' : '3D'}</span>
+              <span className="hud-btn-text">{citadel3dEnabled ? '3D' : '2D'}</span>
             </button>
 
             <button

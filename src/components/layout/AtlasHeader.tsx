@@ -207,7 +207,6 @@ export function AtlasHeader({
           <button
             type="button"
             onClick={toggleCitadel3d}
-            disabled={reducedMotion}
             aria-pressed={citadel3dEnabled}
             aria-label={
               citadel3dEnabled
@@ -215,11 +214,7 @@ export function AtlasHeader({
                 : '3D Citadel world disabled; enable 3D castle cinematography'
             }
             title={
-              reducedMotion
-                ? '3D camera flight paused in Reduced Motion mode'
-                : citadel3dEnabled
-                  ? 'Switch to 2D artwork backdrop'
-                  : 'Enable 3D Castle'
+              citadel3dEnabled ? 'Switch to 2D artwork backdrop' : 'Enter 3D Interactive Castle'
             }
             className="btn-anime btn-anime--ghost"
             style={{

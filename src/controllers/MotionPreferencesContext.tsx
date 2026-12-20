@@ -71,7 +71,16 @@ export function MotionPreferencesProvider({ children }: { children: React.ReactN
   };
 
   const toggleReducedMotion = () => {
-    setMotionMode(reducedMotion ? 'on' : 'reduced');
+    const next = reducedMotion ? 'on' : 'reduced';
+    setMotionMode(next);
+    if (next === 'on' && !citadel3dPref) {
+      setCitadel3dPref(true);
+      try {
+        window.localStorage.setItem(STORAGE_3D_KEY, 'true');
+      } catch {
+        // Ignore storage failures
+      }
+    }
   };
 
   const toggleSound = () => {
@@ -86,18 +95,21 @@ export function MotionPreferencesProvider({ children }: { children: React.ReactN
     });
   };
 
-  const citadel3dEnabled = citadel3dPref && !reducedMotion;
+  // Interactive 3D Walkable Castle remains active by default even when OS reduced-motion is set;
+  // only explicit user opt-out (2D toggle or explicit Motion: Min) switches to the 2D fallback.
+  const citadel3dEnabled = citadel3dPref && motionMode !== 'reduced';
 
   const toggleCitadel3d = () => {
-    setCitadel3dPref((prev) => {
-      const next = !prev;
-      try {
-        window.localStorage.setItem(STORAGE_3D_KEY, next ? 'true' : 'false');
-      } catch {
-        // Ignore storage failures
-      }
-      return next;
-    });
+    const next = !citadel3dEnabled;
+    setCitadel3dPref(next);
+    if (next && motionMode === 'reduced') {
+      setMotionMode('on');
+    }
+    try {
+      window.localStorage.setItem(STORAGE_3D_KEY, next ? 'true' : 'false');
+    } catch {
+      // Ignore storage failures
+    }
   };
 
   const value = useMemo<MotionPreferencesContextValue>(
