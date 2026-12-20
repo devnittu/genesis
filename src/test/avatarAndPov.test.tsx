@@ -95,8 +95,10 @@ describe('POV Camera Toggle & Stylized Anime Avatar Rig', () => {
     rig.update({ elapsed: 0.8, dt: 0.016, speed: 17.5, grounded: true, seated: false });
     expect(bodyPivot.rotation.x).toBeGreaterThan(0);
 
-    // Airborne jump pitches forward into leap pose
-    rig.update({ elapsed: 1.1, dt: 0.016, speed: 14, grounded: false, seated: false });
+    // Airborne jump pitches smoothly into leap pose across frames
+    for (let i = 0; i < 6; i += 1) {
+      rig.update({ elapsed: 1.1 + i * 0.02, dt: 0.02, speed: 14, grounded: false, seated: false });
+    }
     expect(bodyPivot.rotation.x).toBeGreaterThan(0.1);
 
     // Seated seiza on tatami cushion lowers hip toward cushion
@@ -106,5 +108,55 @@ describe('POV Camera Toggle & Stylized Anime Avatar Rig', () => {
     expect(bodyPivot.position.y).toBeLessThan(idleY);
 
     expect(() => rig.dispose()).not.toThrow();
+  });
+
+  it('drives WalkPadVector smoothly from the analog touch stick, instant jump, and sprint toggle', () => {
+    const touchWalkRef = createRef<WalkPadVector>() as React.MutableRefObject<WalkPadVector>;
+    touchWalkRef.current = { forward: 0, strafe: 0, sprint: false };
+
+    render(
+      <MotionPreferencesProvider>
+        <CastleHud
+          entered={true}
+          cameraMode="third"
+          onToggleCameraMode={vi.fn()}
+          currentRoom="calling"
+          hoverInfo={null}
+          touchWalkRef={touchWalkRef}
+          onEnterCastle={vi.fn()}
+          onNavigateRoom={vi.fn()}
+          onInspectRoom={vi.fn()}
+          citadel3dActive={true}
+        />
+      </MotionPreferencesProvider>
+    );
+
+    const stick = screen.getByRole('application', { name: /Touch walk controls/i });
+    stick.getBoundingClientRect = () =>
+      ({ left: 0, top: 0, width: 108, height: 108, right: 108, bottom: 108, x: 0, y: 0, toJSON: () => {} }) as DOMRect;
+
+    // Push thumb upward past sprint outer ring
+    const downEv = new MouseEvent('pointerdown', { bubbles: true, clientX: 54, clientY: 10 });
+    Object.defineProperty(downEv, 'pointerId', { value: 1 });
+    fireEvent(stick, downEv);
+    expect(touchWalkRef.current.forward).toBeGreaterThan(0.75);
+    expect(touchWalkRef.current.sprint).toBe(true);
+
+    // Release resets analog movement vector
+    const upEv = new MouseEvent('pointerup', { bubbles: true, clientX: 54, clientY: 54 });
+    Object.defineProperty(upEv, 'pointerId', { value: 1 });
+    fireEvent(stick, upEv);
+    expect(touchWalkRef.current.forward).toBe(0);
+    expect(touchWalkRef.current.strafe).toBe(0);
+
+    // Sprint toggle locks brisk dash
+    const sprintBtn = screen.getByRole('button', { name: /Sprint mode/i });
+    fireEvent.click(sprintBtn);
+    expect(sprintBtn).toHaveAttribute('aria-pressed', 'true');
+    expect(touchWalkRef.current.sprint).toBe(true);
+
+    // Jump triggers immediately on pointerDown
+    fireEvent.pointerDown(screen.getByRole('button', { name: 'Jump' }), { pointerId: 2 });
+    expect(touchWalkRef.current.jumpRequested).toBe(true);
   });
 });

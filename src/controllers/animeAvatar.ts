@@ -173,6 +173,7 @@ export function createAnimeAvatarRig(): AnimeAvatarRig {
   const rightLeg = makeLeg(1);
 
   let walkPhase = 0;
+  let gaitBlend = 0;
 
   return {
     root,
@@ -180,47 +181,104 @@ export function createAnimeAvatarRig(): AnimeAvatarRig {
       disposables.forEach((d) => d.dispose());
     },
     update: ({ elapsed, dt, speed, grounded, seated }) => {
+      const safeDt = Math.min(Math.max(dt, 0.001), 0.05);
+      const dampFast = 1 - Math.exp(-16 * safeDt);
+      const dampMed = 1 - Math.exp(-11 * safeDt);
+      const dampSlow = 1 - Math.exp(-7 * safeDt);
+
       if (seated) {
+        gaitBlend = THREE.MathUtils.lerp(gaitBlend, 0, dampFast);
         // Calm seated seiza pose on Zabuton cushion
-        bodyPivot.position.y = THREE.MathUtils.lerp(bodyPivot.position.y, 0.38, 1 - Math.exp(-8 * dt));
-        bodyPivot.rotation.x = THREE.MathUtils.lerp(bodyPivot.rotation.x, 0.05, 0.15);
-        leftLeg.rotation.x = THREE.MathUtils.lerp(leftLeg.rotation.x, 1.35, 0.18);
-        rightLeg.rotation.x = THREE.MathUtils.lerp(rightLeg.rotation.x, 1.35, 0.18);
-        leftArm.rotation.x = THREE.MathUtils.lerp(leftArm.rotation.x, -0.45, 0.18);
-        rightArm.rotation.x = THREE.MathUtils.lerp(rightArm.rotation.x, -0.45, 0.18);
-        sashRibbon.rotation.z = -0.14;
+        bodyPivot.position.y = THREE.MathUtils.lerp(bodyPivot.position.y, 0.38, dampSlow);
+        bodyPivot.rotation.x = THREE.MathUtils.lerp(bodyPivot.rotation.x, 0.05, dampMed);
+        bodyPivot.rotation.z = THREE.MathUtils.lerp(bodyPivot.rotation.z, 0, dampMed);
+        headPivot.rotation.x = THREE.MathUtils.lerp(
+          headPivot.rotation.x,
+          Math.sin(elapsed * 1.4) * 0.03,
+          dampSlow
+        );
+        leftLeg.rotation.x = THREE.MathUtils.lerp(leftLeg.rotation.x, 1.35, dampMed);
+        rightLeg.rotation.x = THREE.MathUtils.lerp(rightLeg.rotation.x, 1.35, dampMed);
+        leftArm.rotation.x = THREE.MathUtils.lerp(leftArm.rotation.x, -0.45, dampMed);
+        rightArm.rotation.x = THREE.MathUtils.lerp(rightArm.rotation.x, -0.45, dampMed);
+        sashRibbon.rotation.z = THREE.MathUtils.lerp(sashRibbon.rotation.z, -0.14, dampSlow);
         return;
       }
 
-      const moving = speed > 0.5;
-      const targetHipY = grounded ? 0.98 + (moving ? Math.abs(Math.sin(walkPhase)) * 0.055 : Math.sin(elapsed * 2.2) * 0.014) : 1.04;
-      bodyPivot.position.y = THREE.MathUtils.lerp(bodyPivot.position.y, targetHipY, 0.25);
+      const moving = speed > 0.45;
+      gaitBlend = THREE.MathUtils.lerp(gaitBlend, moving && grounded ? 1 : 0, dampFast);
+
+      const targetHipY = grounded
+        ? 0.98 +
+          Math.abs(Math.sin(walkPhase)) * 0.055 * gaitBlend +
+          Math.sin(elapsed * 2.2) * 0.014 * (1 - gaitBlend)
+        : 1.04;
+      bodyPivot.position.y = THREE.MathUtils.lerp(bodyPivot.position.y, targetHipY, dampFast);
 
       if (!grounded) {
-        // Airborne anime leap pose
-        bodyPivot.rotation.x = 0.14;
-        leftLeg.rotation.x = -0.45;
-        rightLeg.rotation.x = 0.55;
-        leftArm.rotation.x = -0.5;
-        rightArm.rotation.x = 0.4;
-        sashRibbon.rotation.z = -0.42;
+        // Airborne anime leap pose (framerate-independent smoothing)
+        bodyPivot.rotation.x = THREE.MathUtils.lerp(bodyPivot.rotation.x, 0.14, dampFast);
+        bodyPivot.rotation.z = THREE.MathUtils.lerp(bodyPivot.rotation.z, 0, dampFast);
+        headPivot.rotation.x = THREE.MathUtils.lerp(headPivot.rotation.x, -0.06, dampFast);
+        leftLeg.rotation.x = THREE.MathUtils.lerp(leftLeg.rotation.x, -0.45, dampFast);
+        rightLeg.rotation.x = THREE.MathUtils.lerp(rightLeg.rotation.x, 0.55, dampFast);
+        leftArm.rotation.x = THREE.MathUtils.lerp(leftArm.rotation.x, -0.5, dampFast);
+        rightArm.rotation.x = THREE.MathUtils.lerp(rightArm.rotation.x, 0.4, dampFast);
+        sashRibbon.rotation.z = THREE.MathUtils.lerp(sashRibbon.rotation.z, -0.42, dampFast);
       } else if (moving) {
-        walkPhase += dt * (4.5 + speed * 0.55);
-        const swing = Math.min(0.85, 0.35 + speed * 0.025);
-        bodyPivot.rotation.x = Math.min(0.16, speed * 0.006);
-        leftLeg.rotation.x = Math.sin(walkPhase) * swing;
-        rightLeg.rotation.x = -Math.sin(walkPhase) * swing;
-        leftArm.rotation.x = -Math.sin(walkPhase) * swing * 0.78;
-        rightArm.rotation.x = Math.sin(walkPhase) * swing * 0.78;
-        sashRibbon.rotation.z = -0.18 - Math.min(0.28, speed * 0.012) + Math.sin(walkPhase * 2) * 0.06;
+        walkPhase += safeDt * (5.2 + speed * 0.52);
+        const swing = Math.min(0.86, 0.34 + speed * 0.025) * gaitBlend;
+        const targetLean = Math.min(0.18, speed * 0.0065);
+        bodyPivot.rotation.x = THREE.MathUtils.lerp(bodyPivot.rotation.x, targetLean, dampFast);
+        bodyPivot.rotation.z = THREE.MathUtils.lerp(
+          bodyPivot.rotation.z,
+          Math.cos(walkPhase) * 0.028 * gaitBlend,
+          dampMed
+        );
+        headPivot.rotation.x = THREE.MathUtils.lerp(headPivot.rotation.x, -targetLean * 0.45, dampMed);
+        leftLeg.rotation.x = THREE.MathUtils.lerp(leftLeg.rotation.x, Math.sin(walkPhase) * swing, dampFast);
+        rightLeg.rotation.x = THREE.MathUtils.lerp(rightLeg.rotation.x, -Math.sin(walkPhase) * swing, dampFast);
+        leftArm.rotation.x = THREE.MathUtils.lerp(
+          leftArm.rotation.x,
+          -Math.sin(walkPhase) * swing * 0.78,
+          dampFast
+        );
+        rightArm.rotation.x = THREE.MathUtils.lerp(
+          rightArm.rotation.x,
+          Math.sin(walkPhase) * swing * 0.78,
+          dampFast
+        );
+        sashRibbon.rotation.z = THREE.MathUtils.lerp(
+          sashRibbon.rotation.z,
+          -0.18 - Math.min(0.28, speed * 0.012) + Math.sin(walkPhase * 2) * 0.06,
+          dampFast
+        );
       } else {
         // Calm poised idle breathing
-        bodyPivot.rotation.x = THREE.MathUtils.lerp(bodyPivot.rotation.x, 0, 0.18);
-        leftLeg.rotation.x = THREE.MathUtils.lerp(leftLeg.rotation.x, 0, 0.2);
-        rightLeg.rotation.x = THREE.MathUtils.lerp(rightLeg.rotation.x, 0, 0.2);
-        leftArm.rotation.x = THREE.MathUtils.lerp(leftArm.rotation.x, Math.sin(elapsed * 1.8) * 0.03, 0.15);
-        rightArm.rotation.x = THREE.MathUtils.lerp(rightArm.rotation.x, -Math.sin(elapsed * 1.8) * 0.03, 0.15);
-        sashRibbon.rotation.z = -0.14 + Math.sin(elapsed * 2.1) * 0.03;
+        bodyPivot.rotation.x = THREE.MathUtils.lerp(bodyPivot.rotation.x, 0, dampMed);
+        bodyPivot.rotation.z = THREE.MathUtils.lerp(bodyPivot.rotation.z, 0, dampMed);
+        headPivot.rotation.x = THREE.MathUtils.lerp(
+          headPivot.rotation.x,
+          Math.sin(elapsed * 1.6) * 0.025,
+          dampSlow
+        );
+        leftLeg.rotation.x = THREE.MathUtils.lerp(leftLeg.rotation.x, 0, dampMed);
+        rightLeg.rotation.x = THREE.MathUtils.lerp(rightLeg.rotation.x, 0, dampMed);
+        leftArm.rotation.x = THREE.MathUtils.lerp(
+          leftArm.rotation.x,
+          Math.sin(elapsed * 1.8) * 0.03,
+          dampSlow
+        );
+        rightArm.rotation.x = THREE.MathUtils.lerp(
+          rightArm.rotation.x,
+          -Math.sin(elapsed * 1.8) * 0.03,
+          dampSlow
+        );
+        sashRibbon.rotation.z = THREE.MathUtils.lerp(
+          sashRibbon.rotation.z,
+          -0.14 + Math.sin(elapsed * 2.1) * 0.03,
+          dampSlow
+        );
       }
     },
   };

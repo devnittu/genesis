@@ -1,9 +1,5 @@
-import { type MutableRefObject } from 'react';
+import { useRef, useState, type MutableRefObject, type PointerEvent as ReactPointerEvent } from 'react';
 import {
-  ArrowDown,
-  ArrowLeft,
-  ArrowRight,
-  ArrowUp,
   BookOpen,
   Camera,
   Compass,
@@ -12,6 +8,7 @@ import {
   Sparkles,
   Volume2,
   VolumeX,
+  Zap,
 } from 'lucide-react';
 import { CASTLE_WAYPOINTS, type CastleRoomId } from '../../controllers/castleRooms';
 import { useMotionPreferences } from '../../controllers/MotionPreferencesContext';
@@ -55,8 +52,90 @@ export function CastleHud({
   const { reducedMotion, toggleReducedMotion, soundEnabled, toggleSound } = useMotionPreferences();
   const activeWp = CASTLE_WAYPOINTS.find((w) => w.roomId === currentRoom) ?? CASTLE_WAYPOINTS[0];
 
-  const setWalk = (f: number, s: number) => {
-    touchWalkRef.current = { ...touchWalkRef.current, forward: f, strafe: s };
+  const [sprintLocked, setSprintLocked] = useState(false);
+  const sprintLockRef = useRef(false);
+  const stickPointerIdRef = useRef<number | null>(null);
+  const knobRef = useRef<HTMLDivElement | null>(null);
+  const jumpTouchFiredRef = useRef(false);
+
+  const updateStickFromPointer = (el: HTMLElement, clientX: number, clientY: number) => {
+    if (!Number.isFinite(clientX) || !Number.isFinite(clientY)) return;
+    const rect = el.getBoundingClientRect();
+    const cx = rect.left + rect.width * 0.5;
+    const cy = rect.top + rect.height * 0.5;
+    const maxR = Math.max(24, rect.width * 0.5 - 18);
+    let dx = clientX - cx;
+    let dy = clientY - cy;
+    const dist = Math.hypot(dx, dy);
+    if (dist > maxR) {
+      const k = maxR / dist;
+      dx *= k;
+      dy *= k;
+    }
+    const clampedFrac = Math.min(1, dist / maxR);
+    if (knobRef.current) {
+      knobRef.current.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+    }
+    touchWalkRef.current = {
+      ...touchWalkRef.current,
+      forward: -dy / maxR,
+      strafe: dx / maxR,
+      sprint: sprintLockRef.current || clampedFrac > 0.74,
+    };
+  };
+
+  const resetStick = () => {
+    stickPointerIdRef.current = null;
+    if (knobRef.current) {
+      knobRef.current.style.transform = 'translate3d(0px, 0px, 0)';
+    }
+    touchWalkRef.current = {
+      ...touchWalkRef.current,
+      forward: 0,
+      strafe: 0,
+      sprint: sprintLockRef.current,
+    };
+  };
+
+  const handleStickDown = (e: ReactPointerEvent<HTMLDivElement>) => {
+    e.stopPropagation();
+    if (stickPointerIdRef.current !== null) return;
+    const pid = e.pointerId ?? 1;
+    stickPointerIdRef.current = pid;
+    try {
+      e.currentTarget.setPointerCapture?.(pid);
+    } catch {
+      // Ignore synthetic JSDOM events without active pointer ids
+    }
+    updateStickFromPointer(e.currentTarget, e.clientX, e.clientY);
+  };
+
+  const handleStickMove = (e: ReactPointerEvent<HTMLDivElement>) => {
+    const pid = e.pointerId ?? 1;
+    if (stickPointerIdRef.current !== pid) return;
+    e.stopPropagation();
+    updateStickFromPointer(e.currentTarget, e.clientX, e.clientY);
+  };
+
+  const handleStickEnd = (e: ReactPointerEvent<HTMLDivElement>) => {
+    const pid = e.pointerId ?? 1;
+    if (stickPointerIdRef.current !== pid) return;
+    e.stopPropagation();
+    try {
+      if (e.currentTarget.hasPointerCapture?.(pid)) {
+        e.currentTarget.releasePointerCapture(pid);
+      }
+    } catch {
+      // Safe no-op
+    }
+    resetStick();
+  };
+
+  const toggleSprintLock = () => {
+    const next = !sprintLockRef.current;
+    sprintLockRef.current = next;
+    setSprintLocked(next);
+    touchWalkRef.current = { ...touchWalkRef.current, sprint: next };
   };
 
   const triggerJump = () => {
@@ -392,76 +471,63 @@ export function CastleHud({
         </div>
       )}
 
-      {/* 4. Mobile / Touch Walk D-Pad (when inside 3D castle) */}
+      {/* 4. Mobile / Touch 360° Analog Joystick & Instant Action Buttons */}
       {entered && citadel3dActive && (
-        <div
-          aria-label="Touch walk controls"
-          className="castle-touch-dpad"
-          style={{
-            position: 'fixed',
-            left: '0.85rem',
-            bottom: '4.5rem',
-            zIndex: 'var(--z-rail)',
-            display: 'grid',
-            gridTemplateColumns: 'repeat(3, 38px)',
-            gridTemplateRows: 'repeat(3, 38px)',
-            gap: '4px',
-          }}
-        >
-          <div />
-          <button
-            type="button"
-            aria-label="Walk Forward"
-            onPointerDown={() => setWalk(1, 0)}
-            onPointerUp={() => setWalk(0, 0)}
-            onPointerLeave={() => setWalk(0, 0)}
-            className="dpad-btn"
+        <>
+          <div
+            role="application"
+            aria-label="Touch walk controls — drag to steer, edge to sprint"
+            className="castle-touch-dpad castle-touch-analog"
+            onPointerDown={handleStickDown}
+            onPointerMove={handleStickMove}
+            onPointerUp={handleStickEnd}
+            onPointerCancel={handleStickEnd}
+            onLostPointerCapture={resetStick}
           >
-            <ArrowUp size={16} />
-          </button>
-          <div />
-          <button
-            type="button"
-            aria-label="Walk Left"
-            onPointerDown={() => setWalk(0, -1)}
-            onPointerUp={() => setWalk(0, 0)}
-            onPointerLeave={() => setWalk(0, 0)}
-            className="dpad-btn"
+            <div className="touch-analog-ring" aria-hidden="true" />
+            <div ref={knobRef} className="touch-analog-knob" aria-hidden="true" />
+            <span className="touch-analog-label" aria-hidden="true">
+              MOVE
+            </span>
+          </div>
+
+          <div
+            aria-label="Touch movement actions"
+            className="castle-touch-actions"
+            onPointerDown={(e) => e.stopPropagation()}
           >
-            <ArrowLeft size={16} />
-          </button>
-          <div />
-          <button
-            type="button"
-            aria-label="Walk Right"
-            onPointerDown={() => setWalk(0, 1)}
-            onPointerUp={() => setWalk(0, 0)}
-            onPointerLeave={() => setWalk(0, 0)}
-            className="dpad-btn"
-          >
-            <ArrowRight size={16} />
-          </button>
-          <div />
-          <button
-            type="button"
-            aria-label="Walk Backward"
-            onPointerDown={() => setWalk(-1, 0)}
-            onPointerUp={() => setWalk(0, 0)}
-            onPointerLeave={() => setWalk(0, 0)}
-            className="dpad-btn"
-          >
-            <ArrowDown size={16} />
-          </button>
-          <button
-            type="button"
-            aria-label="Jump"
-            onClick={triggerJump}
-            className="dpad-btn"
-            style={{ fontSize: '0.62rem', fontWeight: 700 }}
-          >
-            JMP
-          </button>
-        </div>
+            <button
+              type="button"
+              aria-pressed={sprintLocked}
+              aria-label={sprintLocked ? 'Sprint locked on; tap to walk' : 'Sprint mode; tap to lock fast run'}
+              onClick={toggleSprintLock}
+              className={`touch-pill-btn ${sprintLocked ? 'is-active' : ''}`}
+            >
+              <Zap size={13} aria-hidden="true" />
+              <span>{sprintLocked ? 'DASH' : 'WALK'}</span>
+            </button>
+
+            <button
+              type="button"
+              aria-label="Jump"
+              onPointerDown={(e) => {
+                e.stopPropagation();
+                jumpTouchFiredRef.current = true;
+                triggerJump();
+              }}
+              onClick={() => {
+                if (jumpTouchFiredRef.current) {
+                  jumpTouchFiredRef.current = false;
+                  return;
+                }
+                triggerJump();
+              }}
+              className="touch-jump-btn"
+            >
+              JMP
+            </button>
+          </div>
+        </>
       )}
 
       {entered && seated && citadel3dActive && (
@@ -603,21 +669,107 @@ export function CastleHud({
         .gate-sena-wrap {
           display: none;
         }
-        .dpad-btn {
-          width: 38px;
-          height: 38px;
-          border-radius: 3px;
-          border: 1px solid rgba(212, 166, 90, 0.35);
-          background: rgba(13, 11, 16, 0.76);
-          color: var(--text-primary);
+        .castle-touch-analog {
+          position: fixed;
+          left: 0.9rem;
+          bottom: 4.35rem;
+          z-index: var(--z-rail);
+          width: 108px;
+          height: 108px;
+          border-radius: 50%;
+          border: 1px solid rgba(212, 166, 90, 0.36);
+          background: radial-gradient(circle, rgba(16, 13, 20, 0.62) 0%, rgba(10, 9, 14, 0.82) 100%);
           display: flex;
           align-items: center;
           justify-content: center;
-          cursor: pointer;
           touch-action: none;
+          user-select: none;
+          -webkit-user-select: none;
         }
-        .dpad-btn:active {
+        .touch-analog-ring {
+          position: absolute;
+          inset: 14px;
+          border-radius: 50%;
+          border: 1px dashed rgba(212, 166, 90, 0.25);
+          pointer-events: none;
+        }
+        .touch-analog-knob {
+          width: 42px;
+          height: 42px;
+          border-radius: 50%;
+          border: 1.5px solid rgba(242, 198, 120, 0.88);
+          background: radial-gradient(circle at 35% 30%, rgba(220, 78, 66, 0.92), rgba(145, 36, 30, 0.95));
+          box-shadow: 0 3px 12px rgba(0, 0, 0, 0.55);
+          pointer-events: none;
+          will-change: transform;
+        }
+        .touch-analog-label {
+          position: absolute;
+          bottom: 6px;
+          font-family: var(--font-display);
+          font-size: 0.56rem;
+          letter-spacing: 0.14em;
+          color: rgba(242, 198, 120, 0.58);
+          pointer-events: none;
+        }
+        .castle-touch-actions {
+          position: fixed;
+          right: 0.9rem;
+          bottom: 4.5rem;
+          z-index: var(--z-rail);
+          display: flex;
+          flex-direction: column;
+          align-items: flex-end;
+          gap: 0.5rem;
+          touch-action: none;
+          user-select: none;
+        }
+        .touch-pill-btn {
+          min-height: 32px;
+          padding: 0.25rem 0.62rem;
+          border-radius: 999px;
+          border: 1px solid rgba(212, 166, 90, 0.42);
+          background: rgba(13, 11, 16, 0.82);
+          color: var(--text-secondary);
+          display: inline-flex;
+          align-items: center;
+          gap: 0.3rem;
+          font-family: var(--font-display);
+          font-size: 0.68rem;
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          cursor: pointer;
+          touch-action: manipulation;
+        }
+        .touch-pill-btn.is-active {
+          border-color: var(--accent-gold-bright);
+          background: rgba(212, 166, 90, 0.25);
+          color: var(--accent-gold-bright);
+        }
+        .touch-jump-btn {
+          width: 56px;
+          height: 56px;
+          border-radius: 50%;
+          border: 1.5px solid rgba(242, 198, 120, 0.72);
+          background: rgba(201, 64, 56, 0.86);
+          color: #fdfaf5;
+          font-family: var(--font-display);
+          font-size: 0.76rem;
+          font-weight: 800;
+          letter-spacing: 0.08em;
+          box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+          cursor: pointer;
+          touch-action: manipulation;
+        }
+        .touch-jump-btn:active {
+          transform: scale(0.94);
           background: var(--accent-vermilion);
+        }
+        @media (max-height: 480px) {
+          .castle-touch-analog,
+          .castle-touch-actions {
+            bottom: 3.65rem;
+          }
         }
         @media (min-width: 720px) {
           .castle-room-crumb,
@@ -635,7 +787,10 @@ export function CastleHud({
           .walk-hint-desktop {
             display: inline;
           }
-          .castle-touch-dpad {
+        }
+        @media (min-width: 1120px) and (pointer: fine) {
+          .castle-touch-dpad,
+          .castle-touch-actions {
             display: none !important;
           }
         }

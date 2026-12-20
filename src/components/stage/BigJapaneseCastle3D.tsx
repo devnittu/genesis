@@ -36,6 +36,7 @@ export interface CastleHoverInfo {
 export interface WalkPadVector {
   forward: number;
   strafe: number;
+  sprint?: boolean;
   jumpRequested?: boolean;
 }
 
@@ -416,7 +417,8 @@ export default function BigJapaneseCastle3D({
     const container = containerRef.current;
     if (!container) return;
 
-    const isMobile = window.innerWidth < 768;
+    const isMobile =
+      window.innerWidth < 960 || Boolean(window.matchMedia?.('(pointer: coarse)')?.matches);
     const rand = seededRand(20261221);
 
     let renderer: THREE.WebGLRenderer;
@@ -438,7 +440,7 @@ export default function BigJapaneseCastle3D({
       return;
     }
 
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.25 : 1.6));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.15 : 1.55));
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.12;
@@ -466,12 +468,14 @@ export default function BigJapaneseCastle3D({
     const playerPos = new THREE.Vector3(...initWp.position);
     let yaw = 0;
     let pitch = 0.03;
+    let targetYaw = 0;
+    let targetPitch = 0.03;
     camera.position.copy(playerPos);
 
     // =====================================================
     // LIGHTING
     // =====================================================
-    scene.add(new THREE.HemisphereLight('#948eb4', '#1d1410', 0.96));
+    scene.add(new THREE.HemisphereLight('#948eb4', '#1d1410', isMobile ? 1.18 : 0.96));
 
     const moonDir = new THREE.DirectionalLight('#b5c5e8', 0.85);
     moonDir.position.set(-22, 34, 30);
@@ -481,24 +485,40 @@ export default function BigJapaneseCastle3D({
     warmRimDir.position.set(24, 28, -45);
     scene.add(warmRimDir);
 
-    const roomLights: [number, number, number, string, number][] = [
-      [0, 5.5, 27, '#ffb868', 58],
-      [0, 8.0, 4, '#ffc478', 85],
-      [-8.5, 4.5, 15, '#ffbe6e', 55],  // Ground Team Discussion Lounge
-      [-23, 6.0, 2, '#9ec4e8', 65],
-      [23, 6.0, 2, '#ffbe5c', 80],
-      [0, 12.5, -24, '#ffb56c', 65],
-      [0, 13.0, -42, '#ffc676', 90],
-      [-12, 11.5, -40, '#ffe0a8', 55],
-      [12, 11.5, -46, '#ff8e66', 65],
-      [10.5, 11.0, -56, '#ffbe6e', 50], // Upper Tea Lounge
-      [0, 14.5, -97, '#ffbe78', 75],
-    ];
-    roomLights.forEach(([lx, ly, lz, col, intensity]) => {
-      const pt = new THREE.PointLight(col, intensity, 45, 1.45);
-      pt.position.set(lx, ly, lz);
-      scene.add(pt);
-    });
+    let mobileFollowLight: THREE.PointLight | null = null;
+    if (isMobile) {
+      // Pooled 3-light rig keeps mobile GPU fragment shaders locked near 60fps
+      mobileFollowLight = new THREE.PointLight('#ffc278', 68, 42, 1.35);
+      mobileFollowLight.position.set(
+        initWp.position[0],
+        initWp.position[1] + 4.5,
+        initWp.position[2] - 5
+      );
+      const grandHallAnchor = new THREE.PointLight('#ffc478', 78, 52, 1.4);
+      grandHallAnchor.position.set(0, 9.5, 2);
+      const upperBellAnchor = new THREE.PointLight('#ffc676', 85, 58, 1.4);
+      upperBellAnchor.position.set(0, 14, -44);
+      scene.add(mobileFollowLight, grandHallAnchor, upperBellAnchor);
+    } else {
+      const roomLights: [number, number, number, string, number][] = [
+        [0, 5.5, 27, '#ffb868', 58],
+        [0, 8.0, 4, '#ffc478', 85],
+        [-8.5, 4.5, 15, '#ffbe6e', 55],  // Ground Team Discussion Lounge
+        [-23, 6.0, 2, '#9ec4e8', 65],
+        [23, 6.0, 2, '#ffbe5c', 80],
+        [0, 12.5, -24, '#ffb56c', 65],
+        [0, 13.0, -42, '#ffc676', 90],
+        [-12, 11.5, -40, '#ffe0a8', 55],
+        [12, 11.5, -46, '#ff8e66', 65],
+        [10.5, 11.0, -56, '#ffbe6e', 50], // Upper Tea Lounge
+        [0, 14.5, -97, '#ffbe78', 75],
+      ];
+      roomLights.forEach(([lx, ly, lz, col, intensity]) => {
+        const pt = new THREE.PointLight(col, intensity, 45, 1.45);
+        pt.position.set(lx, ly, lz);
+        scene.add(pt);
+      });
+    }
 
     // =====================================================
     // BASE TEXTURES & MATERIALS
@@ -1531,7 +1551,7 @@ export default function BigJapaneseCastle3D({
     // =====================================================
     // 8. SOARING INFINITE CASTLE ATRIUM AROUND & ABOVE
     // =====================================================
-    const wingCount = isMobile ? 36 : 62;
+    const wingCount = isMobile ? 24 : 62;
     const wingShojiGeo = new THREE.BoxGeometry(7.8, 4.8, 5.6);
     const wingRoofGeo = new THREE.BoxGeometry(10.0, 0.65, 7.4);
     const wingDeckGeo = new THREE.BoxGeometry(9.4, 0.45, 7.0);
@@ -1582,7 +1602,7 @@ export default function BigJapaneseCastle3D({
     wingDeckInst.instanceMatrix.needsUpdate = true;
     scene.add(wingShojiInst, wingRoofInst, wingDeckInst);
 
-    const bridgeCount = isMobile ? 16 : 30;
+    const bridgeCount = isMobile ? 10 : 30;
     const bridgeGeo = new THREE.BoxGeometry(2.4, 0.35, 18);
     disposables.push(bridgeGeo);
     const bridgeInst = new THREE.InstancedMesh(bridgeGeo, cedarMat, bridgeCount);
@@ -1607,7 +1627,7 @@ export default function BigJapaneseCastle3D({
       lanternAnchors.unshift(new THREE.Vector3(-2.95, 10.0, z), new THREE.Vector3(2.95, 10.0, z));
     }
 
-    const lanternCount = isMobile ? 64 : 136;
+    const lanternCount = isMobile ? 36 : 136;
     const lanternGeo = new THREE.CylinderGeometry(0.38, 0.32, 0.9, 10);
     disposables.push(lanternGeo);
     const lanternInst = new THREE.InstancedMesh(lanternGeo, lanternMat, lanternCount);
@@ -1647,7 +1667,7 @@ export default function BigJapaneseCastle3D({
     if (lanternInst.instanceColor) lanternInst.instanceColor.needsUpdate = true;
     scene.add(lanternInst);
 
-    const moteCount = isMobile ? 220 : 580;
+    const moteCount = isMobile ? 96 : 580;
     const motePos = new Float32Array(moteCount * 3);
     const moteCol = new Float32Array(moteCount * 3);
     const goldC = new THREE.Color('#f2c078');
@@ -1687,7 +1707,7 @@ export default function BigJapaneseCastle3D({
     const keysDown = new Set<string>();
     const raycaster = new THREE.Raycaster();
     const ndcPointer = new THREE.Vector2();
-    let isPointerDown = false;
+    let activeDragPointerId: number | null = null;
     let pointerDragged = false;
     let downX = 0;
     let downY = 0;
@@ -1704,6 +1724,7 @@ export default function BigJapaneseCastle3D({
     let grounded = true;
     let walkBobPhase = 0;
     let currentFloorY = 0;
+    let smoothedFloorY = 0;
     let currentHorizSpeed = 0;
     let avatarYaw = 0;
 
@@ -1734,12 +1755,13 @@ export default function BigJapaneseCastle3D({
           lastHoveredKind = null;
           hoverCbRef.current(null);
         }
-        renderer.domElement.style.cursor = isPointerDown ? 'grabbing' : 'grab';
+        renderer.domElement.style.cursor = activeDragPointerId !== null ? 'grabbing' : 'grab';
       }
     };
 
     const onPointerDown = (e: PointerEvent) => {
-      isPointerDown = true;
+      if (activeDragPointerId !== null) return;
+      activeDragPointerId = e.pointerId;
       pointerDragged = false;
       downX = e.clientX;
       downY = e.clientY;
@@ -1749,17 +1771,19 @@ export default function BigJapaneseCastle3D({
     };
 
     const onPointerMove = (e: PointerEvent) => {
-      if (isPointerDown) {
-        const dx = e.clientX - lastX;
-        const dy = e.clientY - lastY;
+      if (activeDragPointerId !== null) {
+        if (e.pointerId !== activeDragPointerId) return;
+        const dx = Math.max(-90, Math.min(90, e.clientX - lastX));
+        const dy = Math.max(-90, Math.min(90, e.clientY - lastY));
         lastX = e.clientX;
         lastY = e.clientY;
-        if (Math.hypot(e.clientX - downX, e.clientY - downY) > 5) {
+        if (Math.hypot(e.clientX - downX, e.clientY - downY) > 6) {
           pointerDragged = true;
           autoPilotRef.current.active = false;
         }
-        yaw -= dx * 0.0045;
-        pitch = Math.max(-0.78, Math.min(0.78, pitch - dy * 0.004));
+        const sens = e.pointerType === 'touch' ? 0.0058 : 0.0044;
+        targetYaw -= dx * sens;
+        targetPitch = Math.max(-0.78, Math.min(0.78, targetPitch - dy * (sens * 0.88)));
         return;
       }
       if (e.pointerType === 'mouse') {
@@ -1767,9 +1791,16 @@ export default function BigJapaneseCastle3D({
       }
     };
 
+    const onPointerCancel = (e: PointerEvent) => {
+      if (e.pointerId === activeDragPointerId) {
+        activeDragPointerId = null;
+        renderer.domElement.style.cursor = 'grab';
+      }
+    };
+
     const onPointerUp = (e: PointerEvent) => {
-      if (!isPointerDown) return;
-      isPointerDown = false;
+      if (activeDragPointerId === null || e.pointerId !== activeDragPointerId) return;
+      activeDragPointerId = null;
       renderer.domElement.style.cursor = 'grab';
 
       if (!pointerDragged) {
@@ -1856,16 +1887,25 @@ export default function BigJapaneseCastle3D({
       keysDown.delete(e.code);
     };
 
+    const onWindowBlur = () => {
+      keysDown.clear();
+      activeDragPointerId = null;
+      touchWalkRef.current = { ...touchWalkRef.current, forward: 0, strafe: 0, sprint: false };
+    };
+
     const domEl = renderer.domElement;
     domEl.addEventListener('pointerdown', onPointerDown);
     window.addEventListener('pointermove', onPointerMove, { passive: true });
     window.addEventListener('pointerup', onPointerUp);
+    window.addEventListener('pointercancel', onPointerCancel);
+    window.addEventListener('blur', onWindowBlur);
     window.addEventListener('keydown', onKeyDown);
     window.addEventListener('keyup', onKeyUp);
 
     const onResize = () => {
       camera.aspect = window.innerWidth / window.innerHeight;
       camera.updateProjectionMatrix();
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.15 : 1.55));
       renderer.setSize(window.innerWidth, window.innerHeight);
     };
     window.addEventListener('resize', onResize);
@@ -1875,6 +1915,7 @@ export default function BigJapaneseCastle3D({
     // =====================================================
     const clock = new THREE.Clock();
     let animId = 0;
+    let frameCounter = 0;
     let mainDoorSlide = 0;
     let leftDoorSlide = 0;
     let rightDoorSlide = 0;
@@ -1882,15 +1923,20 @@ export default function BigJapaneseCastle3D({
     const rightVec = new THREE.Vector3();
     const thirdCamPos = new THREE.Vector3();
     const thirdCamLook = new THREE.Vector3();
+    const thirdCamSmoothPos = new THREE.Vector3();
+    const thirdCamSmoothLook = new THREE.Vector3();
+    let thirdCamInitialized = false;
     let currentFov = 58;
 
     const animate = () => {
       animId = window.requestAnimationFrame(animate);
       if (document.hidden) return;
+      frameCounter += 1;
 
       const dt = Math.min(clock.getDelta(), 0.05);
       const elapsed = clock.elapsedTime;
       const damp = 1 - Math.exp(-6.2 * dt);
+      const lookDamp = 1 - Math.exp(-26 * dt);
 
       const nearMainGate = playerPos.z < 27 && playerPos.z > 16 && Math.abs(playerPos.x) < 7;
       const mainOpen = mainDoorForcedOpenRef.current || (enteredRef.current && nearMainGate);
@@ -1918,14 +1964,20 @@ export default function BigJapaneseCastle3D({
         let yawDiff = seatedSeatRef.current.yaw - yaw;
         while (yawDiff > Math.PI) yawDiff -= Math.PI * 2;
         while (yawDiff < -Math.PI) yawDiff += Math.PI * 2;
-        if (!isPointerDown) {
+        if (activeDragPointerId === null) {
           yaw += yawDiff * damp;
           pitch = THREE.MathUtils.lerp(pitch, seatedSeatRef.current.pitch, damp);
+          targetYaw = yaw;
+          targetPitch = pitch;
+        } else {
+          yaw = THREE.MathUtils.lerp(yaw, targetYaw, lookDamp);
+          pitch = THREE.MathUtils.lerp(pitch, targetPitch, lookDamp);
         }
         velX = 0;
         velZ = 0;
         currentHorizSpeed = 0;
         currentFloorY = Math.max(0, playerPos.y - 1.55);
+        smoothedFloorY = THREE.MathUtils.lerp(smoothedFloorY, currentFloorY, 1 - Math.exp(-16 * dt));
         avatarYaw = yaw;
       } else if (autoPilotRef.current.active) {
         const prevX = playerPos.x;
@@ -1936,10 +1988,13 @@ export default function BigJapaneseCastle3D({
         while (yawDiff < -Math.PI) yawDiff += Math.PI * 2;
         yaw += yawDiff * damp;
         pitch = THREE.MathUtils.lerp(pitch, autoPilotRef.current.targetPitch, damp);
+        targetYaw = yaw;
+        targetPitch = pitch;
         velX = 0;
         velZ = 0;
         currentHorizSpeed = Math.hypot(playerPos.x - prevX, playerPos.z - prevZ) / Math.max(dt, 0.008);
         currentFloorY = Math.max(0, playerPos.y - 2.3);
+        smoothedFloorY = THREE.MathUtils.lerp(smoothedFloorY, currentFloorY, 1 - Math.exp(-16 * dt));
         avatarYaw = yaw;
 
         if (
@@ -1949,8 +2004,14 @@ export default function BigJapaneseCastle3D({
           autoPilotRef.current.active = false;
         }
       } else {
-        // Snappy, agile anime movement physics + Jump + Headbob
-        const isSprinting = keysDown.has('ShiftLeft') || keysDown.has('ShiftRight');
+        yaw = THREE.MathUtils.lerp(yaw, targetYaw, lookDamp);
+        pitch = THREE.MathUtils.lerp(pitch, targetPitch, lookDamp);
+
+        // Snappy, agile anime movement physics + Jump + Headbob + Mobile Sprint
+        const isSprinting =
+          keysDown.has('ShiftLeft') ||
+          keysDown.has('ShiftRight') ||
+          Boolean(touchWalkRef.current.sprint);
         const sprintMult = isSprinting ? 1.55 : 1.0;
         const maxSpeed = 17.5 * sprintMult;
         const accel = 110;
@@ -2017,26 +2078,27 @@ export default function BigJapaneseCastle3D({
         playerPos.x = step.x;
         playerPos.z = step.z;
         currentFloorY = step.floorY;
+        smoothedFloorY = THREE.MathUtils.lerp(smoothedFloorY, currentFloorY, 1 - Math.exp(-16 * dt));
 
         if (currentHorizSpeed > 0.5 && grounded) {
           walkBobPhase += dt * (7.2 + currentHorizSpeed * 0.42);
           headBobY = Math.sin(walkBobPhase) * Math.min(0.055, currentHorizSpeed * 0.0038);
         }
 
-        const targetEyeY = step.floorY + 2.3 + jumpOffsetY + headBobY;
-        playerPos.y = THREE.MathUtils.lerp(playerPos.y, targetEyeY, damp * 2.5);
+        const targetEyeY = smoothedFloorY + 2.3 + jumpOffsetY + headBobY;
+        playerPos.y = THREE.MathUtils.lerp(playerPos.y, targetEyeY, Math.min(1, damp * 2.8));
 
         if (currentHorizSpeed > 0.6) {
           const moveYaw = Math.atan2(-velX, -velZ);
           let diff = moveYaw - avatarYaw;
           while (diff > Math.PI) diff -= Math.PI * 2;
           while (diff < -Math.PI) diff += Math.PI * 2;
-          avatarYaw += diff * (1 - Math.exp(-14 * dt));
+          avatarYaw += diff * (1 - Math.exp(-15 * dt));
         } else {
           let diff = yaw - avatarYaw;
           while (diff > Math.PI) diff -= Math.PI * 2;
           while (diff < -Math.PI) diff += Math.PI * 2;
-          avatarYaw += diff * (1 - Math.exp(-8 * dt));
+          avatarYaw += diff * (1 - Math.exp(-9 * dt));
         }
 
         if (step.room !== lastZone) {
@@ -2045,17 +2107,21 @@ export default function BigJapaneseCastle3D({
         }
       }
 
+      if (mobileFollowLight) {
+        mobileFollowLight.position.set(playerPos.x, smoothedFloorY + 4.5, playerPos.z - 5);
+      }
+
       // Dynamic sprint FOV feel
       const targetFov = currentHorizSpeed > 18 ? 64 : 58;
       currentFov = THREE.MathUtils.lerp(currentFov, targetFov, damp);
-      if (Math.abs(camera.fov - currentFov) > 0.05) {
+      if (Math.abs(camera.fov - currentFov) > 0.08) {
         camera.fov = currentFov;
         camera.updateProjectionMatrix();
       }
 
       if (cameraModeRef.current === 'third') {
         avatarRig.root.visible = true;
-        avatarRig.root.position.set(playerPos.x, currentFloorY + jumpOffsetY, playerPos.z);
+        avatarRig.root.position.set(playerPos.x, smoothedFloorY + jumpOffsetY, playerPos.z);
         avatarRig.root.rotation.y = avatarYaw;
         avatarRig.update({
           elapsed,
@@ -2081,17 +2147,28 @@ export default function BigJapaneseCastle3D({
           mainDoorSlide > 0.45,
           []
         );
-        const rawCamY = currentFloorY + jumpOffsetY + 2.85 - Math.sin(pitch) * 2.1;
-        thirdCamPos.set(clampedCam.x, Math.max(currentFloorY + 1.25, rawCamY), clampedCam.z);
+        const rawCamY = smoothedFloorY + jumpOffsetY + 2.85 - Math.sin(pitch) * 2.1;
+        thirdCamPos.set(clampedCam.x, Math.max(smoothedFloorY + 1.25, rawCamY), clampedCam.z);
         thirdCamLook.set(
           playerPos.x + camForwardX * 3.5 + camRightX * 0.35,
-          currentFloorY + jumpOffsetY + 1.65 + Math.sin(pitch) * 2.6,
+          smoothedFloorY + jumpOffsetY + 1.65 + Math.sin(pitch) * 2.6,
           playerPos.z + camForwardZ * 3.5 + camRightZ * 0.35
         );
 
-        camera.position.copy(thirdCamPos);
-        camera.lookAt(thirdCamLook);
+        if (!thirdCamInitialized) {
+          thirdCamSmoothPos.copy(thirdCamPos);
+          thirdCamSmoothLook.copy(thirdCamLook);
+          thirdCamInitialized = true;
+        } else {
+          const camDamp = 1 - Math.exp(-16 * dt);
+          thirdCamSmoothPos.lerp(thirdCamPos, camDamp);
+          thirdCamSmoothLook.lerp(thirdCamLook, 1 - Math.exp(-20 * dt));
+        }
+
+        camera.position.copy(thirdCamSmoothPos);
+        camera.lookAt(thirdCamSmoothLook);
       } else {
+        thirdCamInitialized = false;
         avatarRig.root.visible = false;
         camera.position.copy(playerPos);
         camera.rotation.order = 'YXZ';
@@ -2116,25 +2193,29 @@ export default function BigJapaneseCastle3D({
       cRing1.rotation.z = elapsed * 0.08;
       cRing2.rotation.x = -0.35 + Math.sin(elapsed * 0.25) * 0.06;
 
-      for (let i = 0; i < lanternCount; i++) {
-        const base = lanternBasePositions[i];
-        const bob = Math.sin(elapsed * 1.15 + lanternPhases[i]) * 0.14;
-        dummy.position.set(base.x, base.y + bob, base.z);
-        dummy.rotation.set(0, lanternPhases[i] + elapsed * 0.2, 0);
-        dummy.scale.setScalar(lanternScales[i]);
-        dummy.updateMatrix();
-        lanternInst.setMatrixAt(i, dummy.matrix);
-      }
-      lanternInst.instanceMatrix.needsUpdate = true;
+      // Halve background instanced/buffer uploads on mobile GPUs without visible stutter
+      if (!isMobile || frameCounter % 2 === 0) {
+        for (let i = 0; i < lanternCount; i++) {
+          const base = lanternBasePositions[i];
+          const bob = Math.sin(elapsed * 1.15 + lanternPhases[i]) * 0.14;
+          dummy.position.set(base.x, base.y + bob, base.z);
+          dummy.rotation.set(0, lanternPhases[i] + elapsed * 0.2, 0);
+          dummy.scale.setScalar(lanternScales[i]);
+          dummy.updateMatrix();
+          lanternInst.setMatrixAt(i, dummy.matrix);
+        }
+        lanternInst.instanceMatrix.needsUpdate = true;
 
-      const posAttr = moteGeo.getAttribute('position') as THREE.BufferAttribute;
-      for (let i = 0; i < moteCount; i++) {
-        let y = posAttr.getY(i) - dt * (i % 3 === 0 ? 0.95 : -0.45);
-        if (y < -15) y = 42;
-        if (y > 42) y = -15;
-        posAttr.setY(i, y);
+        const moteDt = isMobile ? dt * 2 : dt;
+        const posAttr = moteGeo.getAttribute('position') as THREE.BufferAttribute;
+        for (let i = 0; i < moteCount; i++) {
+          let y = posAttr.getY(i) - moteDt * (i % 3 === 0 ? 0.95 : -0.45);
+          if (y < -15) y = 42;
+          if (y > 42) y = -15;
+          posAttr.setY(i, y);
+        }
+        posAttr.needsUpdate = true;
       }
-      posAttr.needsUpdate = true;
 
       renderer.render(scene, camera);
     };
@@ -2146,6 +2227,8 @@ export default function BigJapaneseCastle3D({
       domEl.removeEventListener('pointerdown', onPointerDown);
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('pointerup', onPointerUp);
+      window.removeEventListener('pointercancel', onPointerCancel);
+      window.removeEventListener('blur', onWindowBlur);
       window.removeEventListener('keydown', onKeyDown);
       window.removeEventListener('keyup', onKeyUp);
       window.removeEventListener('resize', onResize);
