@@ -375,7 +375,7 @@ export function CastleHud({
                 className="genesis-crest-title"
                 style={{
                   fontFamily: 'var(--font-jp-display)',
-                  fontSize: 'clamp(1.95rem, 7.8vw, 7.1rem)',
+                  fontSize: 'clamp(2.35rem, 9.2vw, 7.8rem)',
                   fontWeight: 400,
                   letterSpacing: 'clamp(0.03em, 0.25vw, 0.08em)',
                   whiteSpace: 'nowrap',
@@ -392,12 +392,12 @@ export function CastleHud({
                 style={{
                   margin: '0 0 0.85rem',
                   fontFamily: 'var(--font-jp-display)',
-                  fontSize: 'clamp(1.08rem, 2.65vw, 2.25rem)',
+                  fontSize: 'clamp(1.12rem, 2.8vw, 2.35rem)',
                   fontWeight: 400,
-                  letterSpacing: '0.11em',
+                  letterSpacing: '0.1em',
                   textTransform: 'uppercase',
                   color: 'var(--accent-gold-bright)',
-                  lineHeight: 1.24,
+                  lineHeight: 1.22,
                   textShadow: '0 4px 24px rgba(0, 0, 0, 0.92)',
                 }}
               >

@@ -78,11 +78,11 @@ export function createSignboardTexture({
   // Crisp Bold Japanese-Styled English Signboard Text
   ctx.textAlign = 'left';
   ctx.fillStyle = '#f7efe0';
-  ctx.font = '400 28px "Shojumaru", "RocknRoll One", "Shippori Mincho", sans-serif';
+  ctx.font = '400 31px "Gang of Three", "Shojumaru", "RocknRoll One", sans-serif';
   ctx.fillText(title, 140, 74, 345);
 
   ctx.fillStyle = '#e5bf77';
-  ctx.font = '400 16px "Shojumaru", "RocknRoll One", "Zen Kaku Gothic New", sans-serif';
+  ctx.font = '400 17px "Gang of Three", "Shojumaru", "Zen Kaku Gothic New", sans-serif';
   ctx.fillText(subtitle, 140, 122, 345);
 
   const tex = new THREE.CanvasTexture(canvas);
@@ -135,7 +135,7 @@ export function createWallPosterTexture({
 
   // Heading
   ctx.fillStyle = '#191512';
-  ctx.font = '400 29px "Shojumaru", "RocknRoll One", "Shippori Mincho", sans-serif';
+  ctx.font = '400 31px "Gang of Three", "Shojumaru", "RocknRoll One", sans-serif';
   ctx.fillText(heading, 256, 138, 405);
 
   // Horizontal sumi divider

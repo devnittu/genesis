@@ -1,3 +1,11 @@
+@font-face {
+  font-family: 'Gang of Three';
+  src: url('/fonts/go3v2.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   /* Core Sumi-Ink, Hinoki & Washi Palette (Zero Neon / Zero AI-Slop Glow) */
   --bg-void: #0b0a0e;
@@ -25,9 +33,9 @@
   --border-subtle: rgba(243, 237, 225, 0.14);
 
   /* Bold Japanese-Styled English Display & Katakana Fallback Typography */
-  --font-jp-display: 'Shojumaru', 'RocknRoll One', 'Reggae One', 'Kaisei Tokumin', sans-serif;
-  --font-jp-calligraphy: 'Shojumaru', 'RocknRoll One', 'Shippori Mincho', sans-serif;
-  --font-crest: 'Shojumaru', 'RocknRoll One', 'Reggae One', 'Kaisei Tokumin', serif;
+  --font-jp-display: 'Gang of Three', 'Shojumaru', 'RocknRoll One', 'Reggae One', sans-serif;
+  --font-jp-calligraphy: 'Gang of Three', 'Shojumaru', 'RocknRoll One', 'Shippori Mincho', sans-serif;
+  --font-crest: 'Gang of Three', 'Shojumaru', 'RocknRoll One', 'Kaisei Tokumin', serif;
   --font-display: 'RocknRoll One', 'Shippori Mincho', Georgia, serif;
   --font-body: 'Zen Kaku Gothic New', 'Hiragino Kaku Gothic ProN', system-ui, sans-serif;
   --font-mono: 'Shippori Mincho', Georgia, serif;
