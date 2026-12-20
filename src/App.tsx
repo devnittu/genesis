@@ -1,4 +1,4 @@
-import { Suspense, lazy, useCallback, useRef, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
 import {
   MotionPreferencesProvider,
   useMotionPreferences,
@@ -9,6 +9,7 @@ import { useSoundFx } from './controllers/useSoundFx';
 import type { CastleRoomId } from './controllers/castleRooms';
 import type { SenaPose } from './data/chapters';
 import type {
+  CameraPovMode,
   CastleHoverInfo,
   CastleInteractiveKind,
   WalkPadVector,
@@ -49,6 +50,7 @@ function GenesisWalkableExperience() {
   // 3D Walkable Castle State
   const [entered, setEntered] = useState(false);
   const [seated, setSeated] = useState(false);
+  const [cameraMode, setCameraMode] = useState<CameraPovMode>('first');
   const [currentRoom, setCurrentRoom] = useState<CastleRoomId>('prologue');
   const [targetRoom, setTargetRoom] = useState<CastleRoomId>('prologue');
   const [navNonce, setNavNonce] = useState(0);
@@ -79,6 +81,32 @@ function GenesisWalkableExperience() {
     playDoorSlide();
   }, [playDoorSlide]);
 
+  const handleToggleCameraMode = useCallback(() => {
+    setCameraMode((prev) => (prev === 'first' ? 'third' : 'first'));
+  }, []);
+
+  useEffect(() => {
+    if (!citadel3dActive || !entered) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+      const target = e.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.tagName === 'SELECT' ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
+      if (e.key === 'v' || e.key === 'V') {
+        handleToggleCameraMode();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [citadel3dActive, entered, handleToggleCameraMode]);
+
   const handleNavigateRoom = useCallback(
     (roomId: CastleRoomId) => {
       setEntered(true);
@@ -92,7 +120,15 @@ function GenesisWalkableExperience() {
 
   const handleSelectInteractive = useCallback(
     (kind: CastleInteractiveKind, domainIndex?: number) => {
-      if (kind === 'door-gate' || kind === 'door-left' || kind === 'door-right') {
+      if (kind === 'door-gate') {
+        if (!entered) {
+          handleEnterCastle();
+        } else {
+          playDoorSlide();
+        }
+        return;
+      }
+      if (kind === 'door-left' || kind === 'door-right') {
         playDoorSlide();
         return;
       }
@@ -106,11 +142,11 @@ function GenesisWalkableExperience() {
       setOpenInspector(kind);
       playChime(740);
     },
-    [playChime, playDoorSlide]
+    [entered, handleEnterCastle, playChime, playDoorSlide]
   );
 
   const handleBellRung = useCallback(() => {
-    playTempleBell();
+    playTempleBell(true);
   }, [playTempleBell]);
 
   // PRIMARY EXPERIENCE: Full-Screen Interactive Walkable 3D Japanese Castle
@@ -131,6 +167,7 @@ function GenesisWalkableExperience() {
         <Suspense fallback={null}>
           <BigJapaneseCastle3D
             entered={entered}
+            cameraMode={cameraMode}
             targetRoom={targetRoom}
             navNonce={navNonce}
             touchWalkRef={touchWalkRef}
@@ -147,6 +184,8 @@ function GenesisWalkableExperience() {
         <CastleHud
           entered={entered}
           seated={seated}
+          cameraMode={cameraMode}
+          onToggleCameraMode={handleToggleCameraMode}
           currentRoom={currentRoom}
           hoverInfo={hoverInfo}
           touchWalkRef={touchWalkRef}

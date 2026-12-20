@@ -5,6 +5,7 @@ import {
   ArrowRight,
   ArrowUp,
   BookOpen,
+  Camera,
   Compass,
   DoorOpen,
   Eye,
@@ -15,12 +16,14 @@ import {
 import { CASTLE_WAYPOINTS, type CastleRoomId } from '../../controllers/castleRooms';
 import { useMotionPreferences } from '../../controllers/MotionPreferencesContext';
 import { EVENT_INFO } from '../../data/eventData';
-import type { CastleHoverInfo, WalkPadVector } from '../stage/BigJapaneseCastle3D';
+import type { CameraPovMode, CastleHoverInfo, WalkPadVector } from '../stage/BigJapaneseCastle3D';
 import { SenaCharacter } from '../stage/SenaCharacter';
 
 interface CastleHudProps {
   entered: boolean;
   seated?: boolean;
+  cameraMode?: CameraPovMode;
+  onToggleCameraMode?: () => void;
   currentRoom: CastleRoomId;
   hoverInfo: CastleHoverInfo | null;
   touchWalkRef: MutableRefObject<WalkPadVector>;
@@ -32,13 +35,15 @@ interface CastleHudProps {
 
 /**
  * Unobtrusive Japanese Anime Castle HUD:
- * - Slim top bar: GENESIS brand + current room + All Facts + 3D/SFX toggles
+ * - Slim top bar: GENESIS brand + current room + POV toggle + All Facts + 3D/SFX toggles
  * - Clean Gate arrival prompt before entering (zero boring stacked cards)
  * - Compact bottom Room Wayfinder strip + Touch Walk/Jump D-pad + 3D hover tooltip
  */
 export function CastleHud({
   entered,
   seated = false,
+  cameraMode = 'first',
+  onToggleCameraMode,
   currentRoom,
   hoverInfo,
   touchWalkRef,
@@ -123,8 +128,8 @@ export function CastleHud({
                 style={{
                   fontFamily: 'var(--font-crest)',
                   fontWeight: 800,
-                  fontSize: '1.08rem',
-                  letterSpacing: '0.14em',
+                  fontSize: 'clamp(0.86rem, 3.3vw, 1.08rem)',
+                  letterSpacing: 'clamp(0.05em, 0.35vw, 0.14em)',
                   color: 'var(--text-primary)',
                 }}
               >
@@ -150,20 +155,50 @@ export function CastleHud({
           </div>
 
           {/* Right Action Controls */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', flexShrink: 0 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', flexShrink: 0 }}>
+            {entered && citadel3dActive && onToggleCameraMode && (
+              <button
+                type="button"
+                onClick={onToggleCameraMode}
+                aria-pressed={cameraMode === 'third'}
+                aria-label={
+                  cameraMode === 'third'
+                    ? 'Third-person character camera active; switch to first-person POV'
+                    : 'First-person POV camera active; switch to third-person character view'
+                }
+                title="Toggle 1st / 3rd Person POV Camera (V)"
+                className="btn-anime btn-anime--ghost"
+                style={{
+                  minHeight: '34px',
+                  padding: '0.3rem 0.55rem',
+                  fontSize: '0.75rem',
+                  whiteSpace: 'nowrap',
+                }}
+              >
+                <Camera size={14} aria-hidden="true" />
+                <span>
+                  {cameraMode === 'third' ? '3rd' : '1st'}
+                  <span className="hud-btn-text"> POV</span>
+                </span>
+              </button>
+            )}
+
             <button
               type="button"
               onClick={() => onInspectRoom('all')}
+              aria-label="All Facts"
               className="btn-anime btn-anime--gold"
               style={{
                 minHeight: '34px',
-                padding: '0.3rem 0.7rem',
-                fontSize: '0.78rem',
+                padding: '0.3rem 0.58rem',
+                fontSize: '0.76rem',
                 whiteSpace: 'nowrap',
               }}
             >
               <BookOpen size={14} aria-hidden="true" />
-              <span>All Facts</span>
+              <span>
+                <span className="hud-btn-text">All </span>Facts
+              </span>
             </button>
 
             <button
@@ -330,8 +365,8 @@ export function CastleHud({
           aria-hidden="true"
           style={{
             position: 'fixed',
-            left: Math.min(hoverInfo.screenX + 16, window.innerWidth - 230),
-            top: Math.max(hoverInfo.screenY - 48, 72),
+            left: Math.min(Math.max(hoverInfo.screenX + 16, 12), window.innerWidth - 236),
+            top: Math.min(Math.max(hoverInfo.screenY - 56, 72), window.innerHeight - 138),
             zIndex: 'var(--z-vfx)',
             pointerEvents: 'none',
             padding: '0.45rem 0.75rem',
@@ -481,13 +516,13 @@ export function CastleHud({
               className="walk-hint-desktop"
               style={{
                 fontFamily: 'var(--font-body)',
-                fontSize: '0.74rem',
+                fontSize: '0.72rem',
                 color: 'var(--text-muted)',
                 whiteSpace: 'nowrap',
               }}
             >
               <Compass size={13} style={{ display: 'inline', verticalAlign: '-2px', marginRight: '4px' }} />
-              WASD Walk · Space Jump · Drag Look · Click Doors, Cushions &amp; Posters
+              WASD · Shift Run · Space Jump · V POV · Drag Look
             </span>
 
             {/* Horizontal scrollable room selector */}
@@ -495,7 +530,9 @@ export function CastleHud({
               style={{
                 display: 'flex',
                 alignItems: 'center',
-                gap: '0.28rem',
+                gap: '0.24rem',
+                flex: '1 1 auto',
+                minWidth: 0,
                 overflowX: 'auto',
                 scrollbarWidth: 'none',
                 paddingBlock: '2px',
@@ -510,7 +547,7 @@ export function CastleHud({
                     onClick={() => onNavigateRoom(wp.roomId)}
                     aria-current={active ? 'location' : undefined}
                     style={{
-                      padding: '0.32rem 0.62rem',
+                      padding: '0.28rem 0.52rem',
                       borderRadius: '2px',
                       border: active
                         ? '1px solid rgba(201, 64, 56, 0.75)'
@@ -518,7 +555,7 @@ export function CastleHud({
                       background: active ? 'rgba(201, 64, 56, 0.22)' : 'rgba(13, 11, 16, 0.72)',
                       color: active ? '#fdfaf5' : 'var(--text-secondary)',
                       fontFamily: 'var(--font-display)',
-                      fontSize: '0.76rem',
+                      fontSize: '0.74rem',
                       fontWeight: active ? 700 : 500,
                       whiteSpace: 'nowrap',
                       cursor: 'pointer',

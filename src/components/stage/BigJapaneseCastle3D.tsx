@@ -7,6 +7,9 @@ import {
   createSignboardTexture,
   createWallPosterTexture,
 } from '../../controllers/castleArtFactory';
+import { createAnimeAvatarRig } from '../../controllers/animeAvatar';
+
+export type CameraPovMode = 'first' | 'third';
 
 export type CastleInteractiveKind =
   | 'door-gate'
@@ -47,6 +50,7 @@ export interface BoxCollider {
 
 interface BigJapaneseCastle3DProps {
   entered: boolean;
+  cameraMode?: CameraPovMode;
   targetRoom: CastleRoomId;
   navNonce: number;
   touchWalkRef: MutableRefObject<WalkPadVector>;
@@ -284,8 +288,8 @@ export function resolveCastleWalkStep(
       maxX = 12.5;
     }
     floorY = 0;
-    // Raised Ground Tea Lounge Tatami Dais (x: -11.5..-5.5, z: 12..18.5)
-    if (x >= -11.5 && x <= -5.5 && z >= 12.2 && z <= 18.2) {
+    // Raised Ground Tea Lounge Tatami Dais (centered at -9.0, 14.5)
+    if (x >= -11.8 && x <= -6.2 && z >= 11.7 && z <= 17.3) {
       floorY = 0.3;
     }
   } else if (z >= -30) {
@@ -337,6 +341,7 @@ export function resolveCastleWalkStep(
  */
 export default function BigJapaneseCastle3D({
   entered,
+  cameraMode = 'first',
   targetRoom,
   navNonce,
   touchWalkRef,
@@ -350,6 +355,7 @@ export default function BigJapaneseCastle3D({
 }: BigJapaneseCastle3DProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const enteredRef = useRef(entered);
+  const cameraModeRef = useRef<CameraPovMode>(cameraMode);
   const hoverCbRef = useRef(onHoverInteractive);
   const selectCbRef = useRef(onSelectInteractive);
   const seatedCbRef = useRef(onSeatedChange);
@@ -357,6 +363,7 @@ export default function BigJapaneseCastle3D({
   const doorCbRef = useRef(onDoorOpened);
   const bellCbRef = useRef(onBellRung);
 
+  cameraModeRef.current = cameraMode;
   hoverCbRef.current = onHoverInteractive;
   selectCbRef.current = onSelectInteractive;
   seatedCbRef.current = onSeatedChange;
@@ -963,27 +970,36 @@ export default function BigJapaneseCastle3D({
       registerCollider(lx, 25.5, 1.1, 1.1, 0, 4);
     });
 
-    // Otemon Gate Masonry, Pagoda Eaves & Main Signboard
-    addBox(courtyardGroup, 10, 9.5, 1.6, -9.8, 4.75, 22, plasterMat);
-    addBox(courtyardGroup, 10, 9.5, 1.6, 9.8, 4.75, 22, plasterMat);
-    addBox(courtyardGroup, 1.1, 10.5, 1.4, -4.6, 5.25, 22, darkTimberMat);
-    addBox(courtyardGroup, 1.1, 10.5, 1.4, 4.6, 5.25, 22, darkTimberMat);
-    addBox(courtyardGroup, 26, 1.4, 2.2, 0, 9.2, 22, darkTimberMat);
-    addBox(courtyardGroup, 28, 0.7, 5.4, 0, 10.4, 22, darkTimberMat);
-    addBox(courtyardGroup, 20, 0.6, 4.2, 0, 12.2, 22, darkTimberMat);
-    addBox(courtyardGroup, 18, 1.4, 2.6, 0, 11.4, 22, plasterMat);
+    // Otemon Gate Masonry, Upturned Curved Pagoda Eaves & Main Signboard
+    addBox(courtyardGroup, 12, 9.8, 1.8, -11.2, 4.9, 22, plasterMat);
+    addBox(courtyardGroup, 12, 9.8, 1.8, 11.2, 4.9, 22, plasterMat);
+    addBox(courtyardGroup, 1.1, 10.6, 1.6, -5.4, 5.3, 22, darkTimberMat);
+    addBox(courtyardGroup, 1.1, 10.6, 1.6, 5.4, 5.3, 22, darkTimberMat);
+    addBox(courtyardGroup, 26, 1.2, 2.2, 0, 9.2, 22, darkTimberMat);
+    // Layered Pagoda Roof with upturned corner eaves (Sori) & golden giboshi tips
+    addBox(courtyardGroup, 28, 0.65, 5.4, 0, 10.3, 22, darkTimberMat);
+    [-14.6, 14.6].forEach((ex) => {
+      const tip = addBox(courtyardGroup, 3.2, 0.55, 5.2, ex, 10.75, 22, darkTimberMat);
+      tip.rotation.z = ex < 0 ? -0.26 : 0.26;
+      addBox(courtyardGroup, 0.45, 0.65, 0.45, ex * 1.08, 11.35, 22, goldMat);
+    });
+    addBox(courtyardGroup, 18, 1.3, 2.6, 0, 11.3, 22, plasterMat);
+    addBox(courtyardGroup, 21, 0.6, 4.2, 0, 12.2, 22, darkTimberMat);
+    addBox(courtyardGroup, 0.65, 0.9, 0.65, -8.5, 13.0, 22, goldMat);
+    addBox(courtyardGroup, 0.65, 0.9, 0.65, 8.5, 13.0, 22, goldMat);
 
-    addSignboard(courtyardGroup, 0, 8.2, 23.15, 0, 7.6, 2.1, {
+    addSignboard(courtyardGroup, 0, 8.2, 23.25, 0, 7.6, 2.1, {
       kanji: '創生',
       title: 'GENESIS CASTLE',
       subtitle: 'CLICK SHOJI DOORS TO ENTER · ₹60,000 PRIZE POOL',
       accent: 'vermilion',
     });
 
+    // Twin sliding Shoji Doors sized cleanly so when opened ±5.8m they tuck completely behind plaster walls!
     const mainDoorGroup = new THREE.Group();
-    const leftMainDoor = addBox(mainDoorGroup, 4.5, 8.2, 0.32, -2.25, 4.1, 22.05, shojiMat);
-    const rightMainDoor = addBox(mainDoorGroup, 4.5, 8.2, 0.32, 2.25, 4.1, 21.95, shojiMat);
-    registerInteractive(mainDoorGroup, 'door-gate', 'Otemon Shoji Gate', 'Click to Open Castle Doors');
+    const leftMainDoor = addBox(mainDoorGroup, 5.2, 8.4, 0.3, -2.6, 4.2, 22.02, shojiMat);
+    const rightMainDoor = addBox(mainDoorGroup, 5.2, 8.4, 0.3, 2.6, 4.2, 21.98, shojiMat);
+    registerInteractive(mainDoorGroup, 'door-gate', 'Otemon Shoji Gate', 'Click to Open & Enter Castle');
     courtyardGroup.add(mainDoorGroup);
     scene.add(courtyardGroup);
 
@@ -1051,27 +1067,27 @@ export default function BigJapaneseCastle3D({
       seal: '創',
     });
 
-    // Ornamental Katana Stand (Katana-kake) in Grand Hall East Corner
+    // Ornamental Katana Stand (Katana-kake) tucked cleanly on East Hall Alcove
     const katanaStand = new THREE.Group();
-    katanaStand.position.set(8.8, 0, 14);
+    katanaStand.position.set(10.5, 0, 15.5);
     addBox(katanaStand, 0.4, 1.1, 1.6, 0, 0.55, 0, darkTimberMat);
     addBox(katanaStand, 0.12, 0.1, 2.2, 0, 1.05, 0, goldMat);
     addBox(katanaStand, 0.1, 0.08, 1.8, 0, 0.72, 0, lacquerMat);
     grandHallGroup.add(katanaStand);
-    registerCollider(8.8, 14, 0.8, 2.0, 0, 2);
+    registerCollider(10.5, 15.5, 0.8, 2.0, 0, 2);
 
-    // Andon Floor Lamps
-    addAndonLamp(grandHallGroup, -4.6, 0, 18.5, true);
-    addAndonLamp(grandHallGroup, 4.6, 0, 18.5, true);
-    addAndonLamp(grandHallGroup, -5.0, 0, -14.5, true);
-    addAndonLamp(grandHallGroup, 5.0, 0, -14.5, true);
+    // Symmetrical Andon Floor Lamps flanking entrance & stair base
+    addAndonLamp(grandHallGroup, -5.2, 0, 19.5, true);
+    addAndonLamp(grandHallGroup, 5.2, 0, 19.5, true);
+    addAndonLamp(grandHallGroup, -5.4, 0, -14.8, true);
+    addAndonLamp(grandHallGroup, 5.4, 0, -14.8, true);
 
-    // Team Discussion & Tea Lounge (Ground Floor South-West Alcove)
+    // Team Discussion & Tea Lounge (Ground Floor South-West Alcove, neat & balanced)
     buildTeamDiscussionLounge(
       grandHallGroup,
-      -8.5,
+      -9.0,
       0,
-      15.2,
+      14.5,
       0,
       0,
       'TEAM DISCUSSION LOUNGE'
@@ -1090,15 +1106,15 @@ export default function BigJapaneseCastle3D({
     registerInteractive(rightWingDoors, 'door-right', 'East Wing Door', 'Click to Open ₹60,000 Treasury');
     grandHallGroup.add(rightWingDoors);
 
-    // Interactive Spirit Pillar ("The Calling")
+    // Interactive Spirit Pillar ("The Calling") positioned symmetrically opposite Team Lounge so center vista stays spotless!
     const callingShrine = new THREE.Group();
-    callingShrine.position.set(4.8, 0, 6);
+    callingShrine.position.set(9.2, 0, 10.5);
     addBox(callingShrine, 1.5, 1.2, 1.5, 0, 0.6, 0, darkTimberMat);
     addBox(callingShrine, 1.7, 0.16, 1.7, 0, 1.26, 0, goldMat);
     addBox(callingShrine, 0.8, 1.4, 0.8, 0, 2.05, 0, lanternMat);
     registerInteractive(callingShrine, 'calling', 'Spirit Pillar', 'Click to Read The Calling');
     grandHallGroup.add(callingShrine);
-    registerCollider(4.8, 6, 1.7, 1.7, 0, 4);
+    registerCollider(9.2, 10.5, 1.7, 1.7, 0, 4);
 
     scene.add(grandHallGroup);
 
@@ -1530,13 +1546,10 @@ export default function BigJapaneseCastle3D({
 
     for (let i = 0; i < wingCount; i++) {
       const side = i % 2 === 0 ? 1 : -1;
-      const px = side * (22 + rand() * 34);
       const py = -28 + rand() * 82;
       const pz = 26 - rand() * 124;
-
-      if (Math.abs(px) < 36 && py > -6 && py < 16 && pz > -16 && pz < 18) {
-        continue;
-      }
+      const nearMainCastle = py > -10 && py < 24 && pz > -106 && pz < 44;
+      const px = side * ((nearMainCastle ? 42 : 24) + rand() * 34);
 
       const scale = 0.8 + rand() * 0.9;
       const gravPick = rand();
@@ -1575,8 +1588,8 @@ export default function BigJapaneseCastle3D({
     const bridgeInst = new THREE.InstancedMesh(bridgeGeo, cedarMat, bridgeCount);
     for (let i = 0; i < bridgeCount; i++) {
       const side = i % 2 === 0 ? 1 : -1;
-      const bx = side * (22 + rand() * 22);
-      const by = 14 + rand() * 36;
+      const bx = side * (26 + rand() * 24);
+      const by = 20 + rand() * 32;
       const bz = 14 - rand() * 100;
       dummy.position.set(bx, by, bz);
       dummy.rotation.set((rand() - 0.5) * 0.65, (rand() - 0.5) * 1.4, 0);
@@ -1662,6 +1675,12 @@ export default function BigJapaneseCastle3D({
     disposables.push(moteGeo, moteMat);
     scene.add(new THREE.Points(moteGeo, moteMat));
 
+    // Articulated 3D Anime Character Avatar (visible in 3rd-Person POV mode)
+    const avatarRig = createAnimeAvatarRig();
+    avatarRig.root.visible = false;
+    disposables.push(avatarRig);
+    scene.add(avatarRig.root);
+
     // =====================================================
     // 9. PHYSICS & RAYCAST INTERACTION LISTENERS
     // =====================================================
@@ -1677,13 +1696,16 @@ export default function BigJapaneseCastle3D({
     let lastHoveredKind: string | null = null;
     let lastZone: CastleRoomId = 'prologue';
 
-    // Real Physics State (Momentum, Gravity, Jump, Headbob)
+    // Real Physics State (Fast Brisk Velocity, Gravity, Jump, Headbob, 3rd-Person Avatar)
     let velX = 0;
     let velZ = 0;
     let velY = 0;
     let jumpOffsetY = 0;
     let grounded = true;
     let walkBobPhase = 0;
+    let currentFloorY = 0;
+    let currentHorizSpeed = 0;
+    let avatarYaw = 0;
 
     const standUp = () => {
       if (seatedSeatRef.current) {
@@ -1763,8 +1785,13 @@ export default function BigJapaneseCastle3D({
             sitSpot?: { pos: THREE.Vector3; yaw: number; pitch: number };
           };
           if (kind === 'door-gate') {
-            mainDoorForcedOpenRef.current = !mainDoorForcedOpenRef.current;
-            doorCbRef.current?.();
+            if (!enteredRef.current) {
+              mainDoorForcedOpenRef.current = true;
+              selectCbRef.current('door-gate');
+            } else {
+              mainDoorForcedOpenRef.current = !mainDoorForcedOpenRef.current;
+              doorCbRef.current?.();
+            }
           } else if (kind === 'door-left') {
             leftDoorForcedOpenRef.current = !leftDoorForcedOpenRef.current;
             doorCbRef.current?.();
@@ -1801,7 +1828,7 @@ export default function BigJapaneseCastle3D({
         if (seatedSeatRef.current) {
           standUp();
         } else if (grounded) {
-          velY = 8.4;
+          velY = 9.4;
           grounded = false;
         }
         return;
@@ -1853,6 +1880,9 @@ export default function BigJapaneseCastle3D({
     let rightDoorSlide = 0;
     const forwardVec = new THREE.Vector3();
     const rightVec = new THREE.Vector3();
+    const thirdCamPos = new THREE.Vector3();
+    const thirdCamLook = new THREE.Vector3();
+    let currentFov = 58;
 
     const animate = () => {
       animId = window.requestAnimationFrame(animate);
@@ -1860,13 +1890,14 @@ export default function BigJapaneseCastle3D({
 
       const dt = Math.min(clock.getDelta(), 0.05);
       const elapsed = clock.elapsedTime;
-      const damp = 1 - Math.exp(-5.5 * dt);
+      const damp = 1 - Math.exp(-6.2 * dt);
 
       const nearMainGate = playerPos.z < 27 && playerPos.z > 16 && Math.abs(playerPos.x) < 7;
       const mainOpen = mainDoorForcedOpenRef.current || (enteredRef.current && nearMainGate);
-      mainDoorSlide = THREE.MathUtils.lerp(mainDoorSlide, mainOpen ? 1 : 0.08, damp);
-      leftMainDoor.position.x = -2.25 - mainDoorSlide * 4.1;
-      rightMainDoor.position.x = 2.25 + mainDoorSlide * 4.1;
+      mainDoorSlide = THREE.MathUtils.lerp(mainDoorSlide, mainOpen ? 1 : 0.06, damp);
+      // Slide doors +/- 5.8m so they retract completely flush behind plaster side walls
+      leftMainDoor.position.x = -2.6 - mainDoorSlide * 5.8;
+      rightMainDoor.position.x = 2.6 + mainDoorSlide * 5.8;
 
       const nearLeftWing = Math.abs(playerPos.x + 13.1) < 5.5 && Math.abs(playerPos.z - 2) < 6;
       const leftOpen = leftDoorForcedOpenRef.current || nearLeftWing;
@@ -1883,7 +1914,6 @@ export default function BigJapaneseCastle3D({
       let headBobY = 0;
 
       if (seatedSeatRef.current) {
-        // Seated smoothly on Zabuton cushion at Team Discussion Table
         playerPos.lerp(seatedSeatRef.current.pos, damp * 1.3);
         let yawDiff = seatedSeatRef.current.yaw - yaw;
         while (yawDiff > Math.PI) yawDiff -= Math.PI * 2;
@@ -1894,8 +1924,13 @@ export default function BigJapaneseCastle3D({
         }
         velX = 0;
         velZ = 0;
+        currentHorizSpeed = 0;
+        currentFloorY = Math.max(0, playerPos.y - 1.55);
+        avatarYaw = yaw;
       } else if (autoPilotRef.current.active) {
-        playerPos.lerp(autoPilotRef.current.targetPos, damp * 0.9);
+        const prevX = playerPos.x;
+        const prevZ = playerPos.z;
+        playerPos.lerp(autoPilotRef.current.targetPos, damp * 1.15);
         let yawDiff = autoPilotRef.current.targetYaw - yaw;
         while (yawDiff > Math.PI) yawDiff -= Math.PI * 2;
         while (yawDiff < -Math.PI) yawDiff += Math.PI * 2;
@@ -1903,22 +1938,26 @@ export default function BigJapaneseCastle3D({
         pitch = THREE.MathUtils.lerp(pitch, autoPilotRef.current.targetPitch, damp);
         velX = 0;
         velZ = 0;
+        currentHorizSpeed = Math.hypot(playerPos.x - prevX, playerPos.z - prevZ) / Math.max(dt, 0.008);
+        currentFloorY = Math.max(0, playerPos.y - 2.3);
+        avatarYaw = yaw;
 
         if (
-          playerPos.distanceTo(autoPilotRef.current.targetPos) < 0.12 &&
+          playerPos.distanceTo(autoPilotRef.current.targetPos) < 0.14 &&
           Math.abs(yawDiff) < 0.02
         ) {
           autoPilotRef.current.active = false;
         }
       } else {
-        // Real momentum-based walking physics + Jump + Headbob
-        const sprint = keysDown.has('ShiftLeft') || keysDown.has('ShiftRight') ? 1.55 : 1.0;
-        const maxSpeed = 10.2 * sprint;
-        const accel = 52;
-        const friction = 10.5;
+        // Snappy, agile anime movement physics + Jump + Headbob
+        const isSprinting = keysDown.has('ShiftLeft') || keysDown.has('ShiftRight');
+        const sprintMult = isSprinting ? 1.55 : 1.0;
+        const maxSpeed = 17.5 * sprintMult;
+        const accel = 110;
+        const friction = 12.0;
 
         if (touchWalkRef.current.jumpRequested && grounded) {
-          velY = 8.4;
+          velY = 9.4;
           grounded = false;
           touchWalkRef.current.jumpRequested = false;
         }
@@ -1943,18 +1982,17 @@ export default function BigJapaneseCastle3D({
           velZ += wishZ * accel * dt;
         }
 
-        // Exponential ground damping
         const drag = Math.exp(-friction * dt);
         velX *= drag;
         velZ *= drag;
 
-        const horizSpeed = Math.hypot(velX, velZ);
-        if (horizSpeed > maxSpeed) {
-          velX = (velX / horizSpeed) * maxSpeed;
-          velZ = (velZ / horizSpeed) * maxSpeed;
+        currentHorizSpeed = Math.hypot(velX, velZ);
+        if (currentHorizSpeed > maxSpeed) {
+          velX = (velX / currentHorizSpeed) * maxSpeed;
+          velZ = (velZ / currentHorizSpeed) * maxSpeed;
+          currentHorizSpeed = maxSpeed;
         }
 
-        // Gravity & Jump arc
         if (!grounded || jumpOffsetY > 0) {
           velY -= 24 * dt;
           jumpOffsetY += velY * dt;
@@ -1978,14 +2016,28 @@ export default function BigJapaneseCastle3D({
         );
         playerPos.x = step.x;
         playerPos.z = step.z;
+        currentFloorY = step.floorY;
 
-        if (horizSpeed > 0.4 && grounded) {
-          walkBobPhase += dt * (6.5 + horizSpeed * 0.45);
-          headBobY = Math.sin(walkBobPhase) * Math.min(0.065, horizSpeed * 0.0065);
+        if (currentHorizSpeed > 0.5 && grounded) {
+          walkBobPhase += dt * (7.2 + currentHorizSpeed * 0.42);
+          headBobY = Math.sin(walkBobPhase) * Math.min(0.055, currentHorizSpeed * 0.0038);
         }
 
         const targetEyeY = step.floorY + 2.3 + jumpOffsetY + headBobY;
         playerPos.y = THREE.MathUtils.lerp(playerPos.y, targetEyeY, damp * 2.5);
+
+        if (currentHorizSpeed > 0.6) {
+          const moveYaw = Math.atan2(-velX, -velZ);
+          let diff = moveYaw - avatarYaw;
+          while (diff > Math.PI) diff -= Math.PI * 2;
+          while (diff < -Math.PI) diff += Math.PI * 2;
+          avatarYaw += diff * (1 - Math.exp(-14 * dt));
+        } else {
+          let diff = yaw - avatarYaw;
+          while (diff > Math.PI) diff -= Math.PI * 2;
+          while (diff < -Math.PI) diff += Math.PI * 2;
+          avatarYaw += diff * (1 - Math.exp(-8 * dt));
+        }
 
         if (step.room !== lastZone) {
           lastZone = step.room;
@@ -1993,11 +2045,60 @@ export default function BigJapaneseCastle3D({
         }
       }
 
-      camera.position.copy(playerPos);
-      camera.rotation.order = 'YXZ';
-      camera.rotation.y = yaw;
-      camera.rotation.x = pitch;
-      camera.rotation.z = 0;
+      // Dynamic sprint FOV feel
+      const targetFov = currentHorizSpeed > 18 ? 64 : 58;
+      currentFov = THREE.MathUtils.lerp(currentFov, targetFov, damp);
+      if (Math.abs(camera.fov - currentFov) > 0.05) {
+        camera.fov = currentFov;
+        camera.updateProjectionMatrix();
+      }
+
+      if (cameraModeRef.current === 'third') {
+        avatarRig.root.visible = true;
+        avatarRig.root.position.set(playerPos.x, currentFloorY + jumpOffsetY, playerPos.z);
+        avatarRig.root.rotation.y = avatarYaw;
+        avatarRig.update({
+          elapsed,
+          dt,
+          speed: currentHorizSpeed,
+          grounded,
+          seated: Boolean(seatedSeatRef.current),
+        });
+
+        // Smooth Over-the-Shoulder 3rd-Person Camera clamped neatly inside castle bounds
+        const camForwardX = -Math.sin(yaw) * Math.cos(pitch * 0.55);
+        const camForwardZ = -Math.cos(yaw) * Math.cos(pitch * 0.55);
+        const camRightX = Math.cos(yaw);
+        const camRightZ = -Math.sin(yaw);
+
+        const rawCamX = playerPos.x - camForwardX * 4.2 + camRightX * 0.55;
+        const rawCamZ = playerPos.z - camForwardZ * 4.2 + camRightZ * 0.55;
+        const clampedCam = resolveCastleWalkStep(
+          playerPos.x,
+          playerPos.z,
+          rawCamX,
+          rawCamZ,
+          mainDoorSlide > 0.45,
+          []
+        );
+        const rawCamY = currentFloorY + jumpOffsetY + 2.85 - Math.sin(pitch) * 2.1;
+        thirdCamPos.set(clampedCam.x, Math.max(currentFloorY + 1.25, rawCamY), clampedCam.z);
+        thirdCamLook.set(
+          playerPos.x + camForwardX * 3.5 + camRightX * 0.35,
+          currentFloorY + jumpOffsetY + 1.65 + Math.sin(pitch) * 2.6,
+          playerPos.z + camForwardZ * 3.5 + camRightZ * 0.35
+        );
+
+        camera.position.copy(thirdCamPos);
+        camera.lookAt(thirdCamLook);
+      } else {
+        avatarRig.root.visible = false;
+        camera.position.copy(playerPos);
+        camera.rotation.order = 'YXZ';
+        camera.rotation.y = yaw;
+        camera.rotation.x = pitch;
+        camera.rotation.z = 0;
+      }
 
       domainMonoliths.forEach((shrine, idx) => {
         const crystal = shrine.children[2];
