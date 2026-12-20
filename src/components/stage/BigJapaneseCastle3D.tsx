@@ -502,9 +502,9 @@ export default function BigJapaneseCastle3D({
     const initWp = getWaypoint('prologue');
     const playerPos = new THREE.Vector3(...initWp.position);
     let yaw = 0;
-    let pitch = 0.03;
+    let pitch = 0.16;
     let targetYaw = 0;
-    let targetPitch = 0.03;
+    let targetPitch = 0.16;
     camera.position.copy(playerPos);
 
     // =====================================================

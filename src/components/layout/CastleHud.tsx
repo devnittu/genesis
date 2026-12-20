@@ -375,12 +375,12 @@ export function CastleHud({
                 className="genesis-crest-title"
                 style={{
                   fontFamily: 'var(--font-jp-display)',
-                  fontSize: 'clamp(2.45rem, 7.6vw, 5.8rem)',
+                  fontSize: 'clamp(2.7rem, 8.6vw, 7.1rem)',
                   fontWeight: 400,
                   letterSpacing: '0.08em',
                   color: '#fcf5e6',
-                  marginBottom: '0.35rem',
-                  textShadow: '0 6px 34px rgba(0, 0, 0, 0.92)',
+                  marginBottom: '0.4rem',
+                  textShadow: '0 6px 36px rgba(0, 0, 0, 0.94)',
                 }}
               >
                 {EVENT_INFO.name}{' '}
@@ -389,15 +389,15 @@ export function CastleHud({
 
               <p
                 style={{
-                  margin: '0 0 0.75rem',
+                  margin: '0 0 0.85rem',
                   fontFamily: 'var(--font-jp-display)',
-                  fontSize: 'clamp(1rem, 2.35vw, 1.95rem)',
+                  fontSize: 'clamp(1.08rem, 2.65vw, 2.25rem)',
                   fontWeight: 400,
                   letterSpacing: '0.11em',
                   textTransform: 'uppercase',
                   color: 'var(--accent-gold-bright)',
-                  lineHeight: 1.25,
-                  textShadow: '0 4px 22px rgba(0, 0, 0, 0.9)',
+                  lineHeight: 1.24,
+                  textShadow: '0 4px 24px rgba(0, 0, 0, 0.92)',
                 }}
               >
                 Beginning of Something New

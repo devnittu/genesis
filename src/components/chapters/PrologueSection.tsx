@@ -139,20 +139,26 @@ export function PrologueSection({
       <SlashVfxOverlay slashId={slashCount} visible={slashActive} />
 
       <div
-        className="container prologue-grid"
+        className="container"
         style={{
           position: 'relative',
           zIndex: 'var(--z-content)',
         }}
       >
-        {/* Left Column: Clean Japanese Anime Typography (Zero AI Boxes / Zero Neon Glow) */}
+        {/* Full-Width Centered Japanese-Styled GENESIS 1.0 Hero Marquee */}
         <motion.div
           initial={reducedMotion ? false : { opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-          className="prologue-copy"
+          style={{
+            textAlign: 'center',
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            marginBottom: 'clamp(1.6rem, 3.5vw, 2.5rem)',
+          }}
         >
-          <div className="chapter-eyebrow">
+          <div className="chapter-eyebrow" style={{ justifyContent: 'center' }}>
             <span className="chapter-kanji">第一幕 · ジェネシス 1.0</span>
             <span className="chapter-code">Act I · The Castle Gate</span>
           </div>
@@ -160,6 +166,10 @@ export function PrologueSection({
           <h1
             id="prologue-title"
             className={`genesis-crest-title ${isInside ? 'genesis-crest-title--unveiled' : ''}`}
+            style={{
+              textAlign: 'center',
+              marginBottom: '0.4rem',
+            }}
           >
             {EVENT_INFO.name}{' '}
             <span style={{ color: 'var(--accent-vermilion)' }}>1.0</span>
@@ -169,12 +179,12 @@ export function PrologueSection({
             style={{
               margin: '0 0 0.65rem',
               fontFamily: 'var(--font-jp-display)',
-              fontSize: 'clamp(1.05rem, 2.3vw, 1.65rem)',
+              fontSize: 'clamp(1.08rem, 2.65vw, 2.25rem)',
               fontWeight: 400,
-              letterSpacing: '0.12em',
+              letterSpacing: '0.11em',
               textTransform: 'uppercase',
               color: 'var(--accent-gold-bright)',
-              textShadow: '0 3px 16px rgba(0, 0, 0, 0.85)',
+              textShadow: '0 4px 20px rgba(0, 0, 0, 0.9)',
             }}
           >
             Beginning of Something New
@@ -182,17 +192,22 @@ export function PrologueSection({
 
           <p
             style={{
-              margin: '0 0 1.25rem',
+              margin: 0,
               fontFamily: 'var(--font-body)',
-              fontSize: 'clamp(0.96rem, 1.45vw, 1.15rem)',
+              fontSize: 'clamp(0.95rem, 1.4vw, 1.12rem)',
               fontWeight: 500,
               color: 'var(--text-secondary)',
-              maxWidth: '44ch',
+              maxWidth: '52ch',
               textShadow: '0 2px 14px rgba(0,0,0,0.7)',
             }}
           >
             {EVENT_INFO.tagline}
           </p>
+        </motion.div>
+
+        <div className="prologue-grid">
+          {/* Left Column: Clean Dialogue & Action Controls */}
+          <div className="prologue-copy">
 
           {/* Clean Anime Subtitle Line (No Boxed Clutter) */}
           <p
@@ -375,15 +390,16 @@ export function PrologueSection({
               </dd>
             </div>
           </dl>
-        </motion.div>
+        </div>
 
         {/* Right Column: Sena Standing Before the Castle Gate */}
         <div className="prologue-stage">
           <SenaCharacter
             pose={pose}
-            height="clamp(250px, 52vh, 560px)"
+            height="clamp(230px, 44vh, 460px)"
             enableParallax={true}
           />
+        </div>
         </div>
       </div>
 
