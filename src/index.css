@@ -1,103 +1,191 @@
 @import "tailwindcss";
 
 :root {
-  --c-black: #040203;
-  --c-crimson-deep: #5c060e;
-  --c-crimson: #b80f1e;
-  --c-red: #ff2a3b;
-  --c-text: #fff2f3;
+  --burnt-orange: #D96B27;
+  --gold: #F4A933;
+  --vermilion: #D63628;
+  --deep-indigo: #162038;
+  --dark-teal: #0E2630;
+  --cream: #FAF4E8;
+  --ink-black: #12151C;
+  --text-cream: #FAF4E8;
+  --text-cream-soft: rgba(250, 244, 232, 0.86);
+  --text-cream-muted: rgba(250, 244, 232, 0.68);
+  --text-ink: #162038;
+  --text-ink-soft: rgba(22, 32, 56, 0.82);
+  --hairline-cream: rgba(250, 244, 232, 0.22);
+  --hairline-gold: rgba(244, 169, 51, 0.45);
+  --hairline-ink: rgba(22, 32, 56, 0.22);
 }
 
 @layer base {
   html {
-    background-color: var(--c-black);
-    color: var(--c-text);
-    font-family: 'Noto Sans JP', 'Space Grotesk', system-ui, sans-serif;
+    background-color: var(--dark-teal);
+    color: var(--text-cream);
+    font-family: 'Space Grotesk', 'Noto Sans JP', system-ui, sans-serif;
     overflow-x: clip;
+    scroll-behavior: auto;
   }
 
   body {
-    background-color: var(--c-black);
-    color: var(--c-text);
+    background-color: var(--dark-teal);
+    color: var(--text-cream);
     overflow-x: clip;
     -webkit-font-smoothing: antialiased;
   }
 
   ::selection {
-    background-color: var(--c-red);
-    color: #fff2f3;
+    background-color: var(--burnt-orange);
+    color: var(--cream);
   }
 }
 
-.font-display {
-  font-family: 'Space Grotesk', 'Noto Sans JP', sans-serif;
+@font-face {
+  font-family: 'Gokure Japan';
+  src: url('/fonts/Gokure%20Japan%20Demo.ttf') format('truetype');
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
 }
 
-.font-anime {
-  font-family: 'Dela Gothic One', 'Noto Sans JP', sans-serif;
-  letter-spacing: 0.02em;
+@font-face {
+  font-family: 'Gokure Japan';
+  src: url('/fonts/Gokure%20Japan%20Italic%20Demo.ttf') format('truetype');
+  font-weight: 400 800;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* Maximum 4 SIL Open Font License families + optional local Gokure Japan */
+.font-serif-editorial {
+  font-family: 'Shippori Mincho', 'Noto Sans JP', Georgia, serif;
 }
 
 .font-jp-brush {
-  font-family: 'Yuji Boku', 'Noto Sans JP', serif;
+  font-family: 'Gokure Japan', 'Shojumaru', 'Shippori Mincho', serif;
 }
 
-.tategaki {
-  writing-mode: vertical-rl;
-  text-orientation: upright;
+.font-sans-clean {
+  font-family: 'Space Grotesk', 'Noto Sans JP', system-ui, sans-serif;
 }
 
-.font-mono-tech {
-  font-family: 'Oxanium', monospace;
+.font-numeral {
+  font-family: 'Space Grotesk', 'Noto Sans JP', sans-serif;
+  font-variant-numeric: tabular-nums;
 }
 
-.text-3d-shadow {
-  text-shadow: 0 4px 28px rgba(0, 0, 0, 0.92), 0 0 18px rgba(255, 42, 59, 0.25);
+/* Subtle organic watercolour paper grain overlay */
+.washi-paper-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='0.065'/%3E%3C/svg%3E");
+  background-repeat: repeat;
 }
 
-.btn-cyber-primary {
+/* Ink & watercolour text legibility without heavy boxes */
+.ink-text-shadow {
+  text-shadow: 0 2px 20px rgba(14, 38, 48, 0.72), 0 1px 4px rgba(18, 21, 28, 0.55);
+}
+
+.cream-text-shadow {
+  text-shadow: 0 1px 14px rgba(250, 244, 232, 0.85);
+}
+
+/* Primary solid cream CTA on dark/sunset sky (follows Reference A rule) */
+.btn-cream-solid {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.55rem;
   min-height: 46px;
-  padding: 0.75rem 1.8rem;
-  background: linear-gradient(135deg, #ff2a3b 0%, #990a17 100%);
-  color: #fff2f3;
-  font-family: 'Space Grotesk', sans-serif;
+  padding: 0.75rem 1.85rem;
+  background-color: var(--cream);
+  color: var(--dark-teal);
+  font-family: 'Space Grotesk', 'Noto Sans JP', sans-serif;
   font-weight: 700;
-  font-size: 0.9rem;
-  letter-spacing: 0.05em;
-  border-radius: 2px;
-  box-shadow: 0 10px 30px -8px rgba(255, 42, 59, 0.55);
-  transition: transform 180ms ease, filter 180ms ease;
+  font-size: 0.875rem;
+  letter-spacing: 0.04em;
+  border: 1.5px solid var(--cream);
+  transition: transform 220ms ease, background-color 220ms ease, color 220ms ease;
   cursor: pointer;
 }
 
-.btn-cyber-primary:hover {
+.btn-cream-solid:hover {
   transform: translateY(-2px);
-  filter: brightness(1.12);
+  background-color: var(--gold);
+  border-color: var(--gold);
+  color: var(--ink-black);
 }
 
-.btn-cyber-secondary {
+/* Fine outlined button for transparent navigation & secondary actions */
+.btn-ink-outline {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.55rem;
-  min-height: 46px;
-  padding: 0.75rem 1.5rem;
+  gap: 0.5rem;
+  min-height: 40px;
+  padding: 0.55rem 1.35rem;
   background: transparent;
-  color: #fff2f3;
-  border: 1px solid rgba(255, 42, 59, 0.65);
-  border-radius: 2px;
-  font-family: 'Space Grotesk', sans-serif;
+  color: var(--cream);
+  border: 1px solid rgba(250, 244, 232, 0.52);
+  font-family: 'Space Grotesk', 'Noto Sans JP', sans-serif;
   font-weight: 600;
-  font-size: 0.9rem;
-  transition: transform 180ms ease, border-color 180ms ease;
+  font-size: 0.8125rem;
+  letter-spacing: 0.06em;
+  transition: border-color 220ms ease, background-color 220ms ease, color 220ms ease;
   cursor: pointer;
 }
 
-.btn-cyber-secondary:hover {
-  transform: translateY(-2px);
-  border-color: #ff2a3b;
+.btn-ink-outline:hover {
+  border-color: var(--gold);
+  background-color: rgba(250, 244, 232, 0.1);
+  color: var(--cream);
+}
+
+/* Subtle water-ripple animation for seamless section seams */
+@keyframes ink-ripple-drift {
+  0%, 100% {
+    transform: translateX(0) scaleY(1);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translateX(-18px) scaleY(1.06);
+    opacity: 0.72;
+  }
+}
+
+.animate-ink-ripple {
+  animation: ink-ripple-drift 11s ease-in-out infinite;
+}
+
+@keyframes logo-glow-pulse {
+  0%, 100% {
+    filter: drop-shadow(0 0 8px rgba(244, 169, 51, 0.45))
+      drop-shadow(0 2px 10px rgba(14, 38, 48, 0.7));
+  }
+  50% {
+    filter: drop-shadow(0 0 14px rgba(250, 244, 232, 0.75))
+      drop-shadow(0 0 24px rgba(244, 169, 51, 0.55));
+  }
+}
+
+.animate-logo-glow {
+  animation: logo-glow-pulse 3.2s ease-in-out infinite;
+}
+
+/* Subtle anime manga speed-lines texture for high-energy sections */
+.anime-speed-lines {
+  background-image: repeating-conic-gradient(
+    from 0deg at 78% 48%,
+    rgba(250, 244, 232, 0.045) 0deg 1.2deg,
+    transparent 1.2deg 6.5deg
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ink-ripple,
+  .animate-logo-glow {
+    animation: none !important;
+  }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+  }
 }

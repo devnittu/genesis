@@ -68,7 +68,7 @@ export const NAV_ITEMS: NavItem[] = [
 ];
 
 export const INTRO_STATS = [
-  { value: '36H', label: 'Build Window' },
+  { value: '24H', label: 'Build Window' },
   { value: '05', label: 'Domains' },
   { value: '$10,000', label: 'Prize Pool' },
   { value: '2–4', label: 'Per Squad' },
@@ -172,7 +172,7 @@ export const GUIDELINES: GuidelineItem[] = [
   {
     num: '02',
     title: 'Original Sprint Code',
-    detail: 'All core code and models must be built during the 36-hour hackathon.',
+    detail: 'All core code and models must be built during the 24-hour hackathon.',
   },
   {
     num: '03',
@@ -258,7 +258,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     id: 'hardware-ai',
     question: 'Can we use open-source libraries or public APIs?',
-    answer: 'Yes, provided your core product is built fresh during the 36-hour sprint and credited.',
+    answer: 'Yes, provided your core product is built fresh during the 24-hour sprint and credited.',
   },
   {
     id: 'schedule-tba',
