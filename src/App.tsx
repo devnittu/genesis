@@ -14,7 +14,7 @@ export function App() {
   useSingleClockScroll(handleChapterChange);
 
   return (
-    <div className="relative min-h-screen bg-[#0E2630] text-[#FAF4E8]">
+    <div className="relative min-h-screen bg-[#070812] text-[#FAF4E8]">
       <WatercolourExperience onOpenPartner={() => setPartnerOpen(true)} />
 
       <PartnerModal isOpen={partnerOpen} onClose={() => setPartnerOpen(false)} />

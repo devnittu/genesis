@@ -180,6 +180,41 @@
   );
 }
 
+/* Controlled liquid-glass surface with subtle specular rim */
+.liquid-glass-panel {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.11) 0%,
+    rgba(255, 255, 255, 0.03) 52%,
+    rgba(168, 85, 247, 0.09) 100%
+  );
+  border: 1px solid rgba(250, 244, 232, 0.18);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 18px 42px rgba(7, 8, 18, 0.36);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: border-color 280ms ease, box-shadow 280ms ease, transform 280ms ease;
+}
+
+.liquid-glass-panel:hover {
+  border-color: rgba(244, 169, 51, 0.42);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 22px 48px rgba(7, 8, 18, 0.48);
+}
+
+/* Circular theme transition originating from the toggle button */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-ink-ripple,
   .animate-logo-glow {
