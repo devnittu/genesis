@@ -1,0 +1,327 @@
+{
+  "skills": {
+    "01-frontend-architecture": {
+      "commit": "f52d23c5b8f51caefccb97ea2bc88f6db7bc6120",
+      "computedHash": "b857e184ab70bcf2fab4b75d2b80f35e31314c097da15aca9ba6b55277074989",
+      "skillPath": "skills/01-frontend-architecture/SKILL.md",
+      "source": "JustineBijuPaul/frontend-ai-skills",
+      "sourceType": "github"
+    },
+    "02-react": {
+      "commit": "f52d23c5b8f51caefccb97ea2bc88f6db7bc6120",
+      "computedHash": "626a7cb4cd21f9f4192771391f9f243daa6e18c0f9339979521911222f5c9bea",
+      "skillPath": "skills/02-react/SKILL.md",
+      "source": "JustineBijuPaul/frontend-ai-skills",
+      "sourceType": "github"
+    },
+    "03-nextjs": {
+      "commit": "f52d23c5b8f51caefccb97ea2bc88f6db7bc6120",
+      "computedHash": "e5e792d84502255c96bb7debfa52f721c4c35f9c7e3a764bc70c4aba8770419e",
+      "skillPath": "skills/03-nextjs/SKILL.md",
+      "source": "JustineBijuPaul/frontend-ai-skills",
+      "sourceType": "github"
+    },
+    "04-typescript": {
+      "commit": "f52d23c5b8f51caefccb97ea2bc88f6db7bc6120",
+      "computedHash": "a851e2762562f5d9ac22ea68d6d94e9f85950fc6de71488b3da7d98dcfd80e9e",
+      "skillPath": "skills/04-typescript/SKILL.md",
+      "source": "JustineBijuPaul/frontend-ai-skills",
+      "sourceType": "github"
+    },
+    "06-css": {
+      "commit": "f52d23c5b8f51caefccb97ea2bc88f6db7bc6120",
+      "computedHash": "722a2cacb7fb2787768bc848c99823ed6a9173433c9d631ab483da0db3ffa7bb",
+      "skillPath": "skills/06-css/SKILL.md",
+      "source": "JustineBijuPaul/frontend-ai-skills",
+      "sourceType": "github"
+    },
+    "07-responsive-design": {
+      "commit": "f52d23c5b8f51caefccb97ea2bc88f6db7bc6120",
+      "computedHash": "7da474ffc737a827c954900c93d805b1cfe8c0f25366cca164f990b2c470c478",
+      "skillPath": "skills/07-responsive-design/SKILL.md",
+      "source": "JustineBijuPaul/frontend-ai-skills",
+      "sourceType": "github"
+    },
+    "08-ui-ux-design": {
+      "commit": "f52d23c5b8f51caefccb97ea2bc88f6db7bc6120",
+      "computedHash": "801284fa07efeaa005b4cd1fdc11cd362e47335f0813f143e2b1a31fb9c4d319",
+      "skillPath": "skills/08-ui-ux-design/SKILL.md",
+      "source": "JustineBijuPaul/frontend-ai-skills",
+      "sourceType": "github"
+    },
+    "09-design-systems": {
+      "commit": "f52d23c5b8f51caefccb97ea2bc88f6db7bc6120",
+      "computedHash": "7e86cfa3ff3128e8c760a8b6128d10c23c5dd116debaafafa9de49c45d0033f0",
+      "skillPath": "skills/09-design-systems/SKILL.md",
+      "source": "JustineBijuPaul/frontend-ai-skills",
+      "sourceType": "github"
+    },
+    "10-component-engineering": {
+      "commit": "f52d23c5b8f51caefccb97ea2bc88f6db7bc6120",
+      "computedHash": "09e340850516fdac0dabfb9d52f7bd56c8eae31e07deaa54ecf0949cdebd618a",
+      "skillPath": "skills/10-component-engineering/SKILL.md",
+      "source": "JustineBijuPaul/frontend-ai-skills",
+      "sourceType": "github"
+    },
+    "11-accessibility": {
+      "commit": "f52d23c5b8f51caefccb97ea2bc88f6db7bc6120",
+      "computedHash": "c34056c1b1c1f17ff931d832d6b60bc23e82bd0deceaf1d5d365fe84897453da",
+      "skillPath": "skills/11-accessibility/SKILL.md",
+      "source": "JustineBijuPaul/frontend-ai-skills",
+      "sourceType": "github"
+    },
+    "17-frontend-performance": {
+      "commit": "f52d23c5b8f51caefccb97ea2bc88f6db7bc6120",
+      "computedHash": "b17de50eca4163f494a5272838cb97cf3436b2488573e5c5977b9d89f3c3bf43",
+      "skillPath": "skills/17-frontend-performance/SKILL.md",
+      "source": "JustineBijuPaul/frontend-ai-skills",
+      "sourceType": "github"
+    },
+    "18-image-optimization": {
+      "commit": "f52d23c5b8f51caefccb97ea2bc88f6db7bc6120",
+      "computedHash": "99d38e80290d05c8908a6fe53f4272e1af8992355ff5d28d8be08d9916a8504f",
+      "skillPath": "skills/18-image-optimization/SKILL.md",
+      "source": "JustineBijuPaul/frontend-ai-skills",
+      "sourceType": "github"
+    },
+    "21-animation-fundamentals": {
+      "commit": "f52d23c5b8f51caefccb97ea2bc88f6db7bc6120",
+      "computedHash": "33a12513bc625d458f629f2e2d814669eae87ab7566f1b8b4d8c705b2dc5ae36",
+      "skillPath": "skills/21-animation-fundamentals/SKILL.md",
+      "source": "JustineBijuPaul/frontend-ai-skills",
+      "sourceType": "github"
+    },
+    "22-gsap": {
+      "commit": "f52d23c5b8f51caefccb97ea2bc88f6db7bc6120",
+      "computedHash": "40b8eccda7e38a2d673691eb8081ad27a4fd642a5106d30cea14026359a0ea73",
+      "skillPath": "skills/22-gsap/SKILL.md",
+      "source": "JustineBijuPaul/frontend-ai-skills",
+      "sourceType": "github"
+    },
+    "23-gsap-scrolltrigger": {
+      "commit": "f52d23c5b8f51caefccb97ea2bc88f6db7bc6120",
+      "computedHash": "17e7789414cf310c5bba24d0b5886defc0c06e736d07b507ba97f79ce4c0ea71",
+      "skillPath": "skills/23-gsap-scrolltrigger/SKILL.md",
+      "source": "JustineBijuPaul/frontend-ai-skills",
+      "sourceType": "github"
+    },
+    "24-lenis": {
+      "commit": "f52d23c5b8f51caefccb97ea2bc88f6db7bc6120",
+      "computedHash": "57eef14f6a7d840c0d8e19654f5f3919bf7c8f01c9c8464e28e264ac77a7be27",
+      "skillPath": "skills/24-lenis/SKILL.md",
+      "source": "JustineBijuPaul/frontend-ai-skills",
+      "sourceType": "github"
+    },
+    "25-framer-motion": {
+      "commit": "f52d23c5b8f51caefccb97ea2bc88f6db7bc6120",
+      "computedHash": "4e37ef8791c632ac0026d22d8f72da72fef8a8c121f58c83e90286d5c88fe2ae",
+      "skillPath": "skills/25-framer-motion/SKILL.md",
+      "source": "JustineBijuPaul/frontend-ai-skills",
+      "sourceType": "github"
+    },
+    "27-scroll-storytelling": {
+      "commit": "f52d23c5b8f51caefccb97ea2bc88f6db7bc6120",
+      "computedHash": "abbc9edb68e1beba3da7ea1c04c100893d8c8874baa56ddd80a9c3659dd778a8",
+      "skillPath": "skills/27-scroll-storytelling/SKILL.md",
+      "source": "JustineBijuPaul/frontend-ai-skills",
+      "sourceType": "github"
+    },
+    "28-image-sequence-scroll": {
+      "commit": "f52d23c5b8f51caefccb97ea2bc88f6db7bc6120",
+      "computedHash": "7882f85fb7ed7ff17c87e5a971dd0ef760e2fd3185602d1ec3b97e6d84309f62",
+      "skillPath": "skills/28-image-sequence-scroll/SKILL.md",
+      "source": "JustineBijuPaul/frontend-ai-skills",
+      "sourceType": "github"
+    },
+    "30-canvas-animation": {
+      "commit": "f52d23c5b8f51caefccb97ea2bc88f6db7bc6120",
+      "computedHash": "23066362416a22cf08e6a7eaa436b3102ea826e8e2e536bedd2c8177bc4c8bc0",
+      "skillPath": "skills/30-canvas-animation/SKILL.md",
+      "source": "JustineBijuPaul/frontend-ai-skills",
+      "sourceType": "github"
+    },
+    "31-svg-animation": {
+      "commit": "f52d23c5b8f51caefccb97ea2bc88f6db7bc6120",
+      "computedHash": "e9932f8ba5da17f80bedfe6eca8f3de0a66e4b8c56f74b27ad890562fd17e6fb",
+      "skillPath": "skills/31-svg-animation/SKILL.md",
+      "source": "JustineBijuPaul/frontend-ai-skills",
+      "sourceType": "github"
+    },
+    "32-text-animation": {
+      "commit": "f52d23c5b8f51caefccb97ea2bc88f6db7bc6120",
+      "computedHash": "5c12091b65d79a4a1d1d4f71f1360877c0cd87aec1ac6c6c55f819d91f914869",
+      "skillPath": "skills/32-text-animation/SKILL.md",
+      "source": "JustineBijuPaul/frontend-ai-skills",
+      "sourceType": "github"
+    },
+    "33-parallax": {
+      "commit": "f52d23c5b8f51caefccb97ea2bc88f6db7bc6120",
+      "computedHash": "4f508b90f76ff1144ad4b472fc484afb433e148b3d90d6714cff60a92191561a",
+      "skillPath": "skills/33-parallax/SKILL.md",
+      "source": "JustineBijuPaul/frontend-ai-skills",
+      "sourceType": "github"
+    },
+    "34-horizontal-scroll": {
+      "commit": "f52d23c5b8f51caefccb97ea2bc88f6db7bc6120",
+      "computedHash": "ecad3d21f51244f6713d9059215d602d12a568e9e00cb49b077c0cde7e1da04e",
+      "skillPath": "skills/34-horizontal-scroll/SKILL.md",
+      "source": "JustineBijuPaul/frontend-ai-skills",
+      "sourceType": "github"
+    },
+    "35-pinned-scroll": {
+      "commit": "f52d23c5b8f51caefccb97ea2bc88f6db7bc6120",
+      "computedHash": "d86af6594160bc110909ee23a56cc7be0823ea42f5445d5cc03b28f4f8e42e81",
+      "skillPath": "skills/35-pinned-scroll/SKILL.md",
+      "source": "JustineBijuPaul/frontend-ai-skills",
+      "sourceType": "github"
+    },
+    "37-micro-interactions": {
+      "commit": "f52d23c5b8f51caefccb97ea2bc88f6db7bc6120",
+      "computedHash": "0775c1f5544bbcb62a6603956046be9a99021e2c1e90e363518412cdc4032d07",
+      "skillPath": "skills/37-micro-interactions/SKILL.md",
+      "source": "JustineBijuPaul/frontend-ai-skills",
+      "sourceType": "github"
+    },
+    "38-page-transitions": {
+      "commit": "f52d23c5b8f51caefccb97ea2bc88f6db7bc6120",
+      "computedHash": "2266258eef322eb0e6c05e51660ff9537bd3ad702e3b0ee4e141bc8078068f55",
+      "skillPath": "skills/38-page-transitions/SKILL.md",
+      "source": "JustineBijuPaul/frontend-ai-skills",
+      "sourceType": "github"
+    },
+    "41-threejs": {
+      "commit": "f52d23c5b8f51caefccb97ea2bc88f6db7bc6120",
+      "computedHash": "a858008cc440684eb2ae10c35354926349d3502e6ab80cb6397516740efbb230",
+      "skillPath": "skills/41-threejs/SKILL.md",
+      "source": "JustineBijuPaul/frontend-ai-skills",
+      "sourceType": "github"
+    },
+    "42-react-three-fiber": {
+      "commit": "f52d23c5b8f51caefccb97ea2bc88f6db7bc6120",
+      "computedHash": "00e982a482405475662de01170ad626caa3429e23fd8c1eab0f270ef36a3ddbc",
+      "skillPath": "skills/42-react-three-fiber/SKILL.md",
+      "source": "JustineBijuPaul/frontend-ai-skills",
+      "sourceType": "github"
+    },
+    "43-drei": {
+      "commit": "f52d23c5b8f51caefccb97ea2bc88f6db7bc6120",
+      "computedHash": "3c4a378a49a60c6e6eedeaf3faa4893dfb60614750b7c0edc8f4c0ac409bc0c6",
+      "skillPath": "skills/43-drei/SKILL.md",
+      "source": "JustineBijuPaul/frontend-ai-skills",
+      "sourceType": "github"
+    },
+    "44-webgl": {
+      "commit": "f52d23c5b8f51caefccb97ea2bc88f6db7bc6120",
+      "computedHash": "37617e95b64680752888624312b7f1040e2a51bf53b0644b65d3aee243424c9f",
+      "skillPath": "skills/44-webgl/SKILL.md",
+      "source": "JustineBijuPaul/frontend-ai-skills",
+      "sourceType": "github"
+    },
+    "45-glsl-shaders": {
+      "commit": "f52d23c5b8f51caefccb97ea2bc88f6db7bc6120",
+      "computedHash": "ddb404513ef39b7abf093d7681b0a3002f541c2ef1ec9d448e7ef0920bc1cd1e",
+      "skillPath": "skills/45-glsl-shaders/SKILL.md",
+      "source": "JustineBijuPaul/frontend-ai-skills",
+      "sourceType": "github"
+    },
+    "48-3d-scroll-storytelling": {
+      "commit": "f52d23c5b8f51caefccb97ea2bc88f6db7bc6120",
+      "computedHash": "7767018bc5d6a09f10f7a96d9188039b158c25bf87524f7db028101446e81222",
+      "skillPath": "skills/48-3d-scroll-storytelling/SKILL.md",
+      "source": "JustineBijuPaul/frontend-ai-skills",
+      "sourceType": "github"
+    },
+    "49-responsive-animation": {
+      "commit": "f52d23c5b8f51caefccb97ea2bc88f6db7bc6120",
+      "computedHash": "0910e9bc0a82401239e3fe1e4ba9ab8e6957435f837b0adef801e09e64a4163a",
+      "skillPath": "skills/49-responsive-animation/SKILL.md",
+      "source": "JustineBijuPaul/frontend-ai-skills",
+      "sourceType": "github"
+    },
+    "50-motion-accessibility": {
+      "commit": "f52d23c5b8f51caefccb97ea2bc88f6db7bc6120",
+      "computedHash": "1e5eff2e65f188474dfd745314cda34fefe0967b01d84a365b3b89ff55b75006",
+      "skillPath": "skills/50-motion-accessibility/SKILL.md",
+      "source": "JustineBijuPaul/frontend-ai-skills",
+      "sourceType": "github"
+    },
+    "51-animation-performance": {
+      "commit": "f52d23c5b8f51caefccb97ea2bc88f6db7bc6120",
+      "computedHash": "1050ec535c8fb4554f2ac174c2a140c1331f4c802f19f77f32b3670a80d1dd45",
+      "skillPath": "skills/51-animation-performance/SKILL.md",
+      "source": "JustineBijuPaul/frontend-ai-skills",
+      "sourceType": "github"
+    },
+    "52-mobile-animation": {
+      "commit": "f52d23c5b8f51caefccb97ea2bc88f6db7bc6120",
+      "computedHash": "3a08c5c30a638a03ae7645b042b20f58a50777574a25d995af3c28e0a056064b",
+      "skillPath": "skills/52-mobile-animation/SKILL.md",
+      "source": "JustineBijuPaul/frontend-ai-skills",
+      "sourceType": "github"
+    },
+    "53-touch-interactions": {
+      "commit": "f52d23c5b8f51caefccb97ea2bc88f6db7bc6120",
+      "computedHash": "8089602c7375f5e4d7edc66066bc6cc1bab3a5552f89a92e8158b0bd1f8e60ca",
+      "skillPath": "skills/53-touch-interactions/SKILL.md",
+      "source": "JustineBijuPaul/frontend-ai-skills",
+      "sourceType": "github"
+    },
+    "54-visual-regression": {
+      "commit": "f52d23c5b8f51caefccb97ea2bc88f6db7bc6120",
+      "computedHash": "5226dd6757a17f858e7c85610bb35c671f2f745d8f9efdc114ae2eabbdb17984",
+      "skillPath": "skills/54-visual-regression/SKILL.md",
+      "source": "JustineBijuPaul/frontend-ai-skills",
+      "sourceType": "github"
+    },
+    "55-frontend-testing": {
+      "commit": "f52d23c5b8f51caefccb97ea2bc88f6db7bc6120",
+      "computedHash": "ed08c5727c75ac3af9e372bc7277759986b1ceeaa6f1262d08e717483e54695b",
+      "skillPath": "skills/55-frontend-testing/SKILL.md",
+      "source": "JustineBijuPaul/frontend-ai-skills",
+      "sourceType": "github"
+    },
+    "56-browser-debugging": {
+      "commit": "f52d23c5b8f51caefccb97ea2bc88f6db7bc6120",
+      "computedHash": "04c7d699eefcd9cf98f47ee57acb64cd07c066c9b9fbaedfa26234dde7ed66e8",
+      "skillPath": "skills/56-browser-debugging/SKILL.md",
+      "source": "JustineBijuPaul/frontend-ai-skills",
+      "sourceType": "github"
+    },
+    "57-web-vitals": {
+      "commit": "f52d23c5b8f51caefccb97ea2bc88f6db7bc6120",
+      "computedHash": "101c9afb1e2a0732ee7a2fad6a60b1ed55b9d05430fed75a8dedb11864d05495",
+      "skillPath": "skills/57-web-vitals/SKILL.md",
+      "source": "JustineBijuPaul/frontend-ai-skills",
+      "sourceType": "github"
+    },
+    "63-frontend-code-review": {
+      "commit": "f52d23c5b8f51caefccb97ea2bc88f6db7bc6120",
+      "computedHash": "01af421b204ca4d881a4173b5285cf82a24f03adb39872adc810058f7d3258a8",
+      "skillPath": "skills/63-frontend-code-review/SKILL.md",
+      "source": "JustineBijuPaul/frontend-ai-skills",
+      "sourceType": "github"
+    },
+    "64-frontend-debugging": {
+      "commit": "f52d23c5b8f51caefccb97ea2bc88f6db7bc6120",
+      "computedHash": "e8fd0f56a49a24d92e51381a346b3406dd314779baa400b52889ec84a1d38f79",
+      "skillPath": "skills/64-frontend-debugging/SKILL.md",
+      "source": "JustineBijuPaul/frontend-ai-skills",
+      "sourceType": "github"
+    },
+    "70-frontend-skill-router": {
+      "commit": "f52d23c5b8f51caefccb97ea2bc88f6db7bc6120",
+      "computedHash": "1d78500329e0f5fc82575eb7979a3f8e6865ea1b85dbdfa52f9ac97839a03790",
+      "skillPath": "skills/70-frontend-skill-router/SKILL.md",
+      "source": "JustineBijuPaul/frontend-ai-skills",
+      "sourceType": "github"
+    },
+    "find-skills": {
+      "commit": "cf40f6eb937e8ec9212250622e95d59b276f6802",
+      "computedHash": "049631f8f56e3cab50f24a50e0f05aaa2ba8f0181e68e15b4566dad0e5c03883",
+      "skillPath": "skills/find-skills/SKILL.md",
+      "source": "vercel-labs/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
