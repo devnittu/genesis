@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
 import { X, CheckCircle2, ArrowRight } from 'lucide-react';
 import { DOMAINS } from '../data/genesisData';
 
@@ -46,28 +45,18 @@ export const RegisterModal: React.FC<RegisterModalProps> = ({
     onClose();
   };
 
+  if (!isOpen) return null;
+
   return (
-    <AnimatePresence>
-      {isOpen && (
-        <motion.div
-          key="register-backdrop"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="register-modal-title"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.2 }}
-          className="fixed inset-0 z-[75] flex items-end sm:items-center justify-center p-0 sm:p-6 bg-black/60 backdrop-blur-lg"
-        >
-          <motion.div
-            key="register-panel"
-            initial={{ opacity: 0, y: 24, scale: 0.96 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 20, scale: 0.97 }}
-            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="relative w-full sm:max-w-lg bg-[var(--bg-void)]/95 border border-[var(--border-strong)] sm:rounded-sm p-6 sm:p-8 max-h-[92vh] overflow-y-auto shadow-2xl"
-          >
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="register-modal-title"
+      className="fixed inset-0 z-[75] flex items-end sm:items-center justify-center p-0 sm:p-6 bg-[#03050A]/75 backdrop-blur-lg"
+    >
+      <div
+        className="relative w-full sm:max-w-lg bg-[#03050A]/95 border border-[#2FF3E0]/50 sm:rounded-sm p-6 sm:p-8 max-h-[92vh] overflow-y-auto shadow-2xl text-[#EAF6FF]"
+      >
         <button
           type="button"
           onClick={resetAndClose}
@@ -202,9 +191,7 @@ export const RegisterModal: React.FC<RegisterModalProps> = ({
             </form>
           </div>
         )}
-          </motion.div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+      </div>
+    </div>
   );
 };

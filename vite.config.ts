@@ -4,13 +4,15 @@ import tailwindcss from '@tailwindcss/vite'
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+  server: {
+    allowedHosts: true,
+  },
   build: {
     target: 'es2020',
     rollupOptions: {
       output: {
         manualChunks: {
           gsap: ['gsap', 'lenis'],
-          motion: ['framer-motion'],
           three: ['three', '@react-three/fiber', '@react-three/drei'],
         },
       },
