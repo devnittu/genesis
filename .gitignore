@@ -5,3 +5,5 @@ dist
 *.log
 
 *.blend1
+blender/renders/
+blender/previews/

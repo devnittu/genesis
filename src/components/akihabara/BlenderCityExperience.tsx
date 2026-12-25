@@ -1,9 +1,12 @@
 import { useEffect, useState } from 'react';
+import { motion } from 'framer-motion';
 import { ArrowDown, ArrowUpRight, ChevronDown, Menu, Moon, Sun, X } from 'lucide-react';
 import { DOMAINS, FAQ_ITEMS, GUIDELINES, SPONSOR_TIERS } from '../../data/genesisData';
 import { scrollToSection } from '../../hooks/useSmoothScroll';
 import { registerProgressBar } from '../../state/scrollStore';
 import { type AkihabaraTheme, BlenderSequenceCanvas } from './BlenderSequenceCanvas';
+import { GenesisTetrisIntro } from './GenesisTetrisIntro';
+import { CapsuleCompanion } from './CapsuleCompanion';
 
 interface BlenderCityExperienceProps {
   activeChapter: number;
@@ -40,6 +43,7 @@ export function BlenderCityExperience({
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [theme, setTheme] = useState<AkihabaraTheme>('night');
+  const [introDone, setIntroDone] = useState(false);
 
   useEffect(() => {
     const syncHash = () => {
@@ -66,8 +70,17 @@ export function BlenderCityExperience({
 
   return (
     <div className="relative min-h-screen w-full overflow-x-clip bg-[#050712] text-[#F8FAFC]">
+      {!introDone && <GenesisTetrisIntro onComplete={() => setIntroDone(true)} />}
+
       {/* Blender 3D City + Walking Character Scroll Sequence */}
       <BlenderSequenceCanvas theme={theme} />
+
+      {/* Pokéball-inspired Capsule Orb Companion rolling with scroll */}
+      <CapsuleCompanion
+        activeChapter={activeChapter}
+        totalChapters={DISTRICTS.length}
+        onNextChapter={() => navigateTo(DISTRICTS[(activeChapter + 1) % DISTRICTS.length].id)}
+      />
 
       {/* Hairline scroll progress */}
       <div className="pointer-events-none fixed top-0 left-0 right-0 z-50 h-[2px]">
@@ -151,12 +164,44 @@ export function BlenderCityExperience({
         )}
       </header>
 
-      {/* Pure Text-Only Sections Over the Blender City */}
-      <main className="relative z-10 ink-text-shadow">
+      {/* Pure In-Scene 3D Perspective Typography Directly on the Video (no layer scrim) */}
+      <main
+        className="relative z-10"
+        style={{
+          textShadow: '0 2px 18px rgba(0,0,0,0.92), 0 1px 4px rgba(0,0,0,0.95)',
+          perspective: '1200px',
+        }}
+      >
         {/* 01. HOME — ELECTRIC TOWN */}
         <section id="home" className="flex min-h-[100svh] items-center px-5 pt-24 pb-20 sm:px-8 lg:px-10">
           <div className="mx-auto w-full max-w-7xl">
-            <div className="max-w-xl">
+            <motion.div
+              initial={{ opacity: 0, x: -36 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: false, amount: 0.25 }}
+              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+              style={{ transform: 'rotateY(6deg)', transformOrigin: 'left center' }}
+              className="max-w-xl"
+            >
+              <div className="mb-4 flex flex-wrap items-center gap-3 sm:gap-4">
+                <div className="rounded-lg bg-white/95 px-2.5 py-1 shadow-md">
+                  <img
+                    src="/assets/college/gat_logo.webp"
+                    alt="Global Academy of Technology — 25 Years"
+                    className="h-8 w-auto object-contain sm:h-10"
+                  />
+                </div>
+                <img
+                  src="/assets/genesis_logo_dark.png"
+                  alt="Genesis 1.0"
+                  className="h-9 w-auto object-contain sm:h-11"
+                />
+                <img
+                  src={theme === 'night' ? '/assets/anveshan_club_dark.png' : '/assets/anveshan_club_light.png'}
+                  alt="ANVESHAN — CSE (AI & ML)"
+                  className="h-10 w-10 rounded-full object-contain sm:h-12 sm:w-12"
+                />
+              </div>
               <p className="font-sans-clean text-xs font-semibold uppercase tracking-[0.26em] text-[#38BDF8]">
                 01 · Electric Town · Akihabara
               </p>
@@ -189,14 +234,21 @@ export function BlenderCityExperience({
                 Explore Domains
                 <ArrowDown className="h-4 w-4" />
               </button>
-            </div>
+            </motion.div>
           </div>
         </section>
 
         {/* 02. DOMAINS — ANIME DISTRICT */}
         <section id="domains" className="flex min-h-[100svh] items-center px-5 py-24 sm:px-8 lg:px-10">
-          <div className="mx-auto w-full max-w-7xl">
-            <div className="max-w-3xl">
+          <div className="mx-auto flex w-full max-w-7xl justify-end">
+            <motion.div
+              initial={{ opacity: 0, x: 32 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: false, amount: 0.25 }}
+              transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+              style={{ transform: 'rotateY(-6deg)', transformOrigin: 'right center' }}
+              className="max-w-3xl text-left"
+            >
               <p className="font-sans-clean text-xs font-semibold uppercase tracking-[0.26em] text-[#A855F7]">
                 02 · Anime District
               </p>
@@ -235,14 +287,21 @@ export function BlenderCityExperience({
                   </p>
                 </div>
               </div>
-            </div>
+            </motion.div>
           </div>
         </section>
 
         {/* 03. PRIZES — ARCADE DISTRICT */}
         <section id="prizes" className="flex min-h-[100svh] items-center px-5 py-24 sm:px-8 lg:px-10">
           <div className="mx-auto w-full max-w-7xl">
-            <div className="max-w-xl">
+            <motion.div
+              initial={{ opacity: 0, x: -32 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: false, amount: 0.25 }}
+              transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+              style={{ transform: 'rotateY(7deg)', transformOrigin: 'left center' }}
+              className="max-w-xl"
+            >
               <p className="font-sans-clean text-xs font-semibold uppercase tracking-[0.26em] text-[#F43F5E]">
                 03 · Arcade District
               </p>
@@ -270,14 +329,21 @@ export function BlenderCityExperience({
                   </div>
                 ))}
               </div>
-            </div>
+            </motion.div>
           </div>
         </section>
 
         {/* 04. GUIDELINES — TECHNOLOGY CENTRE */}
         <section id="guidelines" className="flex min-h-[100svh] items-center px-5 py-24 sm:px-8 lg:px-10">
-          <div className="mx-auto w-full max-w-7xl">
-            <div className="max-w-2xl">
+          <div className="mx-auto flex w-full max-w-7xl justify-end">
+            <motion.div
+              initial={{ opacity: 0, x: 32 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: false, amount: 0.25 }}
+              transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+              style={{ transform: 'rotateY(-6deg)', transformOrigin: 'right center' }}
+              className="max-w-2xl"
+            >
               <p className="font-sans-clean text-xs font-semibold uppercase tracking-[0.26em] text-[#22D3EE]">
                 04 · Technology Centre
               </p>
@@ -297,14 +363,20 @@ export function BlenderCityExperience({
                   </div>
                 ))}
               </div>
-            </div>
+            </motion.div>
           </div>
         </section>
 
         {/* 05. TIMELINE — SHIBUYA CROSSING */}
         <section id="timeline" className="flex min-h-[90svh] items-center px-5 py-24 sm:px-8 lg:px-10">
           <div className="mx-auto w-full max-w-7xl">
-            <div className="max-w-lg">
+            <motion.div
+              initial={{ opacity: 0, x: -32 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: false, amount: 0.25 }}
+              transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+              className="max-w-lg"
+            >
               <p className="font-sans-clean text-xs font-semibold uppercase tracking-[0.26em] text-[#3B82F6]">
                 05 · Shibuya Crossing
               </p>
@@ -318,14 +390,21 @@ export function BlenderCityExperience({
                 Full 24-hour sprint checkpoints, QR attendance logs, and demo timings will be
                 published prior to opening ceremony.
               </p>
-            </div>
+            </motion.div>
           </div>
         </section>
 
         {/* 06. SPONSORS — ELECTRIC TOWER */}
         <section id="sponsors" className="flex min-h-[100svh] items-center px-5 py-24 sm:px-8 lg:px-10">
-          <div className="mx-auto w-full max-w-7xl">
-            <div className="max-w-2xl">
+          <div className="mx-auto flex w-full max-w-7xl justify-end">
+            <motion.div
+              initial={{ opacity: 0, x: 32 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: false, amount: 0.25 }}
+              transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+              style={{ transform: 'rotateY(-6deg)', transformOrigin: 'right center' }}
+              className="max-w-2xl"
+            >
               <p className="font-sans-clean text-xs font-semibold uppercase tracking-[0.26em] text-[#C084FC]">
                 06 · Electric Tower
               </p>
@@ -355,14 +434,20 @@ export function BlenderCityExperience({
                   </div>
                 ))}
               </div>
-            </div>
+            </motion.div>
           </div>
         </section>
 
         {/* 07. FAQ — MANGA CAFÉ */}
         <section id="faq" className="flex min-h-[100svh] items-center px-5 py-24 sm:px-8 lg:px-10">
           <div className="mx-auto w-full max-w-7xl">
-            <div className="max-w-2xl">
+            <motion.div
+              initial={{ opacity: 0, x: -32 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: false, amount: 0.25 }}
+              transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+              className="max-w-2xl"
+            >
               <p className="font-sans-clean text-xs font-semibold uppercase tracking-[0.26em] text-[#F59E0B]">
                 07 · Manga Café
               </p>
@@ -406,7 +491,7 @@ export function BlenderCityExperience({
                   genesis@gat.ac.in
                 </a>
               </p>
-            </div>
+            </motion.div>
           </div>
         </section>
       </main>

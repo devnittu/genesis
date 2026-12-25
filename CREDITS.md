@@ -24,3 +24,4 @@ Every external data source, 3D asset, texture, and HDRI used in the Akihabara 3D
 - All shop signs, neon vertical blades, and Japanese storefront boards use original fictional names and non-trademarked Japanese text (`創世電器`, `秋葉原領域`, `電脳遊技`, etc.). No third-party trademarks or copyrighted anime characters are used.
 
 - **3D Walking Character (`Michelle.glb`):** Three.js official examples (`https://github.com/mrdoob/three.js/blob/dev/examples/models/gltf/Michelle.glb`), MIT License.
+- **Squad Member Portraits (Pexels License, Free Commercial Use):** Pexels Photos `2379004`, `3769021`, `3778603`, `3756679` (`https://www.pexels.com/`).

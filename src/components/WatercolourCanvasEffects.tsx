@@ -54,8 +54,8 @@ export function WatercolourCanvasEffects() {
     let isHidden = document.hidden;
 
     const isMobile = window.innerWidth < 768;
-    const petalCount = isMobile ? 14 : 26;
-    const rippleCount = isMobile ? 3 : 5;
+    const petalCount = isMobile ? 7 : 24;
+    const rippleCount = isMobile ? 1 : 5;
 
     const createPetal = (randomY: boolean): Petal => ({
       x: Math.random() * Math.max(width, 320),

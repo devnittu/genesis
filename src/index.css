@@ -1,5 +1,29 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: 'Hanayoru';
+  src: url('/fonts/Hanayoru-Demo.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+.font-hanayoru {
+  font-family: 'Hanayoru', 'Space Grotesk', sans-serif;
+}
+
+@font-face {
+  font-family: 'Zyukiharu';
+  src: url('/fonts/Zyukiharu.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+.font-zyukiharu {
+  font-family: 'Zyukiharu', 'Gokure Japan Demo', sans-serif;
+}
+
 :root {
   --burnt-orange: #D96B27;
   --gold: #F4A933;
@@ -213,6 +237,39 @@
 
 ::view-transition-new(root) {
   z-index: 9999;
+}
+
+/* Liquid Mercury Silver (Dark Theme) & Luminous Ruby (Light Theme) for GENESIS 1.0 */
+.genesis-shimmer-dark-theme {
+  background-image: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #f1f5f9 18%,
+    #94a3b8 42%,
+    #ffffff 54%,
+    #cbd5e1 72%,
+    #475569 88%,
+    #f8fafc 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 1px rgba(255, 255, 255, 0.35))
+    drop-shadow(0 4px 14px rgba(0, 0, 0, 0.85));
+}
+
+.genesis-shimmer-light-theme {
+  background-image: linear-gradient(
+    180deg,
+    #1e293b 0%,
+    #090d16 40%,
+    #000000 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.45))
+    drop-shadow(0 3px 10px rgba(255, 255, 255, 0.25));
 }
 
 @media (prefers-reduced-motion: reduce) {
