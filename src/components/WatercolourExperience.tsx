@@ -7,6 +7,7 @@ import { DOMAINS, FAQ_ITEMS, GUIDELINES, SPONSOR_TIERS } from '../data/genesisDa
 import { scrollToSection } from '../hooks/useSmoothScroll';
 import { registerProgressBar } from '../state/scrollStore';
 import { JapaneseClockTimeline } from './JapaneseClockTimeline';
+import { JapaneseLantern } from './JapaneseLantern';
 import { JapaneseScrollRope } from './JapaneseScrollRope';
 import { RegisterModal } from './RegisterModal';
 import { TeamDashboard } from './TeamDashboard';
@@ -385,17 +386,81 @@ export function WatercolourExperience({ onOpenPartner }: WatercolourExperiencePr
         );
       });
 
-      // 4. Obvious section reveals & ink-float stagger
+      // 4. 3D Page-to-Page Spatial Arrivals, Perspective Reveals & Staggered 3D Depth
+      gsap.utils.toArray<HTMLElement>('main > section:not(#home)').forEach((sec) => {
+        gsap.fromTo(
+          sec,
+          {
+            transformPerspective: 1200,
+            transformOrigin: 'center top',
+            rotateX: isMobile ? 2.5 : 5.5,
+            y: isMobile ? 24 : 44,
+            scale: 0.965,
+            opacity: 0.72,
+          },
+          {
+            transformPerspective: 1200,
+            rotateX: 0,
+            y: 0,
+            scale: 1,
+            opacity: 1,
+            ease: 'none',
+            force3D: true,
+            scrollTrigger: {
+              trigger: sec,
+              start: 'top 96%',
+              end: 'top 36%',
+              scrub: 0.65,
+            },
+          }
+        );
+      });
+
+      gsap.utils.toArray<HTMLElement>('main > section:not(#home) h2').forEach((heading) => {
+        gsap.fromTo(
+          heading,
+          {
+            autoAlpha: 0,
+            transformPerspective: 900,
+            rotateX: isMobile ? 10 : 18,
+            y: 30,
+          },
+          {
+            autoAlpha: 1,
+            rotateX: 0,
+            y: 0,
+            duration: 0.85,
+            ease: 'power3.out',
+            force3D: true,
+            scrollTrigger: {
+              trigger: heading,
+              start: 'top 88%',
+              once: true,
+            },
+          }
+        );
+      });
+
       gsap.utils.toArray<HTMLElement>('[data-reveal]').forEach((el) => {
         gsap.fromTo(
           el,
-          { autoAlpha: 0, y: 56, scale: 0.97 },
+          {
+            autoAlpha: 0,
+            transformPerspective: 1000,
+            rotateX: isMobile ? 7 : 12,
+            y: 48,
+            z: isMobile ? -20 : -45,
+            scale: 0.95,
+          },
           {
             autoAlpha: 1,
+            rotateX: 0,
             y: 0,
+            z: 0,
             scale: 1,
-            duration: 1.05,
+            duration: 0.95,
             ease: 'power3.out',
+            force3D: true,
             scrollTrigger: {
               trigger: el,
               start: 'top 86%',
@@ -410,17 +475,29 @@ export function WatercolourExperience({ onOpenPartner }: WatercolourExperiencePr
         if (!items.length) return;
         gsap.fromTo(
           items,
-          { autoAlpha: 0, y: 36, x: -12 },
+          {
+            autoAlpha: 0,
+            transformPerspective: 950,
+            rotateX: isMobile ? 7 : 13,
+            rotateY: isMobile ? 0 : -5,
+            y: 38,
+            z: isMobile ? -15 : -38,
+            scale: 0.94,
+          },
           {
             autoAlpha: 1,
+            rotateX: 0,
+            rotateY: 0,
             y: 0,
-            x: 0,
-            duration: 0.78,
-            stagger: 0.11,
+            z: 0,
+            scale: 1,
+            duration: 0.82,
+            stagger: 0.09,
             ease: 'power3.out',
+            force3D: true,
             scrollTrigger: {
               trigger: group,
-              start: 'top 84%',
+              start: 'top 85%',
               once: true,
             },
           }
@@ -793,10 +870,11 @@ export function WatercolourExperience({ onOpenPartner }: WatercolourExperiencePr
             </button>
             <button
               type="button"
-              onClick={() => handleNavClick('registration')}
-              className="btn-ink-outline hidden whitespace-nowrap md:inline-flex"
+              onClick={() => setDashboardOpen(true)}
+              className="btn-ink-outline hidden items-center gap-2 whitespace-nowrap border-[#F4A933]/60 text-[#F4A933] hover:bg-[#F4A933] hover:text-[#04050B] md:inline-flex"
             >
-              Register · Soon
+              <Users className="h-3.5 w-3.5" />
+              Team Dashboard
             </button>
 
             <button
@@ -845,10 +923,14 @@ export function WatercolourExperience({ onOpenPartner }: WatercolourExperiencePr
             })}
             <button
               type="button"
-              onClick={() => handleNavClick('registration')}
-              className="btn-ink-outline mt-2 w-full justify-center"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                setDashboardOpen(true);
+              }}
+              className="btn-ink-outline mt-2 w-full justify-center gap-2 border-[#F4A933]/60 text-[#F4A933]"
             >
-              Register · Soon
+              <Users className="h-3.5 w-3.5" />
+              Team Dashboard
             </button>
           </div>
         </div>
@@ -905,21 +987,21 @@ export function WatercolourExperience({ onOpenPartner }: WatercolourExperiencePr
           <img
             src={
               isDark
-                ? '/assets/anime_scenes/akihabara_anime_night.jpg'
-                : '/assets/anime_scenes/tokyo_morning_day.jpg'
+                ? '/assets/backgrounds/home_alley_night.jpg'
+                : '/assets/backgrounds/home_alley_day.jpg'
             }
             alt={
               isDark
-                ? 'Midnight purple anime Tokyo crossing'
-                : 'Bright morning Tokyo street scene'
+                ? 'Night Tokyo alley with glowing red Genesis lantern'
+                : 'Daylight Tokyo alley with red Genesis lantern'
             }
             data-hero-bg
             data-parallax="24"
-            className="pointer-events-none absolute inset-0 h-[108%] w-full object-cover object-center transition-opacity duration-500"
+            className="pointer-events-none absolute inset-0 h-[108%] w-full object-cover object-[70%_center] transition-opacity duration-500 sm:object-center"
             style={{
               filter: isDark
-                ? 'hue-rotate(24deg) saturate(1.12) brightness(0.86)'
-                : 'brightness(1.06) saturate(1.08)',
+                ? 'contrast(1.06) saturate(1.08) brightness(0.92)'
+                : 'contrast(1.04) saturate(1.05) brightness(1.02)',
             }}
           />
 
@@ -929,8 +1011,8 @@ export function WatercolourExperience({ onOpenPartner }: WatercolourExperiencePr
             className="pointer-events-none absolute inset-0"
             style={{
               background: isDark
-                ? 'linear-gradient(180deg, rgba(9,7,15,0.72) 0%, rgba(44,14,82,0.52) 55%, #09070F 100%)'
-                : 'linear-gradient(180deg, rgba(250,244,232,0.72) 0%, rgba(14,38,48,0.48) 52%, #0E2630 100%)',
+                ? 'linear-gradient(180deg, rgba(4,5,11,0.58) 0%, rgba(10,14,32,0.38) 52%, #04050B 100%)'
+                : 'linear-gradient(180deg, rgba(250,244,232,0.62) 0%, rgba(14,38,48,0.42) 55%, #0E2630 100%)',
             }}
           />
 
@@ -1183,6 +1265,7 @@ export function WatercolourExperience({ onOpenPartner }: WatercolourExperiencePr
             isDark ? 'bg-[#04050B]' : 'bg-[#0E2630]'
           }`}
         >
+          <JapaneseLantern label="DOMAINS" kanji="領域" />
           {/* Dynamic Japanese City District Backdrop per selected domain */}
           <img
             key={DOMAINS[selectedDomain].id}
@@ -1354,6 +1437,7 @@ export function WatercolourExperience({ onOpenPartner }: WatercolourExperiencePr
             isDark ? 'bg-[#04050B] text-[#FAF4E8]' : 'bg-white text-[#162038]'
           }`}
         >
+          <JapaneseLantern label="PRIZES" kanji="栄誉" />
           {/* Enhanced Anime Swordsman with Violet-Blue Blade */}
           <div
             aria-hidden="true"
@@ -1519,6 +1603,7 @@ export function WatercolourExperience({ onOpenPartner }: WatercolourExperiencePr
             isDark ? 'bg-[#04050B]' : 'bg-[#162038]'
           }`}
         >
+          <JapaneseLantern label="RULES" kanji="規律" />
           <img
             src="/assets/jp_gallery/pagoda_eaves.jpg"
             alt="Vermilion Japanese pagoda timber eaves"
@@ -1600,6 +1685,7 @@ export function WatercolourExperience({ onOpenPartner }: WatercolourExperiencePr
             isDark ? 'bg-[#04050B]' : 'bg-[#0E2630]'
           }`}
         >
+          <JapaneseLantern label="TIMELINE" kanji="時限" />
           <img
             src="/assets/jp_gallery/tokyo_red.jpg"
             alt="Tokyo red kanji neon sign"
@@ -1690,6 +1776,7 @@ export function WatercolourExperience({ onOpenPartner }: WatercolourExperiencePr
             isDark ? 'bg-[#070812]' : 'bg-[#0E2630]'
           }`}
         >
+          <JapaneseLantern label="SPONSORS" kanji="協賛" />
           {/* Glowing Japanese Chochin Lanterns */}
           <img
             src="/assets/jp_gallery/chochin_lanterns.jpg"
@@ -1825,11 +1912,12 @@ export function WatercolourExperience({ onOpenPartner }: WatercolourExperiencePr
             6. ORGANIZERS, JURY (COMING SOON) & REGISTRATION (COMING SOON)
         ================================================================ */}
         <section
-          id="jury-registration"
+          id="jury"
           className={`relative overflow-hidden py-24 text-[#FAF4E8] transition-colors duration-500 sm:py-28 ${
             isDark ? 'bg-[#070812]' : 'bg-[#0E2630]'
           }`}
         >
+          <JapaneseLantern label="JURY" kanji="審査" />
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0"
@@ -1848,7 +1936,7 @@ export function WatercolourExperience({ onOpenPartner }: WatercolourExperiencePr
           <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
             <div className="grid gap-12 border-t border-[#FAF4E8]/15 pt-14 md:grid-cols-2">
               {/* Jury */}
-              <div id="jury" data-stagger-item className="scroll-mt-24 border-b border-[#FAF4E8]/15 pb-8 md:border-b-0 md:border-r md:pr-10">
+              <div data-stagger-item className="scroll-mt-24 border-b border-[#FAF4E8]/15 pb-8 md:border-b-0 md:border-r md:pr-10">
                 <p className="font-jp-brush text-sm tracking-[0.18em] text-[#D96B27]">
                   PANEL · 審査員
                 </p>
@@ -1899,6 +1987,7 @@ export function WatercolourExperience({ onOpenPartner }: WatercolourExperiencePr
             isDark ? 'bg-[#04050B]' : 'bg-[#0E2630]'
           }`}
         >
+          <JapaneseLantern label="HOST" kanji="主催" />
           <div className="relative z-10 mx-auto w-full max-w-5xl px-5 text-center sm:px-8">
             <p className="font-jp-brush text-sm tracking-[0.22em] text-[#F4A933] sm:text-base">
               HOST · 主催

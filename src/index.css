@@ -195,6 +195,34 @@
   animation: logo-glow-pulse 3.2s ease-in-out infinite;
 }
 
+/* Japanese Sumi-e Paint Brush (筆) Custom Cursor */
+html,
+body {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M2 2 L10 5 L12 10 L7 12 Z' fill='%23DC2626'/%3E%3Cpath d='M7 12 L12 10 L15 13 L11 16 Z' fill='%231C1917'/%3E%3Cpath d='M11 16 L15 13 L17 15 L13 18 Z' fill='%23F4A933'/%3E%3Cpath d='M13 18 L17 15 L30 28 L27 31 Z' fill='%2378350F' stroke='%23D4A373' stroke-width='0.6'/%3E%3C/svg%3E") 2 2, auto;
+}
+
+a,
+button,
+[role='button'],
+select,
+summary {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M2 2 L11 4.5 L13 10.5 L6.5 13 Z' fill='%23EF4444'/%3E%3Cpath d='M6.5 13 L13 10.5 L16 13.5 L10.5 16.5 Z' fill='%231C1917'/%3E%3Cpath d='M10.5 16.5 L16 13.5 L18 15.5 L13 18.5 Z' fill='%23FACC15'/%3E%3Cpath d='M13 18.5 L18 15.5 L30 28 L27 31 Z' fill='%23451A03' stroke='%23F4A933' stroke-width='0.8'/%3E%3C/svg%3E") 2 2, pointer !important;
+}
+
+input,
+textarea {
+  cursor: text;
+}
+
+@keyframes lanternSway {
+  0%, 100% {
+    transform: rotate(-1.8deg);
+  }
+  50% {
+    transform: rotate(1.8deg);
+  }
+}
+
 /* Subtle anime manga speed-lines texture for high-energy sections */
 .anime-speed-lines {
   background-image: repeating-conic-gradient(
